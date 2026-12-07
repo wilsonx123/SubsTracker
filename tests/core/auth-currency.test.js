@@ -8,7 +8,7 @@ import { env } from 'cloudflare:test';
 import { generateJWT, verifyJWT } from '../../src/core/auth.js';
 import {
   FALLBACK_RATES,
-  convertToCNY,
+  convertToHKD,
   getDynamicRates,
   getUpcomingRenewals,
   getExpenseByCategory,
@@ -26,41 +26,41 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('convertToCNY', () => {
-  // Frankfurter base=CNY 口徑：1 CNY = rate 外幣
-  const rates = { CNY: 1, USD: 0.14, EUR: 0.125 };
+describe('convertToHKD', () => {
+  // Frankfurter base=HKD 口徑：1 HKD = rate 外幣
+  const rates = { HKD: 1, USD: 0.128, EUR: 0.118 };
 
-  it('CNY 原樣', () => {
-    expect(convertToCNY(10, 'CNY', rates)).toBe(10);
+  it('HKD 原樣', () => {
+    expect(convertToHKD(10, 'HKD', rates)).toBe(10);
   });
 
-  it('USD 用 base=CNY 匯率換算 amount/rate', () => {
-    expect(convertToCNY(14, 'USD', rates)).toBeCloseTo(100, 4);
-    expect(convertToCNY(10, 'EUR', rates)).toBeCloseTo(80, 4);
+  it('USD 用 base=HKD 匯率換算 amount/rate', () => {
+    expect(convertToHKD(12.8, 'USD', rates)).toBeCloseTo(100, 4);
+    expect(convertToHKD(11.8, 'EUR', rates)).toBeCloseTo(100, 4);
   });
 
-  it('FALLBACK_RATES 口徑與 base=CNY 一致（TWD/USD/JPY 不倒置）', () => {
-    // 100 TWD ≈ 22 CNY（不是 454 CNY）
-    const twd = convertToCNY(100, 'TWD', FALLBACK_RATES);
+  it('FALLBACK_RATES 口徑與 base=HKD 一致（TWD/USD/JPY 不倒置）', () => {
+    // 100 TWD ≈ 24 HKD（不是 418 HKD）
+    const twd = convertToHKD(100, 'TWD', FALLBACK_RATES);
     expect(twd).toBeGreaterThan(15);
     expect(twd).toBeLessThan(30);
-    // 10 USD ≈ 72 CNY（不是 1.4 CNY）
-    const usd = convertToCNY(10, 'USD', FALLBACK_RATES);
+    // 10 USD ≈ 78 HKD（不是 1.3 HKD）
+    const usd = convertToHKD(10, 'USD', FALLBACK_RATES);
     expect(usd).toBeGreaterThan(60);
     expect(usd).toBeLessThan(85);
-    // 1000 JPY ≈ 47 CNY
-    const jpy = convertToCNY(1000, 'JPY', FALLBACK_RATES);
+    // 1000 JPY ≈ 51 HKD
+    const jpy = convertToHKD(1000, 'JPY', FALLBACK_RATES);
     expect(jpy).toBeGreaterThan(35);
     expect(jpy).toBeLessThan(65);
   });
 
   it('未知幣種不拋錯，返回原金額', () => {
-    expect(convertToCNY(5, 'XYZ', rates)).toBe(5);
+    expect(convertToHKD(5, 'XYZ', rates)).toBe(5);
   });
 
   it('非正金額返回 0', () => {
-    expect(convertToCNY(0, 'USD', rates)).toBe(0);
-    expect(convertToCNY(-1, 'USD', rates)).toBe(0);
+    expect(convertToHKD(0, 'USD', rates)).toBe(0);
+    expect(convertToHKD(-1, 'USD', rates)).toBe(0);
   });
 });
 
@@ -68,7 +68,7 @@ describe('getDynamicRates', () => {
   it('API 失敗時返回 FALLBACK', async () => {
     vi.stubGlobal('fetch', async () => ({ ok: false, status: 500 }));
     const rates = await getDynamicRates(env);
-    expect(rates.CNY).toBe(1);
+    expect(rates.HKD).toBe(1);
     expect(rates.USD).toBeLessThan(1);
     expect(rates.TWD).toBeGreaterThan(1);
   });
@@ -116,7 +116,7 @@ describe('支出與即將續費邊界', () => {
   it('支付記錄優先使用 payment.currency 且跳過非法日期，純分隔符分類歸入未分類', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-06-15T02:00:00.000Z'));
-    const rates = { CNY: 1, USD: 0.14 };
+    const rates = { HKD: 1, USD: 0.14 };
     const subs = [
       {
         id: 's1',

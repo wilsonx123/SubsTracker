@@ -2,22 +2,22 @@ import { MS_PER_DAY, getCurrentTimeInTimezone, getDaysBetween, getTimezoneDatePa
 
 const CATEGORY_SEPARATOR_REGEX = /[\/，,\s]+/;
 
-// 兜底匯率配置（單位：1 CNY 可兑換的外幣數量，與 Frankfurter ?base=CNY 返回口徑一致）
+// 兜底匯率配置（單位：1 HKD 可兑換的外幣數量，與 Frankfurter ?base=HKD 返回口徑一致）
 // 當匯率接口不可用或缺少特定幣種（如 ECB 未收錄的 TWD）時使用
 const FALLBACK_RATES = {
-  'CNY': 1,
-  'USD': 0.1389,
-  'HKD': 1.087,
-  'TWD': 4.545,
-  'JPY': 21.28,
-  'EUR': 0.1282,
-  'GBP': 0.1099,
-  'KRW': 192.31,
-  'TRY': 5.0
+  'HKD': 1,
+  'CNY': 0.92,
+  'USD': 0.1278,
+  'TWD': 4.181,
+  'JPY': 19.576,
+  'EUR': 0.1179,
+  'GBP': 0.1011,
+  'KRW': 176.92,
+  'TRY': 4.60
 };
 
 async function getDynamicRates(env) {
-  const CACHE_KEY = 'SYSTEM_EXCHANGE_RATES_V2';
+  const CACHE_KEY = 'SYSTEM_EXCHANGE_RATES_V3';
   const CACHE_TTL = 86400000; // 24小時
 
   try {
@@ -33,13 +33,13 @@ async function getDynamicRates(env) {
     } catch {
       /* ignore */
     }
-    const response = await fetch('https://api.frankfurter.dev/v1/latest?base=CNY', fetchInit);
+    const response = await fetch('https://api.frankfurter.dev/v1/latest?base=HKD', fetchInit);
     if (response.ok) {
       const data = await response.json();
       const newRates = {
         ...FALLBACK_RATES,
         ...(data && data.rates && typeof data.rates === 'object' ? data.rates : {}),
-        'CNY': 1
+        'HKD': 1
       };
 
       await env.SUBSCRIPTIONS_KV.put(CACHE_KEY, JSON.stringify({
@@ -57,11 +57,11 @@ async function getDynamicRates(env) {
   return FALLBACK_RATES;
 }
 
-function convertToCNY(amount, currency, rates) {
+function convertToHKD(amount, currency, rates) {
   const num = Number(amount);
   if (!Number.isFinite(num) || num <= 0) return 0;
-  const code = String(currency || 'CNY').trim().toUpperCase();
-  if (code === 'CNY') return num;
+  const code = String(currency || 'HKD').trim().toUpperCase();
+  if (code === 'HKD') return num;
   const rate = rates && rates[code];
   if (!Number.isFinite(rate) || rate <= 0) return num;
   return num / rate;
@@ -82,7 +82,7 @@ function calculateMonthlyExpense(subscriptions, timezone, rates) {
       if (Number.isNaN(paymentDate.getTime())) return;
       const paymentParts = getTimezoneDateParts(paymentDate, timezone);
       if (paymentParts.year === currentYear && paymentParts.month === currentMonth) {
-        amount += convertToCNY(payment.amount, payment.currency || sub.currency, rates);
+        amount += convertToHKD(payment.amount, payment.currency || sub.currency, rates);
       }
     });
   });
@@ -98,7 +98,7 @@ function calculateMonthlyExpense(subscriptions, timezone, rates) {
       if (Number.isNaN(paymentDate.getTime())) return;
       const paymentParts = getTimezoneDateParts(paymentDate, timezone);
       if (paymentParts.year === lastMonthYear && paymentParts.month === lastMonth) {
-        lastMonthAmount += convertToCNY(payment.amount, payment.currency || sub.currency, rates);
+        lastMonthAmount += convertToHKD(payment.amount, payment.currency || sub.currency, rates);
       }
     });
   });
@@ -130,7 +130,7 @@ function calculateYearlyExpense(subscriptions, timezone, rates) {
       if (Number.isNaN(paymentDate.getTime())) return;
       const paymentParts = getTimezoneDateParts(paymentDate, timezone);
       if (paymentParts.year === currentYear) {
-        amount += convertToCNY(payment.amount, payment.currency || sub.currency, rates);
+        amount += convertToHKD(payment.amount, payment.currency || sub.currency, rates);
       }
     });
   });
@@ -153,7 +153,7 @@ function getRecentPayments(subscriptions, timezone) {
         recentPayments.push({
           name: sub.name,
           amount: payment.amount,
-          currency: payment.currency || sub.currency || 'CNY',
+          currency: payment.currency || sub.currency || 'HKD',
           customType: sub.customType,
           paymentDate: payment.date,
           note: payment.note
@@ -180,7 +180,7 @@ function getUpcomingRenewals(subscriptions, timezone) {
       return {
         name: sub.name,
         amount: sub.amount || 0,
-        currency: sub.currency || 'CNY',
+        currency: sub.currency || 'HKD',
         customType: sub.customType,
         renewalDate: sub.expiryDate,
         daysUntilRenewal
@@ -204,9 +204,9 @@ function getExpenseByType(subscriptions, timezone, rates) {
       const paymentParts = getTimezoneDateParts(paymentDate, timezone);
       if (paymentParts.year === currentYear) {
         const type = sub.customType || '未分類';
-        const amountCNY = convertToCNY(payment.amount, payment.currency || sub.currency, rates);
-        typeMap[type] = (typeMap[type] || 0) + amountCNY;
-        total += amountCNY;
+        const amountHKD = convertToHKD(payment.amount, payment.currency || sub.currency, rates);
+        typeMap[type] = (typeMap[type] || 0) + amountHKD;
+        total += amountHKD;
       }
     });
   });
@@ -239,12 +239,12 @@ function getExpenseByCategory(subscriptions, timezone, rates) {
           ? String(sub.category).split(CATEGORY_SEPARATOR_REGEX).map(c => c.trim()).filter(Boolean)
           : [];
         const categories = split.length > 0 ? split : ['未分類'];
-        const amountCNY = convertToCNY(payment.amount, payment.currency || sub.currency, rates);
+        const amountHKD = convertToHKD(payment.amount, payment.currency || sub.currency, rates);
 
         categories.forEach(category => {
-          categoryMap[category] = (categoryMap[category] || 0) + amountCNY / categories.length;
+          categoryMap[category] = (categoryMap[category] || 0) + amountHKD / categories.length;
         });
-        total += amountCNY;
+        total += amountHKD;
       }
     });
   });
@@ -261,7 +261,7 @@ function getExpenseByCategory(subscriptions, timezone, rates) {
 export {
   FALLBACK_RATES,
   getDynamicRates,
-  convertToCNY,
+  convertToHKD,
   calculateMonthlyExpense,
   calculateYearlyExpense,
   getRecentPayments,

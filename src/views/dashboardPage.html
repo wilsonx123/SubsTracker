@@ -139,7 +139,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="mb-6">
       <h2 class="text-2xl font-bold text-gray-800">📊 儀表盤</h2>
-      <p class="text-sm text-gray-500 mt-1">訂閲費用和活動概覽（統計金額已摺合為 CNY）</p>
+      <p class="text-sm text-gray-500 mt-1">訂閲費用和活動概覽（統計金額已摺合為 HKD）</p>
     </div>
 
     <div class="bg-white rounded-lg shadow-md overflow-hidden mb-6">
@@ -213,7 +213,7 @@
             <i class="fas fa-chart-bar text-purple-500"></i>
             <h3 class="text-lg font-medium text-gray-900">按類型支出排行</h3>
           </div>
-          <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full whitespace-nowrap">年度統計 (摺合CNY)</span>
+          <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full whitespace-nowrap">年度統計 (摺合HKD)</span>
         </div>
         <div class="p-6" id="expenseByType">
           <div class="loading-skeleton"></div>
@@ -226,7 +226,7 @@
             <i class="fas fa-folder text-green-500"></i>
             <h3 class="text-lg font-medium text-gray-900">按分類支出統計</h3>
           </div>
-          <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full whitespace-nowrap">年度統計 (摺合CNY)</span>
+          <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full whitespace-nowrap">年度統計 (摺合HKD)</span>
         </div>
         <div class="p-6" id="expenseByCategory">
           <div class="loading-skeleton"></div>
@@ -283,8 +283,8 @@
       'JPY': 'JP¥', 'EUR': '€', 'GBP': '£', 'KRW': '₩', 'TRY': '₺'
     };
     function getSymbol(currency) {
-      const code = String(currency || 'CNY').trim().toUpperCase();
-      return currencySymbols[code] || (code ? code + ' ' : '¥');
+      const code = String(currency || 'HKD').trim().toUpperCase();
+      return currencySymbols[code] || (code ? code + ' ' : 'HK$');
     }
 
     // 前端統一本地時區顯示
@@ -427,8 +427,8 @@
         const trendIcon = trendDir === 'up' ? 'up' : trendDir === 'down' ? 'down' : 'right';
         document.getElementById('statsGrid').innerHTML=`
           <div class="stat-card">
-            <div class="stat-card-header">月度支出 (CNY)</div>
-            <div class="stat-card-value">¥${(Number(data.monthlyExpense.amount) || 0).toFixed(2)}</div>
+            <div class="stat-card-header">月度支出 (HKD)</div>
+            <div class="stat-card-value">HK$${(Number(data.monthlyExpense.amount) || 0).toFixed(2)}</div>
             <div class="stat-card-subtitle">本月摺合支出（較上月）</div>
             <div class="stat-card-trend ${trendDir}">
               <i class="fas fa-arrow-${trendIcon}"></i>
@@ -436,9 +436,9 @@
             </div>
           </div>
           <div class="stat-card">
-            <div class="stat-card-header">年度支出 (CNY)</div>
-            <div class="stat-card-value">¥${(Number(data.yearlyExpense.amount) || 0).toFixed(2)}</div>
-            <div class="stat-card-subtitle">月均支出: ¥${(Number(data.yearlyExpense.monthlyAverage) || 0).toFixed(2)}</div>
+            <div class="stat-card-header">年度支出 (HKD)</div>
+            <div class="stat-card-value">HK$${(Number(data.yearlyExpense.amount) || 0).toFixed(2)}</div>
+            <div class="stat-card-subtitle">月均支出: HK$${(Number(data.yearlyExpense.monthlyAverage) || 0).toFixed(2)}</div>
           </div>
           <div class="stat-card">
             <div class="stat-card-header">活躍訂閲</div>
@@ -492,7 +492,7 @@
             <div class="ranking-item-header">
               <div class="ranking-item-name">${escapeHtml(item.type)}</div>
               <div class="ranking-item-value">
-                <span class="ranking-item-amount">¥${(Number(item.amount) || 0).toFixed(2)}</span>
+                <span class="ranking-item-amount">HK$${(Number(item.amount) || 0).toFixed(2)}</span>
                 <span class="ranking-item-percentage">${pct}%</span>
               </div>
             </div>
@@ -512,7 +512,7 @@
             <div class="ranking-item-header">
               <div class="ranking-item-name">${escapeHtml(item.category)}</div>
               <div class="ranking-item-value">
-                <span class="ranking-item-amount">¥${(Number(item.amount) || 0).toFixed(2)}</span>
+                <span class="ranking-item-amount">HK$${(Number(item.amount) || 0).toFixed(2)}</span>
                 <span class="ranking-item-percentage">${pct}%</span>
               </div>
             </div>
