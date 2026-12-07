@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * 第三方 /api/notify/:token — 不依赖管理员 JWT
+ * 第三方 /api/notify/:token — 不依賴管理員 JWT
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 // @ts-ignore
@@ -31,7 +31,7 @@ afterEach(() => {
 });
 
 describe('POST /api/notify/:token', () => {
-  it('未配置 token → 403（无需登录）', async () => {
+  it('未配置 token → 403（無需登錄）', async () => {
     await env.SUBSCRIPTIONS_KV.put(
       'config',
       JSON.stringify({ JWT_SECRET: 'k', THIRD_PARTY_API_TOKEN: '' })
@@ -48,7 +48,7 @@ describe('POST /api/notify/:token', () => {
     expect(res.status).toBe(403);
   });
 
-  it('错误 token → 401', async () => {
+  it('錯誤 token → 401', async () => {
     await env.SUBSCRIPTIONS_KV.put(
       'config',
       JSON.stringify({
@@ -70,7 +70,7 @@ describe('POST /api/notify/:token', () => {
     expect(res.status).toBe(401);
   });
 
-  it('正确 token 无 JWT 可发送', async () => {
+  it('正確 token 無 JWT 可發送', async () => {
     await env.SUBSCRIPTIONS_KV.put(
       'config',
       JSON.stringify({
@@ -95,7 +95,7 @@ describe('POST /api/notify/:token', () => {
     expect(String(body.message || '')).toMatch(/成功/);
   });
 
-  it('POST /api/notify（无尾部斜杠）+ Bearer Header 可发送并写入通知日志', async () => {
+  it('POST /api/notify（無尾部斜槓）+ Bearer Header 可發送並寫入通知日誌', async () => {
     await env.SUBSCRIPTIONS_KV.put(
       'config',
       JSON.stringify({
@@ -114,7 +114,7 @@ describe('POST /api/notify/:token', () => {
           'Content-Type': 'application/json',
           Authorization: 'Bearer bearer-tok'
         },
-        body: JSON.stringify({ title: '外部告警', content: '磁盘空间不足' })
+        body: JSON.stringify({ title: '外部告警', content: '磁盤空間不足' })
       },
       env
     );
@@ -125,7 +125,7 @@ describe('POST /api/notify/:token', () => {
     expect(logs[0].status).toBe('success');
   });
 
-  it('所有通知渠道失败时返回 502 + errcode=1；非 POST 返回 405', async () => {
+  it('所有通知渠道失敗時返回 502 + errcode=1；非 POST 返回 405', async () => {
     await env.SUBSCRIPTIONS_KV.put(
       'config',
       JSON.stringify({

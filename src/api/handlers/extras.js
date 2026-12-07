@@ -1,19 +1,19 @@
 // @ts-check
 /**
- * 提醒规则 / 通知日志 / 调度日志 路由
+ * 提醒規則 / 通知日誌 / 調度日誌 路由
  *
- * 接口表（路径前缀 /api）：
- *   GET    /subscriptions/:id/reminders           列出某订阅的提醒规则
- *   POST   /subscriptions/:id/reminders           新增一条规则
- *   PUT    /subscriptions/:id/reminders/:ruleId   更新一条规则
- *   DELETE /subscriptions/:id/reminders/:ruleId   删除一条规则
+ * 接口表（路徑前綴 /api）：
+ *   GET    /subscriptions/:id/reminders           列出某訂閲的提醒規則
+ *   POST   /subscriptions/:id/reminders           新增一條規則
+ *   PUT    /subscriptions/:id/reminders/:ruleId   更新一條規則
+ *   DELETE /subscriptions/:id/reminders/:ruleId   刪除一條規則
  *
  *   GET    /notification-logs?subId=&channel=&status=&since=&limit=
- *                                                 查询通知日志
- *   GET    /scheduler-logs?limit=N                查询调度执行日志
+ *                                                 查詢通知日誌
+ *   GET    /scheduler-logs?limit=N                查詢調度執行日誌
  *
- * 鉴权：与既有客户端约定一致——需要登录（cookie token），由 router.js 在 routes 之前
- * 统一校验。本文件被 router.js 调用，不再单独校验。
+ * 鑑權：與既有客户端約定一致——需要登錄（cookie token），由 router.js 在 routes 之前
+ * 統一校驗。本文件被 router.js 調用，不再單獨校驗。
  *
  */
 
@@ -25,7 +25,7 @@ import { getNextFireTime } from '../../services/notify/reminder-engine.js';
 
 export const VERSION = '3.0.0';
 
-/** 标准 JSON 响应 */
+/** 標準 JSON 響應 */
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -34,7 +34,7 @@ function json(data, status = 200) {
 }
 
 /**
- * 规则变更后同步订阅上的 legacy 提醒字段，保证列表展示一致。
+ * 規則變更後同步訂閲上的 legacy 提醒字段，保證列表展示一致。
  *
  * @param {{ SUBSCRIPTIONS_KV: KVNamespace }} env
  * @param {string} subId
@@ -46,17 +46,17 @@ async function syncLegacyAfterRulesChange(env, subId, rules) {
     const list = rules || (await remindersRepo.listForSubscription(env, subId));
     await syncLegacyReminderFields(env, subId, list);
   } catch (err) {
-    console.error('[reminders] 同步 legacy 字段失败:', err);
+    console.error('[reminders] 同步 legacy 字段失敗:', err);
   }
 }
 
 /**
- * 处理提醒规则 / 通知日志 / 调度日志相关的 新 API。
- * 返回 null 表示路径不匹配，由调用方继续转给下一组路由。
+ * 處理提醒規則 / 通知日誌 / 調度日誌相關的 新 API。
+ * 返回 null 表示路徑不匹配，由調用方繼續轉給下一組路由。
  *
  * @param {Request} request
  * @param {{ SUBSCRIPTIONS_KV: KVNamespace }} env
- * @param {string} path 已剥离 /api 前缀的路径
+ * @param {string} path 已剝離 /api 前綴的路徑
  */
 export async function handleExtraRoutes(request, env, path) {
   const method = request.method;
@@ -74,7 +74,7 @@ export async function handleExtraRoutes(request, env, path) {
     const [, subId] = nrMatch;
     const { getSubscription } = await import('../../data/subscriptions.js');
     const sub = await getSubscription(subId, env);
-    if (!sub) return json({ success: false, message: '订阅不存在' }, 404);
+    if (!sub) return json({ success: false, message: '訂閲不存在' }, 404);
     if (!sub.isActive) {
       return json({ success: true, nextReminder: null, allUpcoming: [] });
     }
@@ -110,9 +110,9 @@ export async function handleExtraRoutes(request, env, path) {
     }
     if (method === 'POST') {
       let body;
-      try { body = await request.json(); } catch { return json({ success: false, message: '请求体不是合法 JSON' }, 400); }
+      try { body = await request.json(); } catch { return json({ success: false, message: '請求體不是合法 JSON' }, 400); }
       const name = body && body.name;
-      if (typeof name !== 'string' || !name.trim()) return json({ success: false, message: '分类名不能为空' }, 400);
+      if (typeof name !== 'string' || !name.trim()) return json({ success: false, message: '分類名不能為空' }, 400);
       await addCategory(env, name.trim());
       return json({ success: true });
     }
@@ -141,10 +141,10 @@ async function handleReminderRoute(request, env, method, subId, ruleId) {
     try {
       body = await request.json();
     } catch {
-      return json({ success: false, message: '请求体不是合法 JSON' }, 400);
+      return json({ success: false, message: '請求體不是合法 JSON' }, 400);
     }
     if (body && body.preset === true) {
-      // 一次性应用智能预设（覆盖现有规则）
+      // 一次性應用智能預設（覆蓋現有規則）
       const presets = remindersRepo.defaultPresetRules();
       await remindersRepo.replaceForSubscription(env, subId, presets);
       await syncLegacyAfterRulesChange(env, subId);
@@ -155,16 +155,16 @@ async function handleReminderRoute(request, env, method, subId, ruleId) {
     return json({ success: true, rule });
   }
 
-  // PUT /subscriptions/:id/reminders（不带 ruleId）→ 整体替换规则列表
+  // PUT /subscriptions/:id/reminders（不帶 ruleId）→ 整體替換規則列表
   if (method === 'PUT' && !ruleId) {
     let body;
     try {
       body = await request.json();
     } catch {
-      return json({ success: false, message: '请求体不是合法 JSON' }, 400);
+      return json({ success: false, message: '請求體不是合法 JSON' }, 400);
     }
     if (!body || !Array.isArray(body.rules)) {
-      return json({ success: false, message: '请求体必须包含 rules 数组' }, 400);
+      return json({ success: false, message: '請求體必須包含 rules 數組' }, 400);
     }
     await remindersRepo.replaceForSubscription(env, subId, body.rules);
     const saved = await remindersRepo.listForSubscription(env, subId);
@@ -178,10 +178,10 @@ async function handleReminderRoute(request, env, method, subId, ruleId) {
     try {
       body = await request.json();
     } catch {
-      return json({ success: false, message: '请求体不是合法 JSON' }, 400);
+      return json({ success: false, message: '請求體不是合法 JSON' }, 400);
     }
     const updated = await remindersRepo.updateRule(env, subId, ruleId, body || {});
-    if (!updated) return json({ success: false, message: '规则不存在' }, 404);
+    if (!updated) return json({ success: false, message: '規則不存在' }, 404);
     await syncLegacyAfterRulesChange(env, subId);
     return json({ success: true, rule: updated });
   }
@@ -189,7 +189,7 @@ async function handleReminderRoute(request, env, method, subId, ruleId) {
   // DELETE /subscriptions/:id/reminders/:ruleId
   if (method === 'DELETE' && ruleId) {
     const ok = await remindersRepo.deleteRule(env, subId, ruleId);
-    if (!ok) return json({ success: false, message: '规则不存在' }, 404);
+    if (!ok) return json({ success: false, message: '規則不存在' }, 404);
     await syncLegacyAfterRulesChange(env, subId);
     return json({ success: true });
   }

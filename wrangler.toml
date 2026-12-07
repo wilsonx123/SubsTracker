@@ -9,19 +9,19 @@ name = "subscription-manager"
 [env.staging]
 name = "subscription-manager-staging"
 
-# KV 命名空间配置（默认模板不预设固定 ID，运行 npm run setup 自动生成）
+# KV 命名空間配置（默認模板不預設固定 ID，運行 npm run setup 自動生成）
 
-# 静态资源：托管 public/ 目录下的 JS/CSS/HTML 给浏览器
-# 使用方式：浏览器访问 /js/lib/api-client.js 等同于 public/js/lib/api-client.js
-# 不命中静态资源的请求由 Worker fetch handler 处理（默认行为）
+# 靜態資源：託管 public/ 目錄下的 JS/CSS/HTML 給瀏覽器
+# 使用方式：瀏覽器訪問 /js/lib/api-client.js 等同於 public/js/lib/api-client.js
+# 不命中靜態資源的請求由 Worker fetch handler 處理（默認行為）
 [assets]
 directory = "./public"
 binding = "ASSETS"
 
-# 定时任务配置 - 每小时检查一次（UTC）
+# 定時任務配置 - 每小時檢查一次（UTC）
 [triggers]
 crons = ["0 * * * *"]
 
-# 环境变量（可选，也可以在 Cloudflare Dashboard 中设置）
+# 環境變量（可選，也可以在 Cloudflare Dashboard 中設置）
 [vars]
 ENVIRONMENT = "production"

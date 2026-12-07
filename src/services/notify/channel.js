@@ -1,33 +1,33 @@
 // @ts-check
 /**
- * 通知渠道统一适配器协议
+ * 通知渠道統一適配器協議
  *
- * 所有渠道实现均遵循此 shape：
+ * 所有渠道實現均遵循此 shape：
  *
  *   export const xxxChannel = {
- *     name: 'xxx',                        // 渠道名（必须与 ENABLED_NOTIFIERS / 配置 key 保持一致）
+ *     name: 'xxx',                        // 渠道名（必須與 ENABLED_NOTIFIERS / 配置 key 保持一致）
  *     validateConfig(config) { ... },     // 返回 { ok: true } 或 { ok: false, error: '...' }
- *     async send(payload, config) { ... },// 实际发送
- *     async test(config) { ... }          // 用配置发送一条测试通知
+ *     async send(payload, config) { ... },// 實際發送
+ *     async test(config) { ... }          // 用配置發送一條測試通知
  *   };
  *
- * 这样 dispatch / 通知日志 / 配置页测试按钮可以用同一份代码处理 9 种渠道。
+ * 這樣 dispatch / 通知日誌 / 配置頁測試按鈕可以用同一份代碼處理 9 種渠道。
  *
  */
 
 /**
- * @typedef {Object} ChannelPayload 通知内容载荷
- * @property {string} title 标题
- * @property {string} content 正文（Markdown 风格，由各渠道按需转换）
- * @property {Object} [metadata] 元数据（tags、subscriptionId 等）
+ * @typedef {Object} ChannelPayload 通知內容載荷
+ * @property {string} title 標題
+ * @property {string} content 正文（Markdown 風格，由各渠道按需轉換）
+ * @property {Object} [metadata] 元數據（tags、subscriptionId 等）
  */
 
 /**
- * @typedef {Object} ChannelResult 渠道发送结果
+ * @typedef {Object} ChannelResult 渠道發送結果
  * @property {boolean} success 是否成功
  * @property {string} channel 渠道名
- * @property {string} [error] 失败原因（HTTP 错误、API 拒绝等）
- * @property {any} [raw] 三方接口原始返回，便于排查
+ * @property {string} [error] 失敗原因（HTTP 錯誤、API 拒絕等）
+ * @property {any} [raw] 三方接口原始返回，便於排查
  */
 
 /**
@@ -47,10 +47,10 @@
 import { SECRET_FIELDS } from '../../api/handlers/config.js';
 
 /**
- * Telegram MarkdownV2 转义。
+ * Telegram MarkdownV2 轉義。
  *
- * 修复 #81：订阅名包含 `_*[]()~`>#+-=|{}.!\\` 时 Telegram 会拒绝消息。
- * 注意：这个函数只用于发往 Telegram 的内容，不要污染其他渠道。
+ * 修復 #81：訂閲名包含 `_*[]()~`>#+-=|{}.!\\` 時 Telegram 會拒絕消息。
+ * 注意：這個函數只用於發往 Telegram 的內容，不要污染其他渠道。
  *
  * @param {string} text
  * @returns {string}
@@ -60,8 +60,8 @@ export function escapeMarkdownV2(text = '') {
 }
 
 /**
- * 把 commonContent 中的常见 Markdown 标记移除（用于纯文本渠道），
- * 同时避免误伤 URL 锚点（#anchor）、C#、乘号等正文字符。
+ * 把 commonContent 中的常見 Markdown 標記移除（用於純文本渠道），
+ * 同時避免誤傷 URL 錨點（#anchor）、C#、乘號等正文字符。
  *
  * @param {string} text
  * @returns {string}
@@ -75,7 +75,7 @@ export function stripMarkdown(text = '') {
 }
 
 /**
- * UTF-8 安全 Base64 编码（避免 btoa 遇到非 Latin1 字符抛错）。
+ * UTF-8 安全 Base64 編碼（避免 btoa 遇到非 Latin1 字符拋錯）。
  *
  * @param {string} str
  * @returns {string}
@@ -90,8 +90,8 @@ export function utf8ToBase64(str) {
 }
 
 /**
- * RFC 2047 UTF-8 Base64 HTTP 头编码（用于 ntfy Title 等不支持直接传非 ASCII 字节串的 HTTP 头）。
- * 纯可打印 ASCII 原样返回，含中文/Emoji 时自动编码，避免 Fetch Headers 抛出 ByteString TypeError。
+ * RFC 2047 UTF-8 Base64 HTTP 頭編碼（用於 ntfy Title 等不支持直接傳非 ASCII 字節串的 HTTP 頭）。
+ * 純可打印 ASCII 原樣返回，含中文/Emoji 時自動編碼，避免 Fetch Headers 拋出 ByteString TypeError。
  *
  * @param {string} value
  * @returns {string}
@@ -104,7 +104,7 @@ export function encodeRfc2047(value) {
 }
 
 /**
- * 带超时的 fetch 封装，防止单个卡死的通知端点拖垮整个 Cron 调度器。
+ * 帶超時的 fetch 封裝，防止單個卡死的通知端點拖垮整個 Cron 調度器。
  *
  * @param {string} url
  * @param {RequestInit} [init]
@@ -126,7 +126,7 @@ export function fetchWithTimeout(url, init = {}, timeoutMs = 10000) {
 }
 
 /**
- * 从配置中提取需要脱敏的敏感字符串集合（含原始值与 URL 编码形式）。
+ * 從配置中提取需要脱敏的敏感字符串集合（含原始值與 URL 編碼形式）。
  *
  * @param {any} config
  * @returns {string[]}
@@ -154,7 +154,7 @@ export function collectSecrets(config) {
     addSecret(config[field]);
   }
 
-  // 提取 BARK_SERVER 中内嵌的 Basic Auth 密码或自定义路径 key
+  // 提取 BARK_SERVER 中內嵌的 Basic Auth 密碼或自定義路徑 key
   if (typeof config.BARK_SERVER === 'string' && config.BARK_SERVER.trim()) {
     try {
       const parsed = new URL(config.BARK_SERVER.trim());
@@ -174,7 +174,7 @@ export function collectSecrets(config) {
     }
   }
 
-  // 提取 WEBHOOK_HEADERS JSON 里的每个 header 值（如 Authorization: Bearer ...）
+  // 提取 WEBHOOK_HEADERS JSON 裏的每個 header 值（如 Authorization: Bearer ...）
   if (typeof config.WEBHOOK_HEADERS === 'string' && config.WEBHOOK_HEADERS.trim()) {
     try {
       const parsed = JSON.parse(config.WEBHOOK_HEADERS);
@@ -188,12 +188,12 @@ export function collectSecrets(config) {
     }
   }
 
-  // 长的先替换，避免子串残留
+  // 長的先替換，避免子串殘留
   return Array.from(secrets).sort((a, b) => b.length - a.length);
 }
 
 /**
- * 替换文本中可能回显的密钥与凭证。
+ * 替換文本中可能回顯的密鑰與憑證。
  *
  * @param {string} text
  * @param {any} config
@@ -209,7 +209,7 @@ export function redactSecrets(text, config) {
 }
 
 /**
- * 清理并截断写入通知日志的 raw 字段（脱敏 + 防止超大 HTML 错误页撑爆 KV）。
+ * 清理並截斷寫入通知日誌的 raw 字段（脱敏 + 防止超大 HTML 錯誤頁撐爆 KV）。
  *
  * @param {any} raw
  * @param {any} config
@@ -240,7 +240,7 @@ export function sanitizeRawForLog(raw, config, maxChars = 2000) {
 }
 
 /**
- * 构造统一的成功结果。
+ * 構造統一的成功結果。
  *
  * @param {string} name
  * @param {any} [raw]
@@ -251,7 +251,7 @@ export function ok(name, raw) {
 }
 
 /**
- * 构造统一的失败结果。
+ * 構造統一的失敗結果。
  *
  * @param {string} name
  * @param {string} error
@@ -263,7 +263,7 @@ export function fail(name, error, raw) {
 }
 
 /**
- * 把任意 error 转字符串（兼容 fetch 抛出的 TypeError、Response 等）。
+ * 把任意 error 轉字符串（兼容 fetch 拋出的 TypeError、Response 等）。
  *
  * @param {any} err
  * @returns {string}

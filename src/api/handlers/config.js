@@ -4,7 +4,7 @@ import { isValidTimezone } from '../../core/time.js';
 import { buildAuthCookie } from './auth.js';
 import { generateRandomSecret, parseJsonObject, sanitizeNotificationHours } from '../utils.js';
 
-// 这些字段可能包含 token/密钥，绝不下发到浏览器
+// 這些字段可能包含 token/密鑰，絕不下發到瀏覽器
 const SECRET_FIELDS = [
   'TG_BOT_TOKEN',
   'NOTIFYX_API_KEY',
@@ -32,7 +32,7 @@ function buildSafeConfig(config) {
     IS_DEFAULT_PASSWORD: ADMIN_PASSWORD === 'password'
   };
 
-  // 对每个敏感字段：返回空字符串 + 一个 *_CONFIGURED 标记
+  // 對每個敏感字段：返回空字符串 + 一個 *_CONFIGURED 標記
   SECRET_FIELDS.forEach((key) => {
     response[`${key}_CONFIGURED`] = isConfiguredSecret(safeConfig[key]);
     response[key] = '';
@@ -53,7 +53,7 @@ function normalizeClearSecretFields(value) {
 }
 
 function mergeSecretField(existingConfig, newConfig, key, clearSecretFields = []) {
-  // 显式清空优先级最高
+  // 顯式清空優先級最高
   if (clearSecretFields.includes(key)) return '';
 
   const incoming = newConfig?.[key];
@@ -61,10 +61,10 @@ function mergeSecretField(existingConfig, newConfig, key, clearSecretFields = []
 
   const trimmed = incoming.trim();
 
-  // 兼容旧前端：曾用 "********" 作为占位符，表示不修改
+  // 兼容舊前端：曾用 "********" 作為佔位符，表示不修改
   if (trimmed === '********') return existingConfig?.[key] || '';
 
-  // 安全默认：空字符串不再代表清空（避免前端未回显导致误清空）
+  // 安全默認：空字符串不再代表清空（避免前端未回顯導致誤清空）
   if (!trimmed) return existingConfig?.[key] || '';
 
   return trimmed;
@@ -99,7 +99,7 @@ async function handleUpdateConfig(request, env) {
     const parsed = await parseJsonObject(request);
     if (!parsed.ok) {
       return new Response(
-        JSON.stringify({ success: false, message: '请求体不是合法 JSON 对象' }),
+        JSON.stringify({ success: false, message: '請求體不是合法 JSON 對象' }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
@@ -108,20 +108,20 @@ async function handleUpdateConfig(request, env) {
     const newConfig = parsed.data;
     const clearSecretFields = normalizeClearSecretFields(newConfig.CLEAR_SECRET_FIELDS);
 
-    // 校验时区
+    // 校驗時區
     let nextTimezone = config.TIMEZONE || 'UTC';
     if (newConfig.TIMEZONE !== undefined) {
       const candidateTz = typeof newConfig.TIMEZONE === 'string' ? newConfig.TIMEZONE.trim() : '';
       if (!candidateTz || !isValidTimezone(candidateTz)) {
         return new Response(
-          JSON.stringify({ success: false, message: '无效的时区设置: ' + candidateTz }),
+          JSON.stringify({ success: false, message: '無效的時區設置: ' + candidateTz }),
           { status: 400, headers: { 'Content-Type': 'application/json' } }
         );
       }
       nextTimezone = candidateTz;
     }
 
-    // 校验管理员用户名
+    // 校驗管理員用户名
     let nextUsername = config.ADMIN_USERNAME;
     if (newConfig.ADMIN_USERNAME !== undefined) {
       const candidateUser = typeof newConfig.ADMIN_USERNAME === 'string' ? newConfig.ADMIN_USERNAME.trim() : '';
@@ -130,7 +130,7 @@ async function handleUpdateConfig(request, env) {
       }
     }
 
-    // 校验支付历史条数上限（空串/null 不误重置为 10）
+    // 校驗支付歷史條數上限（空串/null 不誤重置為 10）
     let paymentHistoryLimit = config.PAYMENT_HISTORY_LIMIT || 100;
     if (newConfig.PAYMENT_HISTORY_LIMIT !== undefined && newConfig.PAYMENT_HISTORY_LIMIT !== '' && newConfig.PAYMENT_HISTORY_LIMIT !== null) {
       const rawLimit = Number(newConfig.PAYMENT_HISTORY_LIMIT);
@@ -223,14 +223,14 @@ async function handleUpdateConfig(request, env) {
 
     if (!updatedConfig.JWT_SECRET || updatedConfig.JWT_SECRET === 'your-secret-key' || credentialsChanged) {
       updatedConfig.JWT_SECRET = generateRandomSecret();
-      console.log('[安全] 生成新的JWT密钥');
+      console.log('[安全] 生成新的JWT密鑰');
     }
 
     await setConfig(env, updatedConfig);
 
     const headers = { 'Content-Type': 'application/json' };
     if (credentialsChanged) {
-      // 修改用户名或密码后轮换 JWT_SECRET，同时为当前会话签发新 Cookie，既作废旧会话又不踢出本人
+      // 修改用户名或密碼後輪換 JWT_SECRET，同時為當前會話簽發新 Cookie，既作廢舊會話又不踢出本人
       const freshToken = await generateJWT(updatedConfig.ADMIN_USERNAME, updatedConfig.JWT_SECRET);
       headers['Set-Cookie'] = buildAuthCookie(freshToken);
     }
@@ -240,9 +240,9 @@ async function handleUpdateConfig(request, env) {
       { headers }
     );
   } catch (error) {
-    console.error('配置保存错误:', error);
+    console.error('配置保存錯誤:', error);
     return new Response(
-      JSON.stringify({ success: false, message: '更新配置失败: ' + error.message }),
+      JSON.stringify({ success: false, message: '更新配置失敗: ' + error.message }),
       { status: 400, headers: { 'Content-Type': 'application/json' } }
     );
   }

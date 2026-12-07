@@ -2,8 +2,8 @@ import { MS_PER_DAY, getCurrentTimeInTimezone, getDaysBetween, getTimezoneDatePa
 
 const CATEGORY_SEPARATOR_REGEX = /[\/，,\s]+/;
 
-// 兜底汇率配置（单位：1 CNY 可兑换的外币数量，与 Frankfurter ?base=CNY 返回口径一致）
-// 当汇率接口不可用或缺少特定币种（如 ECB 未收录的 TWD）时使用
+// 兜底匯率配置（單位：1 CNY 可兑換的外幣數量，與 Frankfurter ?base=CNY 返回口徑一致）
+// 當匯率接口不可用或缺少特定幣種（如 ECB 未收錄的 TWD）時使用
 const FALLBACK_RATES = {
   'CNY': 1,
   'USD': 0.1389,
@@ -18,7 +18,7 @@ const FALLBACK_RATES = {
 
 async function getDynamicRates(env) {
   const CACHE_KEY = 'SYSTEM_EXCHANGE_RATES_V2';
-  const CACHE_TTL = 86400000; // 24小时
+  const CACHE_TTL = 86400000; // 24小時
 
   try {
     const cached = await env.SUBSCRIPTIONS_KV.get(CACHE_KEY, { type: 'json' });
@@ -49,10 +49,10 @@ async function getDynamicRates(env) {
 
       return newRates;
     } else {
-      console.warn('[汇率] API 请求失败，使用兜底汇率');
+      console.warn('[匯率] API 請求失敗，使用兜底匯率');
     }
   } catch (error) {
-    console.error('[汇率] 获取过程出错:', error);
+    console.error('[匯率] 獲取過程出錯:', error);
   }
   return FALLBACK_RATES;
 }
@@ -203,7 +203,7 @@ function getExpenseByType(subscriptions, timezone, rates) {
       if (Number.isNaN(paymentDate.getTime())) return;
       const paymentParts = getTimezoneDateParts(paymentDate, timezone);
       if (paymentParts.year === currentYear) {
-        const type = sub.customType || '未分类';
+        const type = sub.customType || '未分類';
         const amountCNY = convertToCNY(payment.amount, payment.currency || sub.currency, rates);
         typeMap[type] = (typeMap[type] || 0) + amountCNY;
         total += amountCNY;
@@ -238,7 +238,7 @@ function getExpenseByCategory(subscriptions, timezone, rates) {
         const split = sub.category
           ? String(sub.category).split(CATEGORY_SEPARATOR_REGEX).map(c => c.trim()).filter(Boolean)
           : [];
-        const categories = split.length > 0 ? split : ['未分类'];
+        const categories = split.length > 0 ? split : ['未分類'];
         const amountCNY = convertToCNY(payment.amount, payment.currency || sub.currency, rates);
 
         categories.forEach(category => {

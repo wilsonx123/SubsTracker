@@ -29,7 +29,7 @@ async function handleThirdPartyNotify(request, env, config, url) {
 
   if (!expectedToken) {
     return new Response(
-      JSON.stringify({ message: '第三方 API 已禁用，请在后台配置访问令牌后使用' }),
+      JSON.stringify({ message: '第三方 API 已禁用，請在後台配置訪問令牌後使用' }),
       { status: 403, headers: { 'Content-Type': 'application/json' } }
     );
   }
@@ -37,14 +37,14 @@ async function handleThirdPartyNotify(request, env, config, url) {
   const tokenOk = providedToken ? await constantTimeEqual(providedToken, expectedToken) : false;
   if (!tokenOk) {
     return new Response(
-      JSON.stringify({ message: '访问未授权，令牌无效或缺失' }),
+      JSON.stringify({ message: '訪問未授權，令牌無效或缺失' }),
       { status: 401, headers: { 'Content-Type': 'application/json' } }
     );
   }
 
   if (request.method !== 'POST') {
     return new Response(
-      JSON.stringify({ message: '仅支持 POST 请求' }),
+      JSON.stringify({ message: '僅支持 POST 請求' }),
       { status: 405, headers: { 'Content-Type': 'application/json', Allow: 'POST' } }
     );
   }
@@ -53,7 +53,7 @@ async function handleThirdPartyNotify(request, env, config, url) {
     const parsed = await parseJsonObject(request);
     if (!parsed.ok) {
       return new Response(
-        JSON.stringify({ message: '请求体不是合法 JSON 对象' }),
+        JSON.stringify({ message: '請求體不是合法 JSON 對象' }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
@@ -64,7 +64,7 @@ async function handleThirdPartyNotify(request, env, config, url) {
 
     if (!content.trim()) {
       return new Response(
-        JSON.stringify({ message: '缺少必填参数 content' }),
+        JSON.stringify({ message: '缺少必填參數 content' }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
@@ -90,7 +90,7 @@ async function handleThirdPartyNotify(request, env, config, url) {
     if (dispatchResult.attempted === 0) {
       return new Response(
         JSON.stringify({
-          message: '发送失败：未启用任何通知渠道',
+          message: '發送失敗：未啓用任何通知渠道',
           response: { errcode: 1, errmsg: 'no_enabled_channels' }
         }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
@@ -100,7 +100,7 @@ async function handleThirdPartyNotify(request, env, config, url) {
     if (dispatchResult.successCount === 0) {
       return new Response(
         JSON.stringify({
-          message: '发送失败：所有已启用通知渠道均发送失败',
+          message: '發送失敗：所有已啓用通知渠道均發送失敗',
           response: {
             errcode: 1,
             errmsg: 'all_channels_failed',
@@ -113,7 +113,7 @@ async function handleThirdPartyNotify(request, env, config, url) {
 
     return new Response(
       JSON.stringify({
-        message: '发送成功',
+        message: '發送成功',
         response: {
           errcode: 0,
           errmsg: 'ok',
@@ -126,10 +126,10 @@ async function handleThirdPartyNotify(request, env, config, url) {
       { headers: { 'Content-Type': 'application/json' } }
     );
   } catch (error) {
-    console.error('[第三方API] 发送通知失败:', error);
+    console.error('[第三方API] 發送通知失敗:', error);
     return new Response(
       JSON.stringify({
-        message: '发送失败',
+        message: '發送失敗',
         response: {
           errcode: 1,
           errmsg: error && error.message ? error.message : String(error)

@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * auth + currency 边界
+ * auth + currency 邊界
  */
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
 // @ts-ignore
@@ -27,19 +27,19 @@ afterEach(() => {
 });
 
 describe('convertToCNY', () => {
-  // Frankfurter base=CNY 口径：1 CNY = rate 外币
+  // Frankfurter base=CNY 口徑：1 CNY = rate 外幣
   const rates = { CNY: 1, USD: 0.14, EUR: 0.125 };
 
-  it('CNY 原样', () => {
+  it('CNY 原樣', () => {
     expect(convertToCNY(10, 'CNY', rates)).toBe(10);
   });
 
-  it('USD 用 base=CNY 汇率换算 amount/rate', () => {
+  it('USD 用 base=CNY 匯率換算 amount/rate', () => {
     expect(convertToCNY(14, 'USD', rates)).toBeCloseTo(100, 4);
     expect(convertToCNY(10, 'EUR', rates)).toBeCloseTo(80, 4);
   });
 
-  it('FALLBACK_RATES 口径与 base=CNY 一致（TWD/USD/JPY 不倒置）', () => {
+  it('FALLBACK_RATES 口徑與 base=CNY 一致（TWD/USD/JPY 不倒置）', () => {
     // 100 TWD ≈ 22 CNY（不是 454 CNY）
     const twd = convertToCNY(100, 'TWD', FALLBACK_RATES);
     expect(twd).toBeGreaterThan(15);
@@ -54,18 +54,18 @@ describe('convertToCNY', () => {
     expect(jpy).toBeLessThan(65);
   });
 
-  it('未知币种不抛错，返回原金额', () => {
+  it('未知幣種不拋錯，返回原金額', () => {
     expect(convertToCNY(5, 'XYZ', rates)).toBe(5);
   });
 
-  it('非正金额返回 0', () => {
+  it('非正金額返回 0', () => {
     expect(convertToCNY(0, 'USD', rates)).toBe(0);
     expect(convertToCNY(-1, 'USD', rates)).toBe(0);
   });
 });
 
 describe('getDynamicRates', () => {
-  it('API 失败时返回 FALLBACK', async () => {
+  it('API 失敗時返回 FALLBACK', async () => {
     vi.stubGlobal('fetch', async () => ({ ok: false, status: 500 }));
     const rates = await getDynamicRates(env);
     expect(rates.CNY).toBe(1);
@@ -73,7 +73,7 @@ describe('getDynamicRates', () => {
     expect(rates.TWD).toBeGreaterThan(1);
   });
 
-  it('API 成功时合并并缓存', async () => {
+  it('API 成功時合併並緩存', async () => {
     vi.stubGlobal('fetch', async () => ({
       ok: true,
       json: async () => ({ rates: { USD: 0.141, EUR: 0.129 } })
@@ -81,7 +81,7 @@ describe('getDynamicRates', () => {
     const rates = await getDynamicRates(env);
     expect(rates.USD).toBe(0.141);
     expect(rates.TWD).toBe(FALLBACK_RATES.TWD);
-    // 第二次应走缓存，不再 fetch
+    // 第二次應走緩存，不再 fetch
     let called = 0;
     vi.stubGlobal('fetch', async () => {
       called++;
@@ -93,17 +93,17 @@ describe('getDynamicRates', () => {
   });
 });
 
-describe('支出与即将续费边界', () => {
-  it('到期当天 00:01 后仍保留在即将续费列表（daysUntilRenewal=0）', () => {
+describe('支出與即將續費邊界', () => {
+  it('到期當天 00:01 後仍保留在即將續費列表（daysUntilRenewal=0）', () => {
     vi.useFakeTimers();
-    // 北京时间 2026-06-15 10:00:00
+    // 北京時間 2026-06-15 10:00:00
     vi.setSystemTime(new Date('2026-06-15T02:00:00.000Z'));
     const subs = [
       {
         id: 'today',
         name: '今日到期',
         isActive: true,
-        expiryDate: '2026-06-14T16:00:00.000Z', // 北京时间 2026-06-15 00:00:00
+        expiryDate: '2026-06-14T16:00:00.000Z', // 北京時間 2026-06-15 00:00:00
         amount: 20,
         currency: 'CNY'
       }
@@ -113,7 +113,7 @@ describe('支出与即将续费边界', () => {
     expect(upcoming[0].daysUntilRenewal).toBe(0);
   });
 
-  it('支付记录优先使用 payment.currency 且跳过非法日期，纯分隔符分类归入未分类', () => {
+  it('支付記錄優先使用 payment.currency 且跳過非法日期，純分隔符分類歸入未分類', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-06-15T02:00:00.000Z'));
     const rates = { CNY: 1, USD: 0.14 };
@@ -133,18 +133,18 @@ describe('支出与即将续费边界', () => {
     expect(monthly.amount).toBeCloseTo(100, 4);
     const byCat = getExpenseByCategory(subs, 'Asia/Shanghai', rates);
     expect(byCat).toHaveLength(1);
-    expect(byCat[0].category).toBe('未分类');
+    expect(byCat[0].category).toBe('未分類');
     expect(byCat[0].percentage).toBe(100);
   });
 });
 
-describe('JWT 边界', () => {
+describe('JWT 邊界', () => {
   it('空 token/secret → null', async () => {
     expect(await verifyJWT('', 's')).toBeNull();
     expect(await verifyJWT('a.b.c', '')).toBeNull();
   });
 
-  it('格式错误 → null', async () => {
+  it('格式錯誤 → null', async () => {
     expect(await verifyJWT('not-a-jwt', 's')).toBeNull();
   });
 });

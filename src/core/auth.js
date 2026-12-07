@@ -25,7 +25,7 @@ const CryptoJS = {
 };
 
 /**
- * 常量时间字符串比较（通过 SHA-256 归一化长度 + XOR，降低时序侧信道风险）。
+ * 常量時間字符串比較（通過 SHA-256 歸一化長度 + XOR，降低時序側信道風險）。
  *
  * @param {string} a
  * @param {string} b
@@ -47,7 +47,7 @@ async function constantTimeEqual(a, b) {
   return diff === 0;
 }
 
-/** UTF-8 安全 Base64URL 编码（支持中文等非 Latin1 用户名） */
+/** UTF-8 安全 Base64URL 編碼（支持中文等非 Latin1 用户名） */
 function utf8ToBase64Url(str) {
   const bytes = new TextEncoder().encode(str);
   let binary = '';
@@ -57,7 +57,7 @@ function utf8ToBase64Url(str) {
   return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-/** 兼容标准 Base64 与 Base64URL 的 UTF-8 解码 */
+/** 兼容標準 Base64 與 Base64URL 的 UTF-8 解碼 */
 function base64ToUtf8(input) {
   const normalized = String(input || '').replace(/-/g, '+').replace(/_/g, '/');
   const pad = normalized.length % 4 === 0 ? '' : '='.repeat(4 - (normalized.length % 4));
@@ -101,14 +101,14 @@ async function verifyJWT(token, secret) {
     }
 
     const payload = JSON.parse(base64ToUtf8(payloadBase64));
-    // 必须具备合法的 exp，避免永不过期的伪造/异常 token
+    // 必須具備合法的 exp，避免永不過期的偽造/異常 token
     const exp = Number(payload && payload.exp);
     if (!Number.isFinite(exp) || exp < Math.floor(Date.now() / 1000)) {
       return null;
     }
     return payload;
   } catch (error) {
-    console.error('[JWT] 验证过程出错:', error);
+    console.error('[JWT] 驗證過程出錯:', error);
     return null;
   }
 }

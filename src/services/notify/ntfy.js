@@ -2,13 +2,13 @@
 /**
  * ntfy 通知渠道
  *
- * 文档：https://docs.ntfy.sh/publish/
- * 默认公共服务器 https://ntfy.sh，也可填自建地址。
+ * 文檔：https://docs.ntfy.sh/publish/
+ * 默認公共服務器 https://ntfy.sh，也可填自建地址。
  *
  * 配置：
- * - NTFY_SERVER  默认 https://ntfy.sh
- * - NTFY_TOPIC   主题名（必填）
- * - NTFY_TOKEN   可选 Bearer Token（受保护主题）
+ * - NTFY_SERVER  默認 https://ntfy.sh
+ * - NTFY_TOPIC   主題名（必填）
+ * - NTFY_TOKEN   可選 Bearer Token（受保護主題）
  */
 import {
   ok,
@@ -34,7 +34,7 @@ export const ntfyChannel = {
 
   async send(payload, config) {
     const v = ntfyChannel.validateConfig(config);
-    if (!v.ok) return fail('ntfy', v.error || '配置无效');
+    if (!v.ok) return fail('ntfy', v.error || '配置無效');
 
     const rawServer = config.NTFY_SERVER ? String(config.NTFY_SERVER).trim() : '';
     const server = (rawServer || 'https://ntfy.sh').replace(/\/+$/, '');
@@ -43,8 +43,8 @@ export const ntfyChannel = {
 
     /** @type {Record<string, string>} */
     const headers = {
-      // HTTP 头必须为 ByteString；含中文/Emoji 时按 ntfy 支持的 RFC 2047 UTF-8 Base64 编码
-      Title: encodeRfc2047(payload.title || '订阅提醒'),
+      // HTTP 頭必須為 ByteString；含中文/Emoji 時按 ntfy 支持的 RFC 2047 UTF-8 Base64 編碼
+      Title: encodeRfc2047(payload.title || '訂閲提醒'),
       'Content-Type': 'text/plain; charset=utf-8'
     };
     const token = config.NTFY_TOKEN ? String(config.NTFY_TOKEN).trim() : '';
@@ -66,7 +66,7 @@ export const ntfyChannel = {
         const text = await r.text().catch(() => '');
         return fail('ntfy', `HTTP ${r.status}`, text);
       }
-      // ntfy 成功通常返回 JSON，但也可能是空；不强制解析
+      // ntfy 成功通常返回 JSON，但也可能是空；不強制解析
       const raw = await r.json().catch(() => ({}));
       return ok('ntfy', raw);
     } catch (err) {
@@ -76,13 +76,13 @@ export const ntfyChannel = {
 
   async test(config) {
     return ntfyChannel.send(
-      { title: '订阅管理 - 测试通知', content: '这是一条 ntfy 测试通知。' },
+      { title: '訂閲管理 - 測試通知', content: '這是一條 ntfy 測試通知。' },
       config
     );
   }
 };
 
-/** @deprecated 旧版兼容函数 */
+/** @deprecated 舊版兼容函數 */
 export async function sendNtfyNotification(title, content, config) {
   const r = await ntfyChannel.send({ title, content }, config);
   if (!r.success) console.error('[ntfy]', r.error);

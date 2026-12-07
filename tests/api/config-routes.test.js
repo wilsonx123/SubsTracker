@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * 配置读写与敏感字段脱敏
+ * 配置讀寫與敏感字段脱敏
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 // @ts-ignore
@@ -44,12 +44,12 @@ beforeEach(clearKv);
 afterEach(() => vi.restoreAllMocks());
 
 describe('GET /api/config', () => {
-  it('未登录 401', async () => {
+  it('未登錄 401', async () => {
     const res = await app.request('/api/config', {}, env);
     expect(res.status).toBe(401);
   });
 
-  it('敏感字段脱敏 + CONFIGURED 标记', async () => {
+  it('敏感字段脱敏 + CONFIGURED 標記', async () => {
     const cookie = await loginCookie();
     const res = await app.request('/api/config', { headers: { Cookie: cookie } }, env);
     expect(res.status).toBe(200);
@@ -65,7 +65,7 @@ describe('GET /api/config', () => {
 });
 
 describe('POST /api/config', () => {
-  it('空字符串不误清空已有 Token', async () => {
+  it('空字符串不誤清空已有 Token', async () => {
     const cookie = await loginCookie();
     const res = await app.request(
       '/api/config',
@@ -88,7 +88,7 @@ describe('POST /api/config', () => {
     expect(stored.TIMEZONE).toBe('UTC');
   });
 
-  it('CLEAR_SECRET_FIELDS 可显式清空', async () => {
+  it('CLEAR_SECRET_FIELDS 可顯式清空', async () => {
     const cookie = await loginCookie();
     await app.request(
       '/api/config',
@@ -106,7 +106,7 @@ describe('POST /api/config', () => {
     expect(stored.TG_BOT_TOKEN).toBe('');
   });
 
-  it('无效时区返回 400；空 PAYMENT_HISTORY_LIMIT 不误重置为 10；非法通知小时被过滤', async () => {
+  it('無效時區返回 400；空 PAYMENT_HISTORY_LIMIT 不誤重置為 10；非法通知小時被過濾', async () => {
     const cookie = await loginCookie();
     const badTz = await app.request('/api/config', {
       method: 'POST',
@@ -129,7 +129,7 @@ describe('POST /api/config', () => {
     expect(stored.NOTIFICATION_HOURS).toEqual(['08', '23']);
   });
 
-  it('修改密码轮换 JWT_SECRET 并签发新 Cookie，旧 Cookie 立即失效', async () => {
+  it('修改密碼輪換 JWT_SECRET 並簽發新 Cookie，舊 Cookie 立即失效', async () => {
     const oldCookie = await loginCookie();
     const res = await app.request('/api/config', {
       method: 'POST',
@@ -152,7 +152,7 @@ describe('POST /api/config', () => {
 });
 
 describe('POST /api/test-notification (WPUSH)', () => {
-  it('未保存的空渠道和 Topic 覆盖已保存值', async () => {
+  it('未保存的空渠道和 Topic 覆蓋已保存值', async () => {
     const cookie = await loginCookie();
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response(JSON.stringify({ code: 0 }), { status: 200 })
@@ -170,7 +170,7 @@ describe('POST /api/test-notification (WPUSH)', () => {
     expect(sentBody).not.toHaveProperty('topic_code');
   });
 
-  it('更改 Webhook 目标域名时不把已保存的敏感 Headers 发往新域名', async () => {
+  it('更改 Webhook 目標域名時不把已保存的敏感 Headers 發往新域名', async () => {
     await env.SUBSCRIPTIONS_KV.put(
       'config',
       JSON.stringify({
@@ -211,7 +211,7 @@ describe('POST /api/test-notification (WPUSH)', () => {
     expect(JSON.stringify(sentHeaders)).not.toContain('SECRET_HEADER_VALUE');
   });
 
-  it('测试失败时返回脱敏后的具体错误原因', async () => {
+  it('測試失敗時返回脱敏後的具體錯誤原因', async () => {
     const cookie = await loginCookie();
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response(JSON.stringify({ ok: false, description: 'Bad Request: chat not found bot-secret' }), {

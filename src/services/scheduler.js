@@ -1,28 +1,28 @@
-// 注：本文件暂不启用 // @ts-check，因 lunar 库返回类型分支较多，类型清理推迟到后续 Task。
+// 注：本文件暫不啓用 // @ts-check，因 lunar 庫返回類型分支較多，類型清理推遲到後續 Task。
 /**
- * 定时任务调度器
+ * 定時任務調度器
  *
- * ── 修复的核心问题（#91 / #52 / #166 根因）─────────────────
- * 旧调度器把"当前 UTC 时刻的小时"当作"用户本地小时"来对比 NOTIFICATION_HOURS，
- * 配合"通知时段语义不一致"的文档表述，造成大量"不响 / 错时响"。
+ * ── 修復的核心問題（#91 / #52 / #166 根因）─────────────────
+ * 舊調度器把"當前 UTC 時刻的小時"當作"用户本地小時"來對比 NOTIFICATION_HOURS，
+ * 配合"通知時段語義不一致"的文檔表述，造成大量"不響 / 錯時響"。
  *
- * 修复：
- * 1. 统一时区基准：通过 getNowInTimezone(config.TIMEZONE) 取用户 TZ 下的 hourString
- *    与 NOTIFICATION_HOURS（按用户 TZ 解释）比对，语义清晰。
- * 2. 多提醒规则：从 reminders.repo 加载每个订阅的规则数组，逐条调
- *    reminder-engine.shouldFire 判断（不再单点 reminderUnit/reminderValue）。
- * 3. 去重粒度细化：dedup key 改为 (subId × ruleId × ymdh-local)，避免一条订阅
- *    多规则相互打架。
- * 4. 结构化日志：每次执行写一条 sched_log；每条通知发送（成功/失败）写 notify_log。
+ * 修復：
+ * 1. 統一時區基準：通過 getNowInTimezone(config.TIMEZONE) 取用户 TZ 下的 hourString
+ *    與 NOTIFICATION_HOURS（按用户 TZ 解釋）比對，語義清晰。
+ * 2. 多提醒規則：從 reminders.repo 加載每個訂閲的規則數組，逐條調
+ *    reminder-engine.shouldFire 判斷（不再單點 reminderUnit/reminderValue）。
+ * 3. 去重粒度細化：dedup key 改為 (subId × ruleId × ymdh-local)，避免一條訂閲
+ *    多規則相互打架。
+ * 4. 結構化日誌：每次執行寫一條 sched_log；每條通知發送（成功/失敗）寫 notify_log。
  *
- * 数据流：
+ * 數據流：
  *   Cron tick →
  *     ensureMigrations →
  *     load config + subs + rules →
  *     check window →
  *     for each (sub, rule):
  *       - daysDiff/hoursDiff 用 getDaysBetween（按用户 TZ）算
- *       - 自动续订（针对 sub 整体，仅算一次）
+ *       - 自動續訂（針對 sub 整體，僅算一次）
  *       - shouldFire? → dedupe → dispatch.send → notify_log
  *     → sched_log
  *
@@ -52,7 +52,7 @@ const LAST_FIRE_TTL_SEC = 60 * 60 * 24 * 60; // 60 天
 const VALID_PERIOD_UNITS = new Set(['day', 'month', 'year']);
 
 /**
- * 日级规则（before_expiry/days、on_expiry）按本地日期去重；小时级与 after_expiry 按本地小时。
+ * 日級規則（before_expiry/days、on_expiry）按本地日期去重；小時級與 after_expiry 按本地小時。
  * @param {import('../data/reminders.repo.js').ReminderRule} rule
  * @param {{ year: number, month: number, day: number, hourString: string }} nowParts
  */
@@ -86,7 +86,7 @@ async function writeLastFireAt(env, subId, ruleId, iso) {
 }
 
 /**
- * 入口：被 Cron 触发的 scheduled() 调用。
+ * 入口：被 Cron 觸發的 scheduled() 調用。
  *
  * @param {{ SUBSCRIPTIONS_KV: KVNamespace }} env
  * @returns {Promise<import('../data/scheduler-logs.repo.js').SchedulerLogEntry|null>}
@@ -105,7 +105,7 @@ export async function checkExpiringSubscriptions(env) {
           .map((h) => {
             const up = h.toUpperCase();
             if (up === '*' || up === 'ALL') return '*';
-            // 仅对纯数字做两位补齐；'*' 之类通配符保持原样
+            // 僅對純數字做兩位補齊；'*' 之類通配符保持原樣
             return /^\d+$/.test(h) ? h.padStart(2, '0') : up;
           })
       : [];
@@ -115,7 +115,7 @@ export async function checkExpiringSubscriptions(env) {
       normalizedHours.includes('ALL') ||
       normalizedHours.includes(now.hourString);
 
-    // 直接从 repo 读取纯订阅数据，避免多做一轮 N 次规则读取以及把派生字段写回 sub:{id}
+    // 直接從 repo 讀取純訂閲數據，避免多做一輪 N 次規則讀取以及把派生字段寫回 sub:{id}
     const subscriptions = await subRepo.listAll(env);
     let activeCount = 0;
     let matchedCount = 0;
@@ -138,7 +138,7 @@ export async function checkExpiringSubscriptions(env) {
       let daysDiff = getDaysBetween(now.utc, expiryDate, timezone);
       let hoursDiff = (expiryDate.getTime() - now.utc.getTime()) / MS_PER_HOUR;
 
-      // 自动续订：已过期 + autoRenew=true → 推进到期日并写支付记录（无论是否在通知时段都执行）
+      // 自動續訂：已過期 + autoRenew=true → 推進到期日並寫支付記錄（無論是否在通知時段都執行）
       if (subscription.autoRenew && daysDiff < 0) {
         const renewed = autoRenew(subscription, now.utc, timezone, config);
         if (renewed) {
@@ -157,13 +157,13 @@ export async function checkExpiringSubscriptions(env) {
       activeEvaluated.push({ sub: subscription, daysDiff, hoursDiff });
     }
 
-    // 持久化自动续订结果
+    // 持久化自動續訂結果
     if (updatedSubsToSave.length > 0) {
       await subRepo.saveMany(env, updatedSubsToSave);
-      console.log(`[定时任务] 已自动续订 ${updatedSubsToSave.length} 个订阅`);
+      console.log(`[定時任務] 已自動續訂 ${updatedSubsToSave.length} 個訂閲`);
     }
 
-    // 不在通知时段 → 跳过规则与去重 KV 读取，写日志后直接返回
+    // 不在通知時段 → 跳過規則與去重 KV 讀取，寫日誌後直接返回
     if (!inWindow) {
       const entry = await schedulerLogsRepo.writeLog(env, {
         startedAt: startedAtIso,
@@ -178,12 +178,12 @@ export async function checkExpiringSubscriptions(env) {
         sentCount: 0,
         autoRenewedCount,
         status: 'skipped',
-        reason: `当前${timezone} ${now.hourString}点不在允许发送的小时 [${normalizedHours.join(',') || '未限制=每小时'}] 内（正常跳过，不会发通知）`
+        reason: `當前${timezone} ${now.hourString}點不在允許發送的小時 [${normalizedHours.join(',') || '未限制=每小時'}] 內（正常跳過，不會發通知）`
       });
       return entry;
     }
 
-    // 并行加载所有活跃订阅的提醒规则；显式保存为空数组 [] 时保持静音，仅当 key 缺失时回退 legacy 规则
+    // 並行加載所有活躍訂閲的提醒規則；顯式保存為空數組 [] 時保持靜音，僅當 key 缺失時回退 legacy 規則
     const rulesList = await Promise.all(
       activeEvaluated.map(async ({ sub }) => {
         const rawRules = await remindersRepo.listForSubscriptionRaw(env, sub.id);
@@ -201,7 +201,7 @@ export async function checkExpiringSubscriptions(env) {
       const { sub: subscription, daysDiff, hoursDiff } = activeEvaluated[i];
       const rules = rulesList[i];
       for (const rule of rules) {
-        // 仅在真正已过期（daysDiff < 0）时才读 lastFireAt，减少无谓 KV 读取
+        // 僅在真正已過期（daysDiff < 0）時才讀 lastFireAt，減少無謂 KV 讀取
         const lastFireAtIso =
           rule.type === 'after_expiry' && daysDiff < 0
             ? (await readLastFireAt(env, subscription.id, rule.id)) || undefined
@@ -218,7 +218,7 @@ export async function checkExpiringSubscriptions(env) {
       }
     }
 
-    // 在时段：先并行查重（不预占），发送成功后再写 dedupe / lastFire
+    // 在時段：先並行查重（不預佔），發送成功後再寫 dedupe / lastFire
     const nowParts = {
       year: now.parts.year,
       month: now.parts.month,
@@ -260,17 +260,17 @@ export async function checkExpiringSubscriptions(env) {
         status: matchedCount > 0 ? 'skipped' : 'ok',
         reason:
           matchedCount > 0
-            ? `命中 ${matchedCount} 条规则但全部在去重窗口内（跳过 ${dedupedCount}）`
-            : '本次未命中任何提醒规则'
+            ? `命中 ${matchedCount} 條規則但全部在去重窗口內（跳過 ${dedupedCount}）`
+            : '本次未命中任何提醒規則'
       });
       return entry;
     }
 
-    // 排序：按剩余天数升序，更紧迫的在前
+    // 排序：按剩餘天數升序，更緊迫的在前
     ready.sort((a, b) => a.daysDiff - b.daysDiff);
 
-    // 一次性聚合所有订阅成一条通知（与既有渠道契约一致）
-    // notify_log 按 (subId, ruleId, channel) 维度落，仍可细粒度查询
+    // 一次性聚合所有訂閲成一條通知（與既有渠道契約一致）
+    // notify_log 按 (subId, ruleId, channel) 維度落，仍可細粒度查詢
     const enrichedSubs = ready.map((c) => ({
       ...c.sub,
       daysRemaining: c.daysDiff,
@@ -278,9 +278,9 @@ export async function checkExpiringSubscriptions(env) {
       matchedReminderRule: c.rule
     }));
     const content = formatNotificationContent(enrichedSubs, config);
-    const title = '订阅到期/续费提醒';
+    const title = '訂閲到期/續費提醒';
 
-    // 给 dispatch 提供主 subId+ruleId（聚合通知用第一条做归属）
+    // 給 dispatch 提供主 subId+ruleId（聚合通知用第一條做歸屬）
     const primary = ready[0];
     const dispatchResult = await dispatch(
       { title, content },
@@ -289,7 +289,7 @@ export async function checkExpiringSubscriptions(env) {
         env,
         subId: primary.sub.id,
         ruleId: primary.rule.id,
-        logPrefix: '[定时任务]',
+        logPrefix: '[定時任務]',
         metadata: {
           tags: enrichedSubs.map((s) => s.name),
           daysRemaining: primary.daysDiff,
@@ -300,7 +300,7 @@ export async function checkExpiringSubscriptions(env) {
     );
     sentCount = dispatchResult.successCount;
 
-    // 仅在至少一渠道成功时写入去重与 lastFire，失败可在后续 tick 重试
+    // 僅在至少一渠道成功時寫入去重與 lastFire，失敗可在後續 tick 重試
     if (dispatchResult.successCount > 0) {
       const firedAt = now.utc.toISOString();
       await Promise.all(
@@ -328,8 +328,8 @@ export async function checkExpiringSubscriptions(env) {
       status: dispatchResult.failedCount > 0 && sentCount === 0 ? 'error' : 'ok',
       reason:
         dispatchResult.attempted > 0
-          ? `发送到 ${dispatchResult.attempted} 个渠道，成功 ${dispatchResult.successCount} / 失败 ${dispatchResult.failedCount}`
-          : '未启用任何通知渠道',
+          ? `發送到 ${dispatchResult.attempted} 個渠道，成功 ${dispatchResult.successCount} / 失敗 ${dispatchResult.failedCount}`
+          : '未啓用任何通知渠道',
       extra: {
         candidates: ready.map((c) => ({
           subId: c.sub.id,
@@ -344,7 +344,7 @@ export async function checkExpiringSubscriptions(env) {
     });
     return entry;
   } catch (error) {
-    console.error('[定时任务] 执行失败:', error);
+    console.error('[定時任務] 執行失敗:', error);
     try {
       return await schedulerLogsRepo.writeLog(env, {
         startedAt: startedAtIso,
@@ -359,22 +359,22 @@ export async function checkExpiringSubscriptions(env) {
         sentCount: 0,
         autoRenewedCount: 0,
         status: 'error',
-        reason: '执行异常: ' + (error && error.message ? error.message : String(error))
+        reason: '執行異常: ' + (error && error.message ? error.message : String(error))
       });
     } catch (logErr) {
-      console.error('[定时任务] 写入错误日志失败:', logErr);
+      console.error('[定時任務] 寫入錯誤日誌失敗:', logErr);
       return null;
     }
   }
 }
 
 /**
- * 自动续订：把已过期的订阅按周期推进，生成 auto 类型支付记录。
+ * 自動續訂：把已過期的訂閲按週期推進，生成 auto 類型支付記錄。
  *
- * 按"cycle / reset 模式 + 公历 / 农历分支。
+ * 按"cycle / reset 模式 + 公曆 / 農曆分支。
  *
  * @param {any} sub
- * @param {Date} now UTC 时刻
+ * @param {Date} now UTC 時刻
  * @param {string} timezone
  * @param {any} config
  * @returns {{ next: any } | null}
@@ -471,8 +471,8 @@ function autoRenew(sub, now, timezone, config) {
     amount: sub.amount || 0,
     currency: sub.currency || 'CNY',
     type: 'auto',
-    note: `自动续订 (${mode === 'reset' ? '重置模式' : '接续模式'}${
-      periodsAdded > 1 ? ', 补齐' + periodsAdded + '周期' : ''
+    note: `自動續訂 (${mode === 'reset' ? '重置模式' : '接續模式'}${
+      periodsAdded > 1 ? ', 補齊' + periodsAdded + '週期' : ''
     })`,
     periodStart: newStartDate.toISOString(),
     periodEnd: newExpiryDate.toISOString()

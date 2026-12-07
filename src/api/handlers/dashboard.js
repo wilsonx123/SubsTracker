@@ -1,11 +1,11 @@
-// 注：dashboard 业务逻辑较多，此处不启用 // @ts-check（依赖外部 currency 模块的复杂返回类型）
+// 注：dashboard 業務邏輯較多，此處不啓用 // @ts-check（依賴外部 currency 模塊的複雜返回類型）
 /**
- * 仪表盘统计 handler
+ * 儀表盤統計 handler
  *
- * 改动：
- * - 用户时区从 config.TIMEZONE 读取（不再硬编码 'UTC'）
- * - schedulerStatus / schedulerStatusHistory 从新的 scheduler-logs.repo 取
- *   旧 'scheduler_status' / 'scheduler_status_history' 已废弃（迁移会清掉）
+ * 改動：
+ * - 用户時區從 config.TIMEZONE 讀取（不再硬編碼 'UTC'）
+ * - schedulerStatus / schedulerStatusHistory 從新的 scheduler-logs.repo 取
+ *   舊 'scheduler_status' / 'scheduler_status_history' 已廢棄（遷移會清掉）
  *
  */
 import { getAllSubscriptions } from '../../data/subscriptions.js';
@@ -22,7 +22,7 @@ import { getCurrentTimeInTimezone, getDaysBetween } from '../../core/time.js';
 import * as schedulerLogsRepo from '../../data/scheduler-logs.repo.js';
 
 /**
- * 从调度日志条目提取渠道发送统计（兼容 extra.channelResults 与老结构 sendResult）。
+ * 從調度日誌條目提取渠道發送統計（兼容 extra.channelResults 與老結構 sendResult）。
  *
  * @param {any} entry
  * @returns {{ attempted: number, successCount: number, failedCount: number }}
@@ -55,7 +55,7 @@ function deriveSendResult(entry) {
 }
 
 /**
- * 将 scheduler-logs.repo 的原始条目规范化为前后端统一结构（同时保留原始字段与兼容字段）。
+ * 將 scheduler-logs.repo 的原始條目規範化為前後端統一結構（同時保留原始字段與兼容字段）。
  *
  * @param {any} entry
  */
@@ -88,7 +88,7 @@ async function handleDashboardStats(env, config) {
     const subscriptions = await getAllSubscriptions(env);
     const timezone = (config && config.TIMEZONE) || 'UTC';
 
-    /** 从结构化日志库读最新调度状态，统一映射 schedulerStatus 与 schedulerStatusHistory */
+    /** 從結構化日誌庫讀最新調度狀態，統一映射 schedulerStatus 與 schedulerStatusHistory */
     let schedulerStatus = null;
     let schedulerStatusHistory = [];
     try {
@@ -98,7 +98,7 @@ async function handleDashboardStats(env, config) {
         schedulerStatus = schedulerStatusHistory[0];
       }
     } catch (error) {
-      console.error('读取调度日志失败:', error);
+      console.error('讀取調度日誌失敗:', error);
     }
 
     const rates = await getDynamicRates(env);
@@ -136,18 +136,18 @@ async function handleDashboardStats(env, config) {
           expenseByCategory,
           schedulerStatus,
           schedulerStatusHistory,
-          /** 新增：用户时区（前端可据此显示） */
+          /** 新增：用户時區（前端可據此顯示） */
           timezone
         }
       }),
       { headers: { 'Content-Type': 'application/json' } }
     );
   } catch (error) {
-    console.error('获取仪表盘统计失败:', error);
+    console.error('獲取儀表盤統計失敗:', error);
     return new Response(
       JSON.stringify({
         success: false,
-        message: '获取统计数据失败: ' + (error && error.message ? error.message : error)
+        message: '獲取統計數據失敗: ' + (error && error.message ? error.message : error)
       }),
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     );

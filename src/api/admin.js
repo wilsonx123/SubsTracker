@@ -36,8 +36,8 @@ async function handleAdminRequest(request, env) {
       headers: { 'Content-Type': 'text/html; charset=utf-8' }
     });
   } catch (error) {
-    console.error('[管理页面] 处理请求时出错:', error);
-    return new Response('服务器内部错误', {
+    console.error('[管理頁面] 處理請求時出錯:', error);
+    return new Response('服務器內部錯誤', {
       status: 500,
       headers: { 'Content-Type': 'text/plain; charset=utf-8' }
     });

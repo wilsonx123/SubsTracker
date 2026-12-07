@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>仪表盘 - SubsTracker</title>
+  <title>儀表盤 - SubsTracker</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
   ${themeResources}  <style>
@@ -40,7 +40,7 @@
     .empty-state{text-align:center;padding:3rem 1rem;color:#9ca3af}
     .empty-state-icon{font-size:3rem;margin-bottom:1rem;opacity:0.5}
     .empty-state-text{font-size:0.875rem}
-    /* === Dashboard 暗黑模式修复 === */
+    /* === Dashboard 暗黑模式修復 === */
     html.dark .stat-card {
       background: #1f2937; /* 深色卡片背景 */
       box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
@@ -53,13 +53,13 @@
     html.dark .stat-card-trend.down { background: rgba(239, 68, 68, 0.2); }
     html.dark .list-item:hover { background: #374151; }
     html.dark .list-item:not(:last-child) { border-bottom-color: #374151; }
-    html.dark .list-item-name { color: #f3f4f6; } /* 列表项名称变白 */
+    html.dark .list-item-name { color: #f3f4f6; } /* 列表項名稱變白 */
     html.dark .list-item-meta { color: #9ca3af; }
     html.dark .list-item-badge { background: #3730a3; color: #c7d2fe; }
-    html.dark .ranking-item-name { color: #f3f4f6; } /* 排行榜名称变白 */
-    html.dark .ranking-item-amount { color: #e5e7eb; } /* 金额变白 */
+    html.dark .ranking-item-name { color: #f3f4f6; } /* 排行榜名稱變白 */
+    html.dark .ranking-item-amount { color: #e5e7eb; } /* 金額變白 */
     html.dark .ranking-progress { background: #374151; }
-    /* 修复右上角标签与状态徽章在暗黑模式下的对比度 */
+    /* 修復右上角標籤與狀態徽章在暗黑模式下的對比度 */
     html.dark .bg-indigo-100 { background-color: rgba(99, 102, 241, 0.2) !important; color: #a5b4fc !important; }
     html.dark .text-indigo-800 { color: #c7d2fe !important; }
     html.dark .bg-green-100 { background-color: rgba(16, 185, 129, 0.2) !important; }
@@ -83,31 +83,31 @@
         <div class="flex items-center flex-shrink-0">
           <div class="flex items-center">
             <i class="fas fa-calendar-check text-indigo-600 text-2xl mr-2"></i>
-            <span class="font-bold text-xl text-gray-800">订阅管理系统</span>
+            <span class="font-bold text-xl text-gray-800">訂閲管理系統</span>
           </div>
           <span id="systemTimeDisplay" class="ml-4 text-base text-indigo-600 font-normal hidden md:block pt-1"></span>
         </div>
         
         <div class="hidden md:flex items-center space-x-4 ml-auto">
           <a href="/admin/dashboard" class="text-indigo-600 border-b-2 border-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition">
-            <i class="fas fa-chart-line mr-1"></i>仪表盘
+            <i class="fas fa-chart-line mr-1"></i>儀表盤
           </a>
           <a href="/admin" class="text-gray-700 hover:text-gray-900 border-b-2 border-transparent hover:border-gray-300 px-3 py-2 rounded-md text-sm font-medium transition">
-            <i class="fas fa-list mr-1"></i>订阅列表
+            <i class="fas fa-list mr-1"></i>訂閲列表
           </a>
           <a href="/admin/notify-logs" class="text-gray-700 hover:text-gray-900 border-b-2 border-transparent hover:border-gray-300 px-3 py-2 rounded-md text-sm font-medium transition">
-            <i class="fas fa-history mr-1"></i>通知历史
+            <i class="fas fa-history mr-1"></i>通知歷史
           </a>
           <a href="/admin/config" class="text-gray-700 hover:text-gray-900 border-b-2 border-transparent hover:border-gray-300 px-3 py-2 rounded-md text-sm font-medium transition">
-            <i class="fas fa-cog mr-1"></i>系统配置
+            <i class="fas fa-cog mr-1"></i>系統配置
           </a>
           <a href="/api/logout" class="text-gray-700 hover:text-red-600 border-b-2 border-transparent hover:border-red-300 px-3 py-2 rounded-md text-sm font-medium transition">
-            <i class="fas fa-sign-out-alt mr-1"></i>退出登录
+            <i class="fas fa-sign-out-alt mr-1"></i>退出登錄
           </a>
         </div>
 
         <div class="flex items-center md:hidden ml-auto">
-          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-label="切换导航菜单" class="text-gray-600 hover:text-indigo-600 focus:outline-none p-2 rounded-md hover:bg-gray-100 active:bg-gray-200 transition-colors">
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-label="切換導航菜單" class="text-gray-600 hover:text-indigo-600 focus:outline-none p-2 rounded-md hover:bg-gray-100 active:bg-gray-200 transition-colors">
             <i class="fas fa-bars text-xl"></i>
           </button>
         </div>
@@ -118,19 +118,19 @@
       <div class="px-4 pt-2 pb-4 space-y-2">
         <div id="mobileTimeDisplay" class="px-3 py-2 text-xs text-indigo-600 text-right border-b border-gray-100 mb-2"></div>
         <a href="/admin/dashboard" class="block px-3 py-3 rounded-md text-base font-medium text-indigo-600 bg-indigo-50">
-          <i class="fas fa-chart-line w-6 text-center mr-2"></i>仪表盘
+          <i class="fas fa-chart-line w-6 text-center mr-2"></i>儀表盤
         </a>
         <a href="/admin" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 active:bg-indigo-100 transition-colors">
-          <i class="fas fa-list w-6 text-center mr-2"></i>订阅列表
+          <i class="fas fa-list w-6 text-center mr-2"></i>訂閲列表
         </a>
         <a href="/admin/notify-logs" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 active:bg-indigo-100 transition-colors">
-          <i class="fas fa-history w-6 text-center mr-2"></i>通知历史
+          <i class="fas fa-history w-6 text-center mr-2"></i>通知歷史
         </a>
         <a href="/admin/config" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 active:bg-indigo-100 transition-colors">
-          <i class="fas fa-cog w-6 text-center mr-2"></i>系统配置
+          <i class="fas fa-cog w-6 text-center mr-2"></i>系統配置
         </a>
         <a href="/api/logout" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-red-50 hover:text-red-600 active:bg-red-100 transition-colors">
-          <i class="fas fa-sign-out-alt w-6 text-center mr-2"></i>退出登录
+          <i class="fas fa-sign-out-alt w-6 text-center mr-2"></i>退出登錄
         </a>
       </div>
     </div>
@@ -138,17 +138,17 @@
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="mb-6">
-      <h2 class="text-2xl font-bold text-gray-800">📊 仪表盘</h2>
-      <p class="text-sm text-gray-500 mt-1">订阅费用和活动概览（统计金额已折合为 CNY）</p>
+      <h2 class="text-2xl font-bold text-gray-800">📊 儀表盤</h2>
+      <p class="text-sm text-gray-500 mt-1">訂閲費用和活動概覽（統計金額已摺合為 CNY）</p>
     </div>
 
     <div class="bg-white rounded-lg shadow-md overflow-hidden mb-6">
       <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between flex-wrap gap-2">
         <div class="flex items-center gap-2">
           <i class="fas fa-history text-indigo-500"></i>
-          <h3 class="text-lg font-medium text-gray-900">自动提醒任务状态</h3>
+          <h3 class="text-lg font-medium text-gray-900">自動提醒任務狀態</h3>
         </div>
-        <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full whitespace-nowrap">Cron 可观测性</span>
+        <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full whitespace-nowrap">Cron 可觀測性</span>
       </div>
       <div class="p-6" id="schedulerStatus">
         <div class="loading-skeleton"></div>
@@ -156,7 +156,7 @@
     </div>
 
     <div class="flex items-center justify-between mb-4">
-      <h2 class="text-lg font-medium text-gray-900"><i class="fas fa-chart-pie text-indigo-500 mr-2"></i>数据概览</h2>
+      <h2 class="text-lg font-medium text-gray-900"><i class="fas fa-chart-pie text-indigo-500 mr-2"></i>數據概覽</h2>
       <button id="refreshBtn" onclick="manualRefresh()" class="text-sm text-indigo-600 hover:text-indigo-800 px-3 py-1 rounded hover:bg-indigo-50 transition">
         <i class="fas fa-sync-alt mr-1"></i>刷新
       </button>
@@ -174,7 +174,7 @@
           <i class="fas fa-calendar-check text-blue-500"></i>
           <h3 class="text-lg font-medium text-gray-900">最近支付</h3>
         </div>
-        <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full whitespace-nowrap">过去7天</span>
+        <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full whitespace-nowrap">過去7天</span>
       </div>
       <div class="p-6" id="recentPayments">
         <div class="loading-skeleton"></div>
@@ -185,9 +185,9 @@
       <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between flex-wrap gap-2">
         <div class="flex items-center gap-2">
           <i class="fas fa-clock text-yellow-500"></i>
-          <h3 class="text-lg font-medium text-gray-900">即将续费</h3>
+          <h3 class="text-lg font-medium text-gray-900">即將續費</h3>
         </div>
-        <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full whitespace-nowrap">未来7天</span>
+        <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full whitespace-nowrap">未來7天</span>
       </div>
       <div class="p-6" id="upcomingRenewals">
         <div class="loading-skeleton"></div>
@@ -198,7 +198,7 @@
       <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between flex-wrap gap-2">
         <div class="flex items-center gap-2">
           <i class="fas fa-stream text-indigo-500"></i>
-          <h3 class="text-lg font-medium text-gray-900">自动提醒任务历史（最近10次）</h3>
+          <h3 class="text-lg font-medium text-gray-900">自動提醒任務歷史（最近10次）</h3>
         </div>
       </div>
       <div class="p-6" id="schedulerStatusHistory">
@@ -211,9 +211,9 @@
         <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between flex-wrap gap-2">
           <div class="flex items-center gap-2">
             <i class="fas fa-chart-bar text-purple-500"></i>
-            <h3 class="text-lg font-medium text-gray-900">按类型支出排行</h3>
+            <h3 class="text-lg font-medium text-gray-900">按類型支出排行</h3>
           </div>
-          <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full whitespace-nowrap">年度统计 (折合CNY)</span>
+          <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full whitespace-nowrap">年度統計 (摺合CNY)</span>
         </div>
         <div class="p-6" id="expenseByType">
           <div class="loading-skeleton"></div>
@@ -224,9 +224,9 @@
         <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between flex-wrap gap-2">
           <div class="flex items-center gap-2">
             <i class="fas fa-folder text-green-500"></i>
-            <h3 class="text-lg font-medium text-gray-900">按分类支出统计</h3>
+            <h3 class="text-lg font-medium text-gray-900">按分類支出統計</h3>
           </div>
-          <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full whitespace-nowrap">年度统计 (折合CNY)</span>
+          <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full whitespace-nowrap">年度統計 (摺合CNY)</span>
         </div>
         <div class="p-6" id="expenseByCategory">
           <div class="loading-skeleton"></div>
@@ -236,7 +236,7 @@
   </div>
 
   <script>
-    // 统一 API 请求封装：401 自动跳转登录页
+    // 統一 API 請求封裝：401 自動跳轉登錄頁
     async function apiFetch(url, options) {
       const response = await fetch(url, options);
       if (response.status === 401) {
@@ -256,9 +256,9 @@
     }
 
     function formatDateTime(iso, tz) {
-      if (!iso) return '未知时间';
+      if (!iso) return '未知時間';
       const d = new Date(iso);
-      if (Number.isNaN(d.getTime())) return '未知时间';
+      if (Number.isNaN(d.getTime())) return '未知時間';
       try {
         return tz ? d.toLocaleString('zh-CN', { timeZone: tz }) : d.toLocaleString('zh-CN');
       } catch {
@@ -277,7 +277,7 @@
       }
     }
 
-    // 定义货币符号映射（与 src/core/currency-format.js 保持一致）
+    // 定義貨幣符號映射（與 src/core/currency-format.js 保持一致）
     const currencySymbols = {
       'CNY': '¥', 'USD': '$', 'HKD': 'HK$', 'TWD': 'NT$',
       'JPY': 'JP¥', 'EUR': '€', 'GBP': '£', 'KRW': '₩', 'TRY': '₺'
@@ -287,7 +287,7 @@
       return currencySymbols[code] || (code ? code + ' ' : '¥');
     }
 
-    // 前端统一本地时区显示
+    // 前端統一本地時區顯示
     async function showSystemTime() {
       try {
         const localTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
@@ -309,7 +309,7 @@
             const offsetStr = offset >= 0 ? '+' + offset : offset;
             return `${tz} (UTC${offsetStr})`;
           } catch (error) {
-            console.error('格式化时区显示失败:', error);
+            console.error('格式化時區顯示失敗:', error);
             return tz;
           }
         }
@@ -343,7 +343,7 @@
       try {
         const r = await apiFetch('/api/dashboard/stats');
         const d = await r.json().catch(() => ({}));
-        if (!r.ok || !d.success) throw new Error(d.message || ('加载失败 (HTTP ' + r.status + ')'));
+        if (!r.ok || !d.success) throw new Error(d.message || ('加載失敗 (HTTP ' + r.status + ')'));
 
         const data = d.data;
         const displayTz = data.timezone || undefined;
@@ -352,7 +352,7 @@
         if (schedulerStatusEl) {
           const status = data.schedulerStatus;
           if (!status) {
-            schedulerStatusEl.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🕐</div><div class="empty-state-text">暂无定时任务执行记录（等待下一次 Cron）</div></div>';
+            schedulerStatusEl.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🕐</div><div class="empty-state-text">暫無定時任務執行記錄（等待下一次 Cron）</div></div>';
           } else {
             const sendResult = status.sendResult || {};
             const statusTz = status.timezone || displayTz || 'UTC';
@@ -360,38 +360,38 @@
             const runAt = runAtIso ? formatDateTime(runAtIso, statusTz) : '未知';
             const configuredHours = Array.isArray(status.configuredHours) && status.configuredHours.length > 0
               ? status.configuredHours.join(', ')
-              : '全部时段';
+              : '全部時段';
             const isSent = status.sent === true || Number(status.sentCount) > 0;
             const sentBadge = isSent
-              ? '<span class="px-2 py-1 rounded text-xs font-medium bg-green-100 text-green-700">本次有发送</span>'
+              ? '<span class="px-2 py-1 rounded text-xs font-medium bg-green-100 text-green-700">本次有發送</span>'
               : status.status === 'error'
-                ? '<span class="px-2 py-1 rounded text-xs font-medium bg-red-100 text-red-700">发送失败</span>'
+                ? '<span class="px-2 py-1 rounded text-xs font-medium bg-red-100 text-red-700">發送失敗</span>'
                 : status.status === 'skipped'
-                  ? '<span class="px-2 py-1 rounded text-xs font-medium bg-yellow-100 text-yellow-700">本次跳过</span>'
-                  : '<span class="px-2 py-1 rounded text-xs font-medium bg-yellow-100 text-yellow-700">本次未发送</span>';
+                  ? '<span class="px-2 py-1 rounded text-xs font-medium bg-yellow-100 text-yellow-700">本次跳過</span>'
+                  : '<span class="px-2 py-1 rounded text-xs font-medium bg-yellow-100 text-yellow-700">本次未發送</span>';
 
             schedulerStatusEl.innerHTML = `
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                 <div class="bg-gray-50 rounded-md p-3">
-                  <div class="text-gray-500">最近执行时间</div>
+                  <div class="text-gray-500">最近執行時間</div>
                   <div class="text-gray-900 font-medium mt-1">${escapeHtml(runAt)}</div>
                 </div>
                 <div class="bg-gray-50 rounded-md p-3">
-                  <div class="text-gray-500">状态</div>
+                  <div class="text-gray-500">狀態</div>
                   <div class="mt-1">${sentBadge}</div>
                 </div>
                 <div class="bg-gray-50 rounded-md p-3">
-                  <div class="text-gray-500">当前小时 / 配置时段（${escapeHtml(statusTz)}）</div>
+                  <div class="text-gray-500">當前小時 / 配置時段（${escapeHtml(statusTz)}）</div>
                   <div class="text-gray-900 font-medium mt-1">${escapeHtml(status.currentHour || '--')} / ${escapeHtml(configuredHours)}</div>
                 </div>
                 <div class="bg-gray-50 rounded-md p-3">
-                  <div class="text-gray-500">检查与命中</div>
-                  <div class="text-gray-900 font-medium mt-1">检查 ${Number(status.checkedSubscriptions ?? status.checkedCount) || 0} 条，命中 ${Number(status.expiringMatched ?? status.matchedCount) || 0} 条</div>
+                  <div class="text-gray-500">檢查與命中</div>
+                  <div class="text-gray-900 font-medium mt-1">檢查 ${Number(status.checkedSubscriptions ?? status.checkedCount) || 0} 條，命中 ${Number(status.expiringMatched ?? status.matchedCount) || 0} 條</div>
                 </div>
                 <div class="bg-gray-50 rounded-md p-3 md:col-span-2">
-                  <div class="text-gray-500">发送结果</div>
-                  <div class="text-gray-900 font-medium mt-1">尝试 ${Number(sendResult.attempted) || 0} 个渠道，成功 ${Number(sendResult.successCount) || 0}，失败 ${Number(sendResult.failedCount) || 0}，去重跳过 ${Number(status.dedupeSkipped ?? status.dedupedCount) || 0}</div>
-                  <div class="text-xs text-gray-500 mt-1">${escapeHtml(status.reason || '暂无详情')}</div>
+                  <div class="text-gray-500">發送結果</div>
+                  <div class="text-gray-900 font-medium mt-1">嘗試 ${Number(sendResult.attempted) || 0} 個渠道，成功 ${Number(sendResult.successCount) || 0}，失敗 ${Number(sendResult.failedCount) || 0}，去重跳過 ${Number(status.dedupeSkipped ?? status.dedupedCount) || 0}</div>
+                  <div class="text-xs text-gray-500 mt-1">${escapeHtml(status.reason || '暫無詳情')}</div>
                 </div>
               </div>
             `;
@@ -402,19 +402,19 @@
         const schedulerHistoryEl = document.getElementById('schedulerStatusHistory');
         if (schedulerHistoryEl) {
           if (schedulerHistory.length === 0) {
-            schedulerHistoryEl.innerHTML = '<div class="text-sm text-gray-500">暂无历史记录</div>';
+            schedulerHistoryEl.innerHTML = '<div class="text-sm text-gray-500">暫無歷史記錄</div>';
           } else {
             schedulerHistoryEl.innerHTML = schedulerHistory.slice(0, 10).map(item => {
               const itemTz = item.timezone || displayTz;
               const when = formatDateTime(item.lastRunAt || item.startedAt || item.finishedAt, itemTz);
               const isSent = item.sent === true || Number(item.sentCount) > 0;
               const statusHtml = isSent
-                ? '<span class="px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-700">已发送</span>'
+                ? '<span class="px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-700">已發送</span>'
                 : item.status === 'error'
-                  ? '<span class="px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-700">失败</span>'
+                  ? '<span class="px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-700">失敗</span>'
                   : item.status === 'skipped'
-                    ? '<span class="px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-700">已跳过</span>'
-                    : '<span class="px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700">未发送</span>';
+                    ? '<span class="px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-700">已跳過</span>'
+                    : '<span class="px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700">未發送</span>';
               const reason = escapeHtml(item.reason || '-');
               return `<div class="py-2 border-b border-gray-100 last:border-b-0 text-sm"><div class="flex items-center flex-wrap gap-2 font-medium text-gray-800"><span>${escapeHtml(when)}</span>${statusHtml}</div><div class="text-xs text-gray-500 mt-1">${reason}</div></div>`;
             }).join('');
@@ -429,7 +429,7 @@
           <div class="stat-card">
             <div class="stat-card-header">月度支出 (CNY)</div>
             <div class="stat-card-value">¥${(Number(data.monthlyExpense.amount) || 0).toFixed(2)}</div>
-            <div class="stat-card-subtitle">本月折合支出（较上月）</div>
+            <div class="stat-card-subtitle">本月摺合支出（較上月）</div>
             <div class="stat-card-trend ${trendDir}">
               <i class="fas fa-arrow-${trendIcon}"></i>
               ${Number(data.monthlyExpense.trend) || 0}%
@@ -441,15 +441,15 @@
             <div class="stat-card-subtitle">月均支出: ¥${(Number(data.yearlyExpense.monthlyAverage) || 0).toFixed(2)}</div>
           </div>
           <div class="stat-card">
-            <div class="stat-card-header">活跃订阅</div>
+            <div class="stat-card-header">活躍訂閲</div>
             <div class="stat-card-value">${Number(data.activeSubscriptions.active) || 0}</div>
-            <div class="stat-card-subtitle">总订阅数: ${Number(data.activeSubscriptions.total) || 0}</div>
-            ${data.activeSubscriptions.expiringSoon>0?`<div class="stat-card-trend down"><i class="fas fa-exclamation-circle"></i>${Number(data.activeSubscriptions.expiringSoon) || 0} 即将到期</div>`:''}
+            <div class="stat-card-subtitle">總訂閲數: ${Number(data.activeSubscriptions.total) || 0}</div>
+            ${data.activeSubscriptions.expiringSoon>0?`<div class="stat-card-trend down"><i class="fas fa-exclamation-circle"></i>${Number(data.activeSubscriptions.expiringSoon) || 0} 即將到期</div>`:''}
           </div>
         `;
 
         const rp = document.getElementById('recentPayments');
-        rp.innerHTML = data.recentPayments.length === 0 ? '<div class="empty-state"><div class="empty-state-icon">📭</div><div class="empty-state-text">过去7天内没有支付记录</div></div>' :
+        rp.innerHTML = data.recentPayments.length === 0 ? '<div class="empty-state"><div class="empty-state-icon">📭</div><div class="empty-state-text">過去7天內沒有支付記錄</div></div>' :
         data.recentPayments.map(s => `
           <div class="list-item">
             <div class="list-item-content">
@@ -464,10 +464,10 @@
         `).join('');
 
         const ur = document.getElementById('upcomingRenewals');
-        ur.innerHTML = data.upcomingRenewals.length === 0 ? '<div class="empty-state"><div class="empty-state-icon">✅</div><div class="empty-state-text">未来7天内没有即将续费的订阅</div></div>' :
+        ur.innerHTML = data.upcomingRenewals.length === 0 ? '<div class="empty-state"><div class="empty-state-icon">✅</div><div class="empty-state-text">未來7天內沒有即將續費的訂閲</div></div>' :
         data.upcomingRenewals.map(s => {
           const days = Number(s.daysUntilRenewal) || 0;
-          const daysText = days <= 0 ? '今天到期' : `${days} 天后`;
+          const daysText = days <= 0 ? '今天到期' : `${days} 天後`;
           return `
           <div class="list-item">
             <div class="list-item-content">
@@ -484,7 +484,7 @@
         }).join('');
 
         const et = document.getElementById('expenseByType');
-        et.innerHTML = data.expenseByType.length === 0 ? '<div class="empty-state"><div class="empty-state-icon">📊</div><div class="empty-state-text">暂无支出数据</div></div>' :
+        et.innerHTML = data.expenseByType.length === 0 ? '<div class="empty-state"><div class="empty-state-icon">📊</div><div class="empty-state-text">暫無支出數據</div></div>' :
         data.expenseByType.map((item, i) => {
           const pct = Math.max(0, Math.min(100, Number(item.percentage) || 0));
           return `
@@ -504,7 +504,7 @@
         }).join('');
 
         const ec = document.getElementById('expenseByCategory');
-        ec.innerHTML = data.expenseByCategory.length === 0 ? '<div class="empty-state"><div class="empty-state-icon">📂</div><div class="empty-state-text">暂无支出数据</div></div>' :
+        ec.innerHTML = data.expenseByCategory.length === 0 ? '<div class="empty-state"><div class="empty-state-icon">📂</div><div class="empty-state-text">暫無支出數據</div></div>' :
         data.expenseByCategory.map((item, i) => {
           const pct = Math.max(0, Math.min(100, Number(item.percentage) || 0));
           return `
@@ -524,20 +524,20 @@
         }).join('');
       } catch(e) {
         if (e && e.message === 'AUTH_EXPIRED') return;
-        console.error('加载仪表盘数据失败:', e);
-        const safeMsg = escapeHtml((e && e.message) || '网络错误');
+        console.error('加載儀表盤數據失敗:', e);
+        const safeMsg = escapeHtml((e && e.message) || '網絡錯誤');
         document.getElementById('statsGrid').innerHTML =
-          '<div class="empty-state md:col-span-3"><div class="empty-state-icon">❌</div><div class="empty-state-text">加载失败: ' + safeMsg + '</div><button onclick="manualRefresh()" class="mt-3 text-sm text-indigo-600 hover:text-indigo-800 px-3 py-1 rounded border border-indigo-200 hover:bg-indigo-50"><i class="fas fa-redo mr-1"></i>重试</button></div>';
+          '<div class="empty-state md:col-span-3"><div class="empty-state-icon">❌</div><div class="empty-state-text">加載失敗: ' + safeMsg + '</div><button onclick="manualRefresh()" class="mt-3 text-sm text-indigo-600 hover:text-indigo-800 px-3 py-1 rounded border border-indigo-200 hover:bg-indigo-50"><i class="fas fa-redo mr-1"></i>重試</button></div>';
         ['schedulerStatus', 'recentPayments', 'upcomingRenewals', 'schedulerStatusHistory', 'expenseByType', 'expenseByCategory'].forEach(id => {
           const el = document.getElementById(id);
           if (el && el.querySelector('.loading-skeleton')) {
-            el.innerHTML = '<div class="text-sm text-gray-500 text-center py-4">数据加载失败，请点击上方重试</div>';
+            el.innerHTML = '<div class="text-sm text-gray-500 text-center py-4">數據加載失敗，請點擊上方重試</div>';
           }
         });
       }
     }
 
-    // 手动刷新
+    // 手動刷新
     async function manualRefresh() {
       const btn = document.getElementById('refreshBtn');
       if (!btn || btn.disabled) return;
@@ -552,11 +552,11 @@
     }
     window.manualRefresh = manualRefresh;
 
-    // 初始化时间显示和数据加载
+    // 初始化時間顯示和數據加載
     showSystemTime();
     loadDashboardData();
 
-    // 自动刷新：页面可见时每 60 秒刷新，不可见时暂停（防止重复创建定时器）
+    // 自動刷新：頁面可見時每 60 秒刷新，不可見時暫停（防止重複創建定時器）
     let refreshTimer = null;
     function startRefreshTimer() {
       if (refreshTimer) {
@@ -580,7 +580,7 @@
       }
     });
 
-    // --- 移动端菜单控制脚本 ---
+    // --- 移動端菜單控制腳本 ---
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     

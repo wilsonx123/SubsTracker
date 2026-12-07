@@ -1,19 +1,19 @@
 // @ts-check
 /**
- * 提醒规则触发引擎
+ * 提醒規則觸發引擎
  *
- * 给定一条规则 + 当前到期距离（天/小时）+ 上次触发时间，
- * 判断"现在这一小时是否应该发出提醒"。
+ * 給定一條規則 + 當前到期距離（天/小時）+ 上次觸發時間，
+ * 判斷"現在這一小時是否應該發出提醒"。
  *
- * 设计成纯函数，与 KV / 网络解耦，便于单元测试覆盖所有边界。
+ * 設計成純函數，與 KV / 網絡解耦，便於單元測試覆蓋所有邊界。
  *
- * 三种规则类型语义：
- * - before_expiry: value 表示"提前 N 天/小时"。当 daysDiff/hoursDiff 落在 [0, value] 区间触发。
- *   特别地，value=0 等同于 on_expiry。
- * - on_expiry: 仅当到期日（daysDiff===0）触发。
- * - after_expiry: 已过期场景。每隔 repeatInterval 小时触发一次，直到达到终止条件
- *   （renewed/acknowledged/never）。本引擎不关心终止判断（由 scheduler 在加载规则前过滤），
- *   但会校验"距上次触发是否超过 repeatInterval"。
+ * 三種規則類型語義：
+ * - before_expiry: value 表示"提前 N 天/小時"。當 daysDiff/hoursDiff 落在 [0, value] 區間觸發。
+ *   特別地，value=0 等同於 on_expiry。
+ * - on_expiry: 僅當到期日（daysDiff===0）觸發。
+ * - after_expiry: 已過期場景。每隔 repeatInterval 小時觸發一次，直到達到終止條件
+ *   （renewed/acknowledged/never）。本引擎不關心終止判斷（由 scheduler 在加載規則前過濾），
+ *   但會校驗"距上次觸發是否超過 repeatInterval"。
  *
  */
 
@@ -23,20 +23,20 @@
 
 /**
  * @typedef {Object} FireContext
- * @property {number} daysDiff 距到期天数（基于用户 TZ 零点；可为负数 = 已过期天数）
- * @property {number} hoursDiff 距到期小时数（可为负数 = 已过期小时数）
- * @property {string} [lastFireAtIso] 同一规则上次触发的 ISO 时间（用于 after_expiry 重复间隔）
- * @property {string} [nowIso] 当前 ISO 时间，默认 new Date().toISOString()
+ * @property {number} daysDiff 距到期天數（基於用户 TZ 零點；可為負數 = 已過期天數）
+ * @property {number} hoursDiff 距到期小時數（可為負數 = 已過期小時數）
+ * @property {string} [lastFireAtIso] 同一規則上次觸發的 ISO 時間（用於 after_expiry 重複間隔）
+ * @property {string} [nowIso] 當前 ISO 時間，默認 new Date().toISOString()
  */
 
 /**
  * @typedef {Object} FireDecision
- * @property {boolean} fire 是否应该触发
- * @property {string} [reason] 触发或拒绝的原因（便于日志诊断）
+ * @property {boolean} fire 是否應該觸發
+ * @property {string} [reason] 觸發或拒絕的原因（便於日誌診斷）
  */
 
 /**
- * 判断规则是否应该在"本次调度"触发。
+ * 判斷規則是否應該在"本次調度"觸發。
  *
  * @param {ReminderRule} rule
  * @param {FireContext} ctx
@@ -73,13 +73,13 @@ function decideBeforeExpiry(rule, ctx) {
   const { daysDiff, hoursDiff } = ctx;
 
   if (rule.unit === 'hours') {
-    // hours 模式：value=0 意味着"到期当小时内"
+    // hours 模式：value=0 意味着"到期當小時內"
     if (rule.value === 0) {
       return hoursDiff >= 0 && hoursDiff < 1
         ? { fire: true, reason: 'within_hour' }
         : { fire: false, reason: 'not_within_hour' };
     }
-    // 其余：剩余小时刚好等于规则 value（精确触发）
+    // 其餘：剩餘小時剛好等於規則 value（精確觸發）
     if (hoursDiff < 0) return { fire: false, reason: 'already_expired' };
     if (Math.round(hoursDiff) === rule.value) {
       return { fire: true, reason: `hours_diff_eq_${rule.value}` };
@@ -96,7 +96,7 @@ function decideBeforeExpiry(rule, ctx) {
   if (rule.value < 0 || daysDiff < 0) {
     return { fire: false, reason: 'already_expired' };
   }
-  // 其余：精确匹配剩余天数
+  // 其餘：精確匹配剩餘天數
   if (daysDiff === rule.value) {
     return { fire: true, reason: `days_diff_eq_${rule.value}` };
   }
@@ -123,7 +123,7 @@ function decideOnExpiry(rule, ctx) {
 function decideAfterExpiry(rule, ctx) {
   if (ctx.daysDiff >= 0) return { fire: false, reason: 'not_expired_yet' };
 
-  // 没设 repeatInterval → 仅在过期当天 / 当天后某一时点触发一次（这里取每天 1 次）
+  // 沒設 repeatInterval → 僅在過期當天 / 當天後某一時點觸發一次（這裏取每天 1 次）
   // 正常用法：repeatInterval > 0
   const interval = Number.isFinite(rule.repeatInterval) && rule.repeatInterval > 0
     ? rule.repeatInterval
@@ -140,7 +140,7 @@ function decideAfterExpiry(rule, ctx) {
   }
 
   const elapsedHours = (now - last) / (3600 * 1000);
-  // 允许 5 分钟 Cron 调度抖动宽容度（避免上次 08:00:05 触发、次日 08:00:00 差几秒错过整天）
+  // 允許 5 分鐘 Cron 調度抖動寬容度（避免上次 08:00:05 觸發、次日 08:00:00 差幾秒錯過整天）
   const CRON_JITTER_GRACE_HOURS = 5 / 60;
   if (elapsedHours + CRON_JITTER_GRACE_HOURS >= interval) {
     return { fire: true, reason: `after_expiry_interval_${interval}h_elapsed` };
@@ -149,12 +149,12 @@ function decideAfterExpiry(rule, ctx) {
 }
 
 /**
- * 计算规则的下次触发时间（ISO 字符串）。
+ * 計算規則的下次觸發時間（ISO 字符串）。
  *
  * @param {ReminderRule} rule
- * @param {string} expiryDateIso 订阅到期日 ISO
- * @param {string} [nowIso] 当前时间 ISO（默认 now）
- * @returns {string|null} 下次触发的 ISO 时间，或 null（规则已禁用/不再触发）
+ * @param {string} expiryDateIso 訂閲到期日 ISO
+ * @param {string} [nowIso] 當前時間 ISO（默認 now）
+ * @returns {string|null} 下次觸發的 ISO 時間，或 null（規則已禁用/不再觸發）
  */
 export function getNextFireTime(rule, expiryDateIso, nowIso) {
   if (!rule || rule.isEnabled === false) return null;

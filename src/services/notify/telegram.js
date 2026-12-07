@@ -2,13 +2,13 @@
 /**
  * Telegram 通知渠道
  *
- * 接口：MarkdownV2 + 失败时降级纯文本兜底。
- * 关键修复（#81）：订阅名含 `_*` 等特殊字符时不再炸。
+ * 接口：MarkdownV2 + 失敗時降級純文本兜底。
+ * 關鍵修復（#81）：訂閲名含 `_*` 等特殊字符時不再炸。
  */
 import { escapeMarkdownV2, ok, fail, errorMessage, fetchWithTimeout, redactSecrets } from './channel.js';
 
 /**
- * 安全解析 Telegram HTTP 响应（兼容非 JSON 错误页与最小测试桩）。
+ * 安全解析 Telegram HTTP 響應（兼容非 JSON 錯誤頁與最小測試樁）。
  * @param {any} r
  * @returns {Promise<any>}
  */
@@ -30,7 +30,7 @@ async function readJsonSafe(r) {
 
 /** @type {import('./channel.js').Channel} */
 /**
- * 可选 Topic ID（Forum 群组 message_thread_id）。空字符串视为未配置。
+ * 可選 Topic ID（Forum 羣組 message_thread_id）。空字符串視為未配置。
  * @param {any} config
  * @returns {number|undefined}
  */
@@ -73,14 +73,14 @@ export const telegramChannel = {
 
   async send(payload, config) {
     const v = telegramChannel.validateConfig(config);
-    if (!v.ok) return fail('telegram', v.error || '配置无效');
+    if (!v.ok) return fail('telegram', v.error || '配置無效');
 
     const botToken = String(config.TG_BOT_TOKEN).trim();
     const url = `https://api.telegram.org/bot${encodeURIComponent(botToken)}/sendMessage`;
     const titleStr = payload.title ? String(payload.title) : '';
     const contentStr = String(payload.content || '');
     const fullText = titleStr ? `${titleStr}\n\n${contentStr}` : contentStr;
-    // 标题与正文分别做 MarkdownV2 转义，保留标题加粗语法 *title*
+    // 標題與正文分別做 MarkdownV2 轉義，保留標題加粗語法 *title*
     const escaped = titleStr
       ? `*${escapeMarkdownV2(titleStr)}*\n\n${escapeMarkdownV2(contentStr)}`
       : escapeMarkdownV2(contentStr);
@@ -95,7 +95,7 @@ export const telegramChannel = {
 
       if (r.ok && result && result.ok) return ok('telegram', result);
 
-      // 兜底：MarkdownV2 仍解析失败时降级纯文本
+      // 兜底：MarkdownV2 仍解析失敗時降級純文本
       if (result && result.description && /parse entities/i.test(result.description)) {
         const r2 = await fetchWithTimeout(url, {
           method: 'POST',
@@ -107,14 +107,14 @@ export const telegramChannel = {
           ? ok('telegram', result2)
           : fail(
               'telegram',
-              `Telegram 拒绝: ${result2?.description || `HTTP ${r2.status ?? '?'}`}`,
+              `Telegram 拒絕: ${result2?.description || `HTTP ${r2.status ?? '?'}`}`,
               result2
             );
       }
 
       return fail(
         'telegram',
-        `Telegram 拒绝: ${result?.description || `HTTP ${r.status ?? '?'}`}`,
+        `Telegram 拒絕: ${result?.description || `HTTP ${r.status ?? '?'}`}`,
         result
       );
     } catch (err) {
@@ -125,8 +125,8 @@ export const telegramChannel = {
   async test(config) {
     return telegramChannel.send(
       {
-        title: '订阅管理 - 测试通知',
-        content: '这是一条来自订阅管理系统的测试消息。如果你收到此消息，说明 Telegram 配置正常。'
+        title: '訂閲管理 - 測試通知',
+        content: '這是一條來自訂閲管理系統的測試消息。如果你收到此消息，説明 Telegram 配置正常。'
       },
       config
     );
@@ -134,16 +134,16 @@ export const telegramChannel = {
 };
 
 /**
- * 旧的导出函数：调用方传 `*title*\n\n...` 拼好的 message。
+ * 舊的導出函數：調用方傳 `*title*\n\n...` 拼好的 message。
  *
- * @deprecated 新代码请用 telegramChannel.send
+ * @deprecated 新代碼請用 telegramChannel.send
  * @param {string} message
  * @param {any} config
  * @returns {Promise<boolean>}
  */
 export async function sendTelegramNotification(message, config) {
-  // 旧调用方传入的 message 已经是组合好的 `*title*\n\ncontent`
-  // 这里把它整体作为 content，title 留空避免重复加包装
+  // 舊調用方傳入的 message 已經是組合好的 `*title*\n\ncontent`
+  // 這裏把它整體作為 content，title 留空避免重複加包裝
   const r = await telegramChannel.send({ title: '', content: message }, config);
   if (!r.success) console.error('[Telegram]', r.error);
   return r.success;

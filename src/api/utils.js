@@ -26,7 +26,7 @@ function generateRandomSecret() {
 }
 
 /**
- * 安全解析 JSON 请求体为普通对象，避免 null / 数组 / 语法错误导致 500。
+ * 安全解析 JSON 請求體為普通對象，避免 null / 數組 / 語法錯誤導致 500。
  *
  * @param {Request} request
  * @returns {Promise<{ ok: true, data: Record<string, any> } | { ok: false }>}
@@ -88,7 +88,7 @@ function sanitizeNotificationHours(input) {
       continue;
     }
     if (!/^\d+$/.test(upperValue)) {
-      // 忽略非法非数字项，避免误输字符导致整个通知窗口永久失效
+      // 忽略非法非數字項，避免誤輸字符導致整個通知窗口永久失效
       continue;
     }
     const numeric = Number(upperValue);

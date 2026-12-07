@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * 仪表盘统计 API 与页面回归测试（覆盖 Issue #210 及同源问题）
+ * 儀表盤統計 API 與頁面迴歸測試（覆蓋 Issue #210 及同源問題）
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 // @ts-ignore
@@ -48,12 +48,12 @@ afterEach(() => {
 });
 
 describe('GET /api/dashboard/stats (#210)', () => {
-  it('未登录返回 401', async () => {
+  it('未登錄返回 401', async () => {
     const res = await app.request('/api/dashboard/stats', {}, env);
     expect(res.status).toBe(401);
   });
 
-  it('schedulerStatus 与 schedulerStatusHistory 均包含 lastRunAt、sent 与 sendResult 统计', async () => {
+  it('schedulerStatus 與 schedulerStatusHistory 均包含 lastRunAt、sent 與 sendResult 統計', async () => {
     const cookie = await loginCookie();
 
     await schedulerLogsRepo.writeLog(env, {
@@ -69,7 +69,7 @@ describe('GET /api/dashboard/stats (#210)', () => {
       sentCount: 2,
       autoRenewedCount: 0,
       status: 'ok',
-      reason: '发送到 3 个渠道，成功 2 / 失败 1',
+      reason: '發送到 3 個渠道，成功 2 / 失敗 1',
       extra: {
         channelResults: {
           telegram: true,
@@ -92,7 +92,7 @@ describe('GET /api/dashboard/stats (#210)', () => {
       sentCount: 0,
       autoRenewedCount: 0,
       status: 'skipped',
-      reason: '不在允许发送的小时内'
+      reason: '不在允許發送的小時內'
     });
 
     const res = await app.request('/api/dashboard/stats', { headers: { Cookie: cookie } }, env);
@@ -124,16 +124,16 @@ describe('GET /api/dashboard/stats (#210)', () => {
     expect(schedulerStatusHistory[1].status).toBe('skipped');
   });
 
-  it('到期当天 00:01 后仍计入 expiringSoon 与 upcomingRenewals', async () => {
+  it('到期當天 00:01 後仍計入 expiringSoon 與 upcomingRenewals', async () => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date('2026-10-10T02:00:00.000Z')); // 北京时间 10:00
+    vi.setSystemTime(new Date('2026-10-10T02:00:00.000Z')); // 北京時間 10:00
     const cookie = await loginCookie();
 
     await subRepo.save(env, {
       id: 'today-sub',
-      name: '今日到期订阅',
+      name: '今日到期訂閲',
       isActive: true,
-      expiryDate: '2026-10-09T16:00:00.000Z', // 北京时间 2026-10-10 00:00
+      expiryDate: '2026-10-09T16:00:00.000Z', // 北京時間 2026-10-10 00:00
       amount: 10,
       currency: 'CNY'
     });
@@ -146,9 +146,9 @@ describe('GET /api/dashboard/stats (#210)', () => {
   });
 });
 
-describe('dashboardPage.html 模板回归检查', () => {
-  it('不再硬编码 (UTC) 时区标签，具备 HTML 转义与 startedAt/sentCount 兜底', () => {
-    expect(dashboardPageHtml).not.toContain('当前小时 / 配置时段（UTC）');
+describe('dashboardPage.html 模板迴歸檢查', () => {
+  it('不再硬編碼 (UTC) 時區標籤，具備 HTML 轉義與 startedAt/sentCount 兜底', () => {
+    expect(dashboardPageHtml).not.toContain('當前小時 / 配置時段（UTC）');
     expect(dashboardPageHtml).toContain('function escapeHtml(');
     expect(dashboardPageHtml).toContain('item.lastRunAt || item.startedAt || item.finishedAt');
     expect(dashboardPageHtml).toContain('Number(item.sentCount) > 0');

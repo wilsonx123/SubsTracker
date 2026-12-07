@@ -2,9 +2,9 @@
 /**
  * Bark 通知渠道（iOS）
  *
- * 支持两种 URL 模式：
- *   1. 标准：BARK_SERVER + BARK_DEVICE_KEY → POST {server}/push
- *   2. 自定义：BARK_SERVER 路径不为 / → POST {server}（已含 key 的完整 URL）
+ * 支持兩種 URL 模式：
+ *   1. 標準：BARK_SERVER + BARK_DEVICE_KEY → POST {server}/push
+ *   2. 自定義：BARK_SERVER 路徑不為 / → POST {server}（已含 key 的完整 URL）
  */
 import {
   ok,
@@ -25,12 +25,12 @@ export const barkChannel = {
     const serverRaw = config && config.BARK_SERVER ? String(config.BARK_SERVER).trim() : '';
     if (!deviceKey) {
       if (!serverRaw) {
-        return { ok: false, error: '缺少 BARK_DEVICE_KEY 或自定义 BARK_SERVER' };
+        return { ok: false, error: '缺少 BARK_DEVICE_KEY 或自定義 BARK_SERVER' };
       }
       try {
         const parsed = new URL(serverRaw);
         if (!parsed.pathname || parsed.pathname === '/') {
-          return { ok: false, error: '标准 Bark API 缺少 BARK_DEVICE_KEY' };
+          return { ok: false, error: '標準 Bark API 缺少 BARK_DEVICE_KEY' };
         }
       } catch {
         return { ok: false, error: 'BARK_SERVER 不是合法 URL' };
@@ -41,7 +41,7 @@ export const barkChannel = {
 
   async send(payload, config) {
     const v = barkChannel.validateConfig(config);
-    if (!v.ok) return fail('bark', v.error || '配置无效');
+    if (!v.ok) return fail('bark', v.error || '配置無效');
 
     const deviceKey = config.BARK_DEVICE_KEY ? String(config.BARK_DEVICE_KEY).trim() : '';
     const serverRaw = config.BARK_SERVER ? String(config.BARK_SERVER).trim() : '';
@@ -68,7 +68,7 @@ export const barkChannel = {
         url = parsed.href.replace(/\/+$/, '');
         body = { title: payload.title, body: stripMarkdown(payload.content) };
       } else {
-        if (!deviceKey) return fail('bark', '标准 Bark API 缺少 BARK_DEVICE_KEY');
+        if (!deviceKey) return fail('bark', '標準 Bark API 缺少 BARK_DEVICE_KEY');
         url = `${parsed.href.replace(/\/+$/, '')}/push`;
         body = {
           title: payload.title,
@@ -77,7 +77,7 @@ export const barkChannel = {
         };
       }
     } catch {
-      // 绝不把原始 BARK_SERVER 写入错误日志（可能含 Basic Auth 密码或自定义 key）
+      // 絕不把原始 BARK_SERVER 寫入錯誤日誌（可能含 Basic Auth 密碼或自定義 key）
       return fail('bark', 'BARK_SERVER 不是合法 URL');
     }
 
@@ -107,13 +107,13 @@ export const barkChannel = {
 
   async test(config) {
     return barkChannel.send(
-      { title: '订阅管理 - 测试通知', content: '这是一条 Bark 测试通知。' },
+      { title: '訂閲管理 - 測試通知', content: '這是一條 Bark 測試通知。' },
       config
     );
   }
 };
 
-/** @deprecated 旧版兼容函数 */
+/** @deprecated 舊版兼容函數 */
 export async function sendBarkNotification(title, content, config) {
   const r = await barkChannel.send({ title, content }, config);
   if (!r.success) console.error('[Bark]', r.error);

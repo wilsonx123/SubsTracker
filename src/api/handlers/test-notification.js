@@ -9,19 +9,19 @@ const CHANNEL_LABELS = {
   telegram: 'Telegram 通知',
   notifyx: 'NotifyX 通知',
   webhook: 'Webhook 通知',
-  wechatbot: '企业微信机器人通知',
-  email: '邮件通知',
+  wechatbot: '企業微信機器人通知',
+  email: '郵件通知',
   bark: 'Bark 通知',
   gotify: 'Gotify 通知',
-  serverchan: 'Server酱通知',
+  serverchan: 'Server醬通知',
   pushplus: 'PushPlus 通知',
   ntfy: 'ntfy 通知',
   wpush: 'WPUSH 通知'
 };
 
 /**
- * 若请求体把目标 URL 改到了与已保存地址不同的 origin，则禁止继承已保存的敏感凭据，
- * 防止把已保存的 Token / Headers 发送到第三方测试地址。
+ * 若請求體把目標 URL 改到了與已保存地址不同的 origin，則禁止繼承已保存的敏感憑據，
+ * 防止把已保存的 Token / Headers 發送到第三方測試地址。
  *
  * @param {unknown} candidateUrl
  * @param {unknown} savedUrl
@@ -42,7 +42,7 @@ function isDifferentOrigin(candidateUrl, savedUrl, defaultUrl = '') {
 }
 
 /**
- * 敏感字段：表单输入了非空值则使用新值，否则在允许继承时沿用已保存值。
+ * 敏感字段：表單輸入了非空值則使用新值，否則在允許繼承時沿用已保存值。
  * @param {unknown} bodyVal
  * @param {string} configVal
  * @param {boolean} [allowFallback=true]
@@ -55,7 +55,7 @@ function pickSecret(bodyVal, configVal, allowFallback = true) {
 }
 
 /**
- * 非敏感可选字段：表单显式传了字符串（哪怕为空串）则覆盖，未传则沿用已保存值。
+ * 非敏感可選字段：表單顯式傳了字符串（哪怕為空串）則覆蓋，未傳則沿用已保存值。
  * @param {unknown} bodyVal
  * @param {string} configVal
  */
@@ -64,7 +64,7 @@ function pickOptionalText(bodyVal, configVal) {
 }
 
 /**
- * 非敏感必填/URL 字段：表单传了非空字符串则使用新值，否则沿用已保存值。
+ * 非敏感必填/URL 字段：表單傳了非空字符串則使用新值，否則沿用已保存值。
  * @param {unknown} bodyVal
  * @param {string} configVal
  */
@@ -73,7 +73,7 @@ function pickNonEmptyText(bodyVal, configVal) {
 }
 
 /**
- * 布尔/字符串开关字段。
+ * 布爾/字符串開關字段。
  * @param {unknown} bodyVal
  * @param {any} configVal
  */
@@ -88,7 +88,7 @@ async function handleTestNotification(request, env) {
     const parsed = await parseJsonObject(request);
     if (!parsed.ok) {
       return new Response(
-        JSON.stringify({ success: false, message: '请求体不是合法 JSON 对象' }),
+        JSON.stringify({ success: false, message: '請求體不是合法 JSON 對象' }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
@@ -97,7 +97,7 @@ async function handleTestNotification(request, env) {
     const type = typeof body.type === 'string' ? body.type.trim() : '';
     if (!type) {
       return new Response(
-        JSON.stringify({ success: false, message: '缺少测试类型参数 type' }),
+        JSON.stringify({ success: false, message: '缺少測試類型參數 type' }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
@@ -105,7 +105,7 @@ async function handleTestNotification(request, env) {
     const channel = ALL_CHANNELS[type];
     if (!channel) {
       return new Response(
-        JSON.stringify({ success: false, message: '不支持的测试类型: ' + type }),
+        JSON.stringify({ success: false, message: '不支持的測試類型: ' + type }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
@@ -117,8 +117,8 @@ async function handleTestNotification(request, env) {
 
     /** @type {any} */
     let testConfig = { ...config };
-    let title = '测试通知';
-    let content = `这是一条测试通知，用于验证${label}功能是否正常工作。\n\n发送时间: ${sentAt}`;
+    let title = '測試通知';
+    let content = `這是一條測試通知，用於驗證${label}功能是否正常工作。\n\n發送時間: ${sentAt}`;
 
     if (type === 'telegram') {
       testConfig = {
@@ -211,19 +211,19 @@ async function handleTestNotification(request, env) {
 
     const result = await channel.send({ title, content }, testConfig);
     const success = !!result.success;
-    const safeError = result.error ? redactSecrets(result.error, testConfig) : '请检查配置';
-    const message = success ? `${label}发送成功` : `${label}发送失败: ${safeError}`;
+    const safeError = result.error ? redactSecrets(result.error, testConfig) : '請檢查配置';
+    const message = success ? `${label}發送成功` : `${label}發送失敗: ${safeError}`;
 
     return new Response(
       JSON.stringify({ success, message }),
       { headers: { 'Content-Type': 'application/json' } }
     );
   } catch (error) {
-    console.error('测试通知失败:', error);
+    console.error('測試通知失敗:', error);
     return new Response(
       JSON.stringify({
         success: false,
-        message: '测试通知失败: ' + (error && error.message ? error.message : String(error))
+        message: '測試通知失敗: ' + (error && error.message ? error.message : String(error))
       }),
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     );

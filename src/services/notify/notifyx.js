@@ -17,14 +17,14 @@ export const notifyxChannel = {
 
   async send(payload, config) {
     const v = notifyxChannel.validateConfig(config);
-    if (!v.ok) return fail('notifyx', v.error || '配置无效');
+    if (!v.ok) return fail('notifyx', v.error || '配置無效');
 
     const apiKey = String(config.NOTIFYX_API_KEY).trim();
     const url = `https://www.notifyx.cn/api/v1/send/${encodeURIComponent(apiKey)}`;
     const body = JSON.stringify({
-      title: payload.title || '订阅提醒',
-      content: `## ${payload.title || '订阅提醒'}\n\n${payload.content || ''}`,
-      description: '订阅提醒'
+      title: payload.title || '訂閲提醒',
+      content: `## ${payload.title || '訂閲提醒'}\n\n${payload.content || ''}`,
+      description: '訂閲提醒'
     });
 
     try {
@@ -48,15 +48,15 @@ export const notifyxChannel = {
 
   async test(config) {
     return notifyxChannel.send(
-      { title: '订阅管理 - 测试通知', content: '这是一条 NotifyX 测试通知。' },
+      { title: '訂閲管理 - 測試通知', content: '這是一條 NotifyX 測試通知。' },
       config
     );
   }
 };
 
-/** @deprecated 旧版兼容函数 */
+/** @deprecated 舊版兼容函數 */
 export async function sendNotifyXNotification(title, content, _description, config) {
-  // 早期接口签名带一个 description 参数；新接口已弃用此字段
+  // 早期接口簽名帶一個 description 參數；新接口已棄用此字段
   void _description;
   const r = await notifyxChannel.send({ title, content }, config);
   if (!r.success) console.error('[NotifyX]', r.error);

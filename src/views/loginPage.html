@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>订阅管理系统</title>
+  <title>訂閲管理系統</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
   ${themeResources}  <style>
@@ -41,8 +41,8 @@
 <body class="login-container flex items-center justify-center px-4">
   <div class="login-box p-6 sm:p-8 rounded-xl w-full max-w-md">
     <div class="text-center mb-8">
-      <h1 class="text-2xl font-bold text-gray-800"><i class="fas fa-calendar-check mr-2"></i>订阅管理系统</h1>
-      <p class="text-gray-600 mt-2">登录管理您的订阅提醒</p>
+      <h1 class="text-2xl font-bold text-gray-800"><i class="fas fa-calendar-check mr-2"></i>訂閲管理系統</h1>
+      <p class="text-gray-600 mt-2">登錄管理您的訂閲提醒</p>
     </div>
     
     <form id="loginForm" class="space-y-6">
@@ -56,7 +56,7 @@
       
       <div>
         <label for="password" class="block text-sm font-medium text-gray-700 mb-1">
-          <i class="fas fa-lock mr-2"></i>密码
+          <i class="fas fa-lock mr-2"></i>密碼
         </label>
         <input type="password" id="password" name="password" autocomplete="current-password" required
           class="input-field w-full px-4 py-3 rounded-lg text-gray-700 focus:outline-none">
@@ -64,12 +64,12 @@
       
       <button type="submit" 
         class="btn-primary w-full py-3 rounded-lg text-white font-medium focus:outline-none">
-        <i class="fas fa-sign-in-alt mr-2"></i>登录
+        <i class="fas fa-sign-in-alt mr-2"></i>登錄
       </button>
       
       <div id="errorMsg" class="text-red-500 text-center text-sm min-h-5" role="alert"></div>
       <p class="text-xs text-yellow-700 text-center mt-3 leading-relaxed">
-        若仍使用默认账号 <code>admin</code> / <code>password</code>，登录后请立即在「系统配置」修改密码。
+        若仍使用默認賬號 <code>admin</code> / <code>password</code>，登錄後請立即在「系統配置」修改密碼。
       </p>
     </form>
   </div>
@@ -84,7 +84,7 @@
       
       const button = e.target.querySelector('button[type="submit"]');
       const originalContent = button.innerHTML;
-      button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>登录中...';
+      button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>登錄中...';
       button.disabled = true;
       
       try {
@@ -99,12 +99,12 @@
         if (response.ok && result.success) {
           window.location.href = '/admin';
         } else {
-          errorEl.textContent = result.message || ('登录失败 (HTTP ' + response.status + ')');
+          errorEl.textContent = result.message || ('登錄失敗 (HTTP ' + response.status + ')');
           button.innerHTML = originalContent;
           button.disabled = false;
         }
       } catch (error) {
-        errorEl.textContent = '发生错误，请稍后再试';
+        errorEl.textContent = '發生錯誤，請稍後再試';
         button.innerHTML = originalContent;
         button.disabled = false;
       }

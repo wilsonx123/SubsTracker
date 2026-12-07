@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>订阅管理系统</title>
+  <title>訂閲管理系統</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
   ${themeResources}  <style>
@@ -14,7 +14,7 @@
     .error-message { font-size: 0.875rem; margin-top: 0.25rem; display: none; }
     .error-message.show { display: block; }
 
-    /* 通用悬浮提示优化 */
+    /* 通用懸浮提示優化 */
     .hover-container {
       position: relative;
       width: 100%;
@@ -69,7 +69,7 @@
       border-top: 6px solid #1f2937;
     }
 
-    /* 备注显示优化 */
+    /* 備註顯示優化 */
     .notes-container {
       position: relative;
       max-width: 200px;
@@ -125,7 +125,7 @@
       border-top: 6px solid #1f2937;
     }
 
-    /* 农历显示样式 */
+    /* 農曆顯示樣式 */
     .lunar-display {
       font-size: 0.75rem;
       color: #6366f1;
@@ -153,16 +153,16 @@
       justify-content: center;
       width: 100%; 
       height: auto;
-      aspect-ratio: 0.85; /* 保持适中的长宽比，紧凑布局 */
-      min-height: 45px;   /* 保证最小点击区域 */
+      aspect-ratio: 0.85; /* 保持適中的長寬比，緊湊佈局 */
+      min-height: 45px;   /* 保證最小點擊區域 */
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.2s ease;
       position: relative;
-      padding: 2px; /* 减小内边距 */
-      font-size: 13px; /* 稍微调小字体适应移动端 */
+      padding: 2px; /* 減小內邊距 */
+      font-size: 13px; /* 稍微調小字體適應移動端 */
     }
-    /* 【新增】自定义下拉菜单样式 (用于替代 datalist) */
+    /* 【新增】自定義下拉菜單樣式 (用於替代 datalist) */
     .custom-dropdown-wrapper {
       position: relative;
       width: 100%;
@@ -178,9 +178,9 @@
       margin-top: 4px;
       max-height: 200px;
       overflow-y: auto;
-      z-index: 60; /* 确保在其他元素之上 */
+      z-index: 60; /* 確保在其他元素之上 */
       box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-      display: none; /* 默认隐藏 */
+      display: none; /* 默認隱藏 */
     }
     .custom-dropdown-list.show {
       display: block;
@@ -241,7 +241,7 @@
       color: #6366f1;
     }
     
-    /* 月份和年份选择器样式 */
+    /* 月份和年份選擇器樣式 */
     .month-option, .year-option {
       transition: all 0.2s ease;
       border: 1px solid transparent;
@@ -269,7 +269,7 @@
       margin-right: 6px;
     }
 
-    /* 表格布局优化 */
+    /* 表格佈局優化 */
     .table-container {
       width: 100%;
       overflow: hidden;
@@ -280,7 +280,7 @@
       width: 100%;
     }
 
-    /* 防止表格内容溢出 */
+    /* 防止表格內容溢出 */
     .table-container td {
       word-wrap: break-word;
     }
@@ -291,11 +291,11 @@
       white-space: nowrap;
     }
 
-    /* 响应式优化 */
+    /* 響應式優化 */
     .responsive-table { table-layout: auto; width: 100%; }
     .td-content-wrapper { word-wrap: break-word; white-space: normal; text-align: left; width: 100%; }
     .td-content-wrapper > * { text-align: left; } /* Align content left within the wrapper */
-    /* 操作列按钮始终可换行，避免克隆等按钮被裁切看不见 */
+    /* 操作列按鈕始終可換行，避免克隆等按鈕被裁切看不見 */
     .action-buttons-wrapper {
       display: flex;
       flex-wrap: wrap;
@@ -336,7 +336,7 @@
       .responsive-table td[data-label="操作"] { min-width: 16rem; }
     }
 
-    /* Toast 样式 */
+    /* Toast 樣式 */
     #toast-container {
       position: fixed; top: 20px; right: 20px; z-index: 10000;
       display: flex; flex-direction: column; gap: 8px; max-width: 380px;
@@ -365,7 +365,7 @@
     html.dark .toast.info { background-color: #2563eb; }
     html.dark .toast.warning { background-color: #d97706; }
 
-    /* 模态框动画 */
+    /* 模態框動畫 */
     #subscriptionModal { transition: opacity 0.2s ease; opacity: 0; }
     #subscriptionModal:not(.hidden) { opacity: 1; }
     #subscriptionModal > div { transition: transform 0.2s ease; transform: scale(0.95); }
@@ -381,31 +381,31 @@
         <div class="flex items-center flex-shrink-0">
           <div class="flex items-center">
             <i class="fas fa-calendar-check text-indigo-600 text-2xl mr-2"></i>
-            <span class="font-bold text-xl text-gray-800">订阅管理系统</span>
+            <span class="font-bold text-xl text-gray-800">訂閲管理系統</span>
           </div>
           <span id="systemTimeDisplay" class="ml-4 text-base text-indigo-600 font-normal hidden md:block pt-1"></span>
         </div>
 
         <div class="hidden md:flex items-center space-x-4 ml-auto">
           <a href="/admin/dashboard" class="text-gray-700 hover:text-gray-900 border-b-2 border-transparent hover:border-gray-300 px-3 py-2 rounded-md text-sm font-medium transition">
-            <i class="fas fa-chart-line mr-1"></i>仪表盘
+            <i class="fas fa-chart-line mr-1"></i>儀表盤
           </a>
           <a href="/admin" class="text-indigo-600 border-b-2 border-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition">
-            <i class="fas fa-list mr-1"></i>订阅列表
+            <i class="fas fa-list mr-1"></i>訂閲列表
           </a>
           <a href="/admin/notify-logs" class="text-gray-700 hover:text-gray-900 border-b-2 border-transparent hover:border-gray-300 px-3 py-2 rounded-md text-sm font-medium transition">
-            <i class="fas fa-history mr-1"></i>通知历史
+            <i class="fas fa-history mr-1"></i>通知歷史
           </a>
           <a href="/admin/config" class="text-gray-700 hover:text-gray-900 border-b-2 border-transparent hover:border-gray-300 px-3 py-2 rounded-md text-sm font-medium transition">
-            <i class="fas fa-cog mr-1"></i>系统配置
+            <i class="fas fa-cog mr-1"></i>系統配置
           </a>
           <a href="/api/logout" class="text-gray-700 hover:text-red-600 border-b-2 border-transparent hover:border-red-300 px-3 py-2 rounded-md text-sm font-medium transition">
-            <i class="fas fa-sign-out-alt mr-1"></i>退出登录
+            <i class="fas fa-sign-out-alt mr-1"></i>退出登錄
           </a>
         </div>
 
         <div class="flex items-center md:hidden ml-auto">
-          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-label="切换导航菜单" class="text-gray-600 hover:text-indigo-600 focus:outline-none p-2 rounded-md hover:bg-gray-100 active:bg-gray-200 transition-colors">
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-label="切換導航菜單" class="text-gray-600 hover:text-indigo-600 focus:outline-none p-2 rounded-md hover:bg-gray-100 active:bg-gray-200 transition-colors">
             <i class="fas fa-bars text-xl"></i>
           </button>
         </div>
@@ -416,19 +416,19 @@
        <div class="px-4 pt-2 pb-4 space-y-2">
         <div id="mobileTimeDisplay" class="px-3 py-2 text-xs text-indigo-600 text-right border-b border-gray-100 mb-2"></div>
         <a href="/admin/dashboard" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 active:bg-indigo-100 transition-colors">
-          <i class="fas fa-chart-line w-6 text-center mr-2"></i>仪表盘
+          <i class="fas fa-chart-line w-6 text-center mr-2"></i>儀表盤
         </a>
         <a href="/admin" class="block px-3 py-3 rounded-md text-base font-medium text-indigo-600 bg-indigo-50">
-          <i class="fas fa-list w-6 text-center mr-2"></i>订阅列表
+          <i class="fas fa-list w-6 text-center mr-2"></i>訂閲列表
         </a>
         <a href="/admin/notify-logs" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 active:bg-indigo-100 transition-colors">
-          <i class="fas fa-history w-6 text-center mr-2"></i>通知历史
+          <i class="fas fa-history w-6 text-center mr-2"></i>通知歷史
         </a>
         <a href="/admin/config" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 active:bg-indigo-100 transition-colors">
-          <i class="fas fa-cog w-6 text-center mr-2"></i>系统配置
+          <i class="fas fa-cog w-6 text-center mr-2"></i>系統配置
         </a>
         <a href="/api/logout" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-red-50 hover:text-red-600 active:bg-red-100 transition-colors">
-          <i class="fas fa-sign-out-alt w-6 text-center mr-2"></i>退出登录
+          <i class="fas fa-sign-out-alt w-6 text-center mr-2"></i>退出登錄
         </a>
       </div>
     </div>
@@ -437,13 +437,13 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
       <div>
-        <h2 class="text-2xl font-bold text-gray-800">订阅列表</h2>
-        <p class="text-sm text-gray-500 mt-1">使用搜索与分类快速定位订阅，开启农历显示可同步查看农历日期</p>
+        <h2 class="text-2xl font-bold text-gray-800">訂閲列表</h2>
+        <p class="text-sm text-gray-500 mt-1">使用搜索與分類快速定位訂閲，開啓農曆顯示可同步查看農曆日期</p>
       </div>
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 w-full">
         <div class="flex flex-col sm:flex-row sm:items-center gap-3 w-full lg:flex-1 lg:max-w-2xl">
           <div class="relative flex-1 lg:max-w-md" style="min-width: 200px;">
-            <input type="text" id="searchKeyword" placeholder="搜索名称、类型或备注..." class="w-full pl-10 pr-8 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-sm">
+            <input type="text" id="searchKeyword" placeholder="搜索名稱、類型或備註..." class="w-full pl-10 pr-8 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-sm">
             <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
               <i class="fas fa-search"></i>
             </span>
@@ -454,22 +454,22 @@
           <div class="sm:w-36 lg:w-32">
             <select id="modeFilter" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white text-sm">
               <option value="">全部模式</option>
-              <option value="cycle">循环订阅</option>
+              <option value="cycle">循環訂閲</option>
               <option value="reset">到期重置</option>
             </select>
           </div>
           <div class="sm:w-36 lg:w-32">
             <select id="statusFilter" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white text-sm">
-              <option value="">全部状态</option>
+              <option value="">全部狀態</option>
               <option value="active">正常</option>
-              <option value="soon">即将到期</option>
-              <option value="expired">已过期</option>
+              <option value="soon">即將到期</option>
+              <option value="expired">已過期</option>
               <option value="disabled">已停用</option>
             </select>
           </div>
           <div class="sm:w-44 lg:w-40">
             <select id="categoryFilter" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white text-sm">
-              <option value="">全部分类</option>
+              <option value="">全部分類</option>
             </select>
           </div>
 
@@ -477,10 +477,10 @@
         <div class="flex items-center space-x-3 lg:space-x-4">
         <label class="lunar-toggle">
           <input type="checkbox" id="listShowLunar" class="form-checkbox h-4 w-4 text-indigo-600 flex-shrink-0">
-          <span class="text-gray-700">显示农历</span>
+          <span class="text-gray-700">顯示農曆</span>
         </label>
         <button id="addSubscriptionBtn" class="btn-primary text-white px-4 py-2 rounded-md text-sm font-medium flex items-center flex-shrink-0">
-          <i class="fas fa-plus mr-2"></i>添加新订阅
+          <i class="fas fa-plus mr-2"></i>添加新訂閲
         </button>
       </div>
       </div>
@@ -492,22 +492,22 @@
           <thead class="bg-gray-50">
             <tr>
               <th scope="col" class="px-4 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider" style="width: 23%;">
-                名称
+                名稱
               </th>
               <th scope="col" class="px-4 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider" style="width: 13%;">
-                类型
+                類型
               </th>
               <th scope="col" class="px-4 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider" style="width: 18%;">
-                到期 <i class="fas fa-sort-up ml-1 text-indigo-500" title="按到期时间升序排列"></i>
+                到期 <i class="fas fa-sort-up ml-1 text-indigo-500" title="按到期時間升序排列"></i>
               </th>
               <th scope="col" class="px-4 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider" style="width: 10%;">
-                金额
+                金額
               </th>
               <th scope="col" class="px-4 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider" style="width: 13%;">
                 提醒
               </th>
               <th scope="col" class="px-4 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider" style="width: 10%;">
-                状态
+                狀態
               </th>
               <th scope="col" class="px-4 py-3 text-left text-sm font-medium text-gray-500 uppercase tracking-wider" style="width: 13%;">
                 操作
@@ -525,7 +525,7 @@
     <div class="relative w-auto max-w-2xl mx-4 md:mx-auto my-12 bg-white rounded-lg shadow-xl">
       <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 rounded-t-lg">
         <div class="flex items-center justify-between">
-          <h3 id="modalTitle" class="text-lg font-medium text-gray-900">添加新订阅</h3>
+          <h3 id="modalTitle" class="text-lg font-medium text-gray-900">添加新訂閲</h3>
           <button id="closeModal" class="text-gray-400 hover:text-gray-600">
             <i class="fas fa-times text-xl"></i>
           </button>
@@ -535,32 +535,32 @@
       <form id="subscriptionForm" class="p-6 space-y-5">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">订阅名称 *</label>
+            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">訂閲名稱 *</label>
             <input type="text" id="name" required
               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white">
             <div class="error-message text-red-500" data-for="name"></div>
           </div>
           
           <div class="custom-dropdown-wrapper">
-            <label for="customType" class="block text-sm font-medium text-gray-700 mb-1">订阅类型</label>
-            <input type="text" id="customType" placeholder="选择或输入自定义类型" autocomplete="off"
+            <label for="customType" class="block text-sm font-medium text-gray-700 mb-1">訂閲類型</label>
+            <input type="text" id="customType" placeholder="選擇或輸入自定義類型" autocomplete="off"
               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white">
             <div id="customTypeDropdown" class="custom-dropdown-list"></div>
           </div>
 
           <div class="custom-dropdown-wrapper">
-            <label for="category" class="block text-sm font-medium text-gray-700 mb-1">分类标签</label>
-            <input type="text" id="category" placeholder="选择或输入自定义标签" autocomplete="off"
+            <label for="category" class="block text-sm font-medium text-gray-700 mb-1">分類標籤</label>
+            <input type="text" id="category" placeholder="選擇或輸入自定義標籤" autocomplete="off"
               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white">
             <div id="categoryDropdown" class="custom-dropdown-list"></div>
-            <p class="mt-1 text-xs text-gray-500">可输入多个标签并使用"/"分隔</p>
+            <p class="mt-1 text-xs text-gray-500">可輸入多個標籤並使用"/"分隔</p>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">
-              费用设置 <span class="text-gray-400 text-xs ml-1">可选</span>
+              費用設置 <span class="text-gray-400 text-xs ml-1">可選</span>
             </label>
             <div class="flex space-x-2">
               <div class="w-24 flex-shrink-0"> 
@@ -581,34 +581,34 @@
                   class="h-10 w-full px-3 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" />
               </div>
             </div>
-            <p class="mt-1 text-xs text-gray-500">用于统计支出和生成仪表盘</p>
+            <p class="mt-1 text-xs text-gray-500">用於統計支出和生成儀表盤</p>
           </div>
 
           <div>
              <div class="flex justify-between items-center mb-1">
-                <label for="subscriptionMode" class="block text-sm font-medium text-gray-700">订阅模式</label>
+                <label for="subscriptionMode" class="block text-sm font-medium text-gray-700">訂閲模式</label>
              </div>
             <select id="subscriptionMode" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white h-10">
-              <option value="cycle" selected>📅 循环订阅</option>
+              <option value="cycle" selected>📅 循環訂閲</option>
               <option value="reset">⏳ 到期重置</option>
             </select>
             <p class="mt-1 text-xs text-gray-500 leading-relaxed">
-              <strong>循环</strong>：未过期续订时从当前到期日接续（如会员续费）；
-              <strong>重置</strong>：从支付日重新起算周期（如保号卡按充值日算）。
+              <strong>循環</strong>：未過期續訂時從當前到期日接續（如會員續費）；
+              <strong>重置</strong>：從支付日重新起算週期（如保號卡按充值日算）。
             </p>
 
             <div class="mt-2 flex items-center space-x-3 flex-wrap gap-y-1">
                  <label class="inline-flex items-center cursor-pointer select-none">
                   <input type="checkbox" id="showLunar" class="form-checkbox h-4 w-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500">
-                  <span class="ml-2 text-sm text-gray-600">显示农历日期</span>
+                  <span class="ml-2 text-sm text-gray-600">顯示農曆日期</span>
                 </label>
                 <label class="inline-flex items-center cursor-pointer select-none">
                   <input type="checkbox" id="useLunar" class="form-checkbox h-4 w-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500">
-                  <span class="ml-2 text-sm text-gray-600">农历周期</span>
+                  <span class="ml-2 text-sm text-gray-600">農曆週期</span>
                 </label>
-                <label class="inline-flex items-center cursor-pointer select-none" title="仅公历；续订/推算时落到目标月最后一天">
+                <label class="inline-flex items-center cursor-pointer select-none" title="僅公曆；續訂/推算時落到目標月最後一天">
                   <input type="checkbox" id="endOfMonth" class="form-checkbox h-4 w-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500">
-                  <span class="ml-2 text-sm text-gray-600">每月最后一天</span>
+                  <span class="ml-2 text-sm text-gray-600">每月最後一天</span>
                 </label>
             </div>
           </div>
@@ -616,7 +616,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div class="md:col-span-2">
-            <label for="startDate" class="block text-sm font-medium text-gray-700 mb-1">开始日期</label>
+            <label for="startDate" class="block text-sm font-medium text-gray-700 mb-1">開始日期</label>
             <div class="relative">
               <input type="text" id="startDate"
                 class="w-full px-3 py-2 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white"
@@ -634,8 +634,8 @@
                     </div>
                     <button type="button" id="startDateNextMonth" class="text-gray-600 hover:text-gray-800"><i class="fas fa-chevron-right"></i></button>
                   </div>
-                  <div id="startDateMonthPicker" class="hidden mb-4"><div class="flex justify-between items-center mb-3"><span class="font-medium text-gray-900">选择月份</span><button type="button" id="startDateBackToCalendar" class="text-gray-600 hover:text-gray-800"><i class="fas fa-times"></i></button></div><div class="grid grid-cols-3 gap-2"><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="0">1月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="1">2月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="2">3月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="3">4月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="4">5月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="5">6月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="6">7月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="7">8月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="8">9月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="9">10月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="10">11月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="11">12月</button></div></div>
-                  <div id="startDateYearPicker" class="hidden mb-4"><div class="flex justify-between items-center mb-3"><span class="font-medium text-gray-900">选择年份</span><button type="button" id="startDateBackToCalendarFromYear" class="text-gray-600 hover:text-gray-800"><i class="fas fa-times"></i></button></div><div class="flex justify-between items-center mb-3"><button type="button"  id="startDatePrevYearDecade" class="text-gray-600 hover:text-gray-800"><i class="fas fa-chevron-left"></i></button><span id="startDateYearRange" class="font-medium text-gray-900">2020-2029</span><button type="button"  id="startDateNextYearDecade" class="text-gray-600 hover:text-gray-800"><i class="fas fa-chevron-right"></i></button></div><div id="startDateYearGrid" class="grid grid-cols-3 gap-2"></div></div>
+                  <div id="startDateMonthPicker" class="hidden mb-4"><div class="flex justify-between items-center mb-3"><span class="font-medium text-gray-900">選擇月份</span><button type="button" id="startDateBackToCalendar" class="text-gray-600 hover:text-gray-800"><i class="fas fa-times"></i></button></div><div class="grid grid-cols-3 gap-2"><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="0">1月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="1">2月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="2">3月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="3">4月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="4">5月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="5">6月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="6">7月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="7">8月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="8">9月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="9">10月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="10">11月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="11">12月</button></div></div>
+                  <div id="startDateYearPicker" class="hidden mb-4"><div class="flex justify-between items-center mb-3"><span class="font-medium text-gray-900">選擇年份</span><button type="button" id="startDateBackToCalendarFromYear" class="text-gray-600 hover:text-gray-800"><i class="fas fa-times"></i></button></div><div class="flex justify-between items-center mb-3"><button type="button"  id="startDatePrevYearDecade" class="text-gray-600 hover:text-gray-800"><i class="fas fa-chevron-left"></i></button><span id="startDateYearRange" class="font-medium text-gray-900">2020-2029</span><button type="button"  id="startDateNextYearDecade" class="text-gray-600 hover:text-gray-800"><i class="fas fa-chevron-right"></i></button></div><div id="startDateYearGrid" class="grid grid-cols-3 gap-2"></div></div>
                   <div class="grid grid-cols-7 gap-2 mb-3"><div class="text-center text-sm font-semibold text-gray-600 py-2">日</div><div class="text-center text-sm font-semibold text-gray-600 py-2">一</div><div class="text-center text-sm font-semibold text-gray-600 py-2">二</div><div class="text-center text-sm font-semibold text-gray-600 py-2">三</div><div class="text-center text-sm font-semibold text-gray-600 py-2">四</div><div class="text-center text-sm font-semibold text-gray-600 py-2">五</div><div class="text-center text-sm font-semibold text-gray-600 py-2">六</div></div><div id="startDateCalendar" class="grid grid-cols-7 gap-2"></div>
                   <div class="mt-4 pt-3 border-t border-gray-200"><button type="button" id="startDateGoToToday" class="w-full px-3 py-2 text-sm text-indigo-600 hover:bg-indigo-50 rounded-md"><i class="fas fa-calendar-day mr-2"></i>回到今天</button></div>
                </div>
@@ -645,14 +645,14 @@
           </div>
           
           <div>
-            <label for="periodValue" class="block text-sm font-medium text-gray-700 mb-1">周期数值 *</label>
+            <label for="periodValue" class="block text-sm font-medium text-gray-700 mb-1">週期數值 *</label>
             <input type="number" id="periodValue" min="1" max="1000" value="1" required
               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white">
             <div class="error-message text-red-500" data-for="periodValue"></div>
           </div>
           
           <div>
-            <label for="periodUnit" class="block text-sm font-medium text-gray-700 mb-1">周期单位 *</label>
+            <label for="periodUnit" class="block text-sm font-medium text-gray-700 mb-1">週期單位 *</label>
             <select id="periodUnit" required
               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white">
               <option value="day">天</option>
@@ -683,8 +683,8 @@
                       <div class="flex items-center space-x-2"><span id="expiryDateMonth" class="font-medium text-gray-900 cursor-pointer hover:text-indigo-600">1月</span><span class="text-gray-400">|</span><span id="expiryDateYear" class="font-medium text-gray-900 cursor-pointer hover:text-indigo-600">2024</span></div>
                       <button type="button" id="expiryDateNextMonth" class="text-gray-600 hover:text-gray-800"><i class="fas fa-chevron-right"></i></button>
                     </div>
-                    <div id="expiryDateMonthPicker" class="hidden mb-4"><div class="flex justify-between items-center mb-3"><span class="font-medium text-gray-900">选择月份</span><button type="button" id="expiryDateBackToCalendar" class="text-gray-600 hover:text-gray-800"><i class="fas fa-times"></i></button></div><div class="grid grid-cols-3 gap-2"><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="0">1月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="1">2月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="2">3月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="3">4月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="4">5月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="5">6月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="6">7月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="7">8月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="8">9月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="9">10月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="10">11月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="11">12月</button></div></div>
-                    <div id="expiryDateYearPicker" class="hidden mb-4"><div class="flex justify-between items-center mb-3"><span class="font-medium text-gray-900">选择年份</span><button type="button" id="expiryDateBackToCalendarFromYear" class="text-gray-600 hover:text-gray-800"><i class="fas fa-times"></i></button></div><div class="flex justify-between items-center mb-3"><button type="button" id="expiryDatePrevYearDecade" class="text-gray-600 hover:text-gray-800"><i class="fas fa-chevron-left"></i></button><span id="expiryDateYearRange" class="font-medium text-gray-900">2020-2029</span><button type="button" id="expiryDateNextYearDecade" class="text-gray-600 hover:text-gray-800"><i class="fas fa-chevron-right"></i></button></div><div id="expiryDateYearGrid" class="grid grid-cols-3 gap-2"></div></div>
+                    <div id="expiryDateMonthPicker" class="hidden mb-4"><div class="flex justify-between items-center mb-3"><span class="font-medium text-gray-900">選擇月份</span><button type="button" id="expiryDateBackToCalendar" class="text-gray-600 hover:text-gray-800"><i class="fas fa-times"></i></button></div><div class="grid grid-cols-3 gap-2"><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="0">1月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="1">2月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="2">3月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="3">4月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="4">5月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="5">6月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="6">7月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="7">8月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="8">9月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="9">10月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="10">11月</button><button type="button" class="month-option px-3 py-2 text-sm rounded hover:bg-gray-100" data-month="11">12月</button></div></div>
+                    <div id="expiryDateYearPicker" class="hidden mb-4"><div class="flex justify-between items-center mb-3"><span class="font-medium text-gray-900">選擇年份</span><button type="button" id="expiryDateBackToCalendarFromYear" class="text-gray-600 hover:text-gray-800"><i class="fas fa-times"></i></button></div><div class="flex justify-between items-center mb-3"><button type="button" id="expiryDatePrevYearDecade" class="text-gray-600 hover:text-gray-800"><i class="fas fa-chevron-left"></i></button><span id="expiryDateYearRange" class="font-medium text-gray-900">2020-2029</span><button type="button" id="expiryDateNextYearDecade" class="text-gray-600 hover:text-gray-800"><i class="fas fa-chevron-right"></i></button></div><div id="expiryDateYearGrid" class="grid grid-cols-3 gap-2"></div></div>
                     <div class="grid grid-cols-7 gap-2 mb-3"><div class="text-center text-sm font-semibold text-gray-600 py-2">日</div><div class="text-center text-sm font-semibold text-gray-600 py-2">一</div><div class="text-center text-sm font-semibold text-gray-600 py-2">二</div><div class="text-center text-sm font-semibold text-gray-600 py-2">三</div><div class="text-center text-sm font-semibold text-gray-600 py-2">四</div><div class="text-center text-sm font-semibold text-gray-600 py-2">五</div><div class="text-center text-sm font-semibold text-gray-600 py-2">六</div></div><div id="expiryDateCalendar" class="grid grid-cols-7 gap-2"></div>
                     <div class="mt-4 pt-3 border-t border-gray-200"><button type="button" id="expiryDateGoToToday" class="w-full px-3 py-2 text-sm text-indigo-600 hover:bg-indigo-50 rounded-md"><i class="fas fa-calendar-day mr-2"></i>回到今天</button></div>
                 </div>
@@ -695,39 +695,39 @@
 
           <div class="flex items-start">
               <button type="button" id="calculateExpiryBtn" class="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-md shadow-sm text-sm font-medium transition-colors flex items-center justify-center h-10 whitespace-nowrap">
-                <i class="fas fa-calculator mr-2"></i>自动计算到期日期
+                <i class="fas fa-calculator mr-2"></i>自動計算到期日期
               </button>
           </div>
         </div>
 
-        <!-- 提醒规则编辑器（多条规则）。隐藏的 reminderUnit/reminderValue 仅作为后端兜底字段保留。 -->
+        <!-- 提醒規則編輯器（多條規則）。隱藏的 reminderUnit/reminderValue 僅作為後端兜底字段保留。 -->
         <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
           <div class="flex items-center justify-between mb-3">
             <label class="block text-sm font-semibold text-gray-700">
-              <i class="fas fa-bell text-indigo-500 mr-1"></i> 提醒规则
-              <span class="text-xs font-normal text-gray-500 ml-2">（支持多条规则；新订阅默认 7/3/1 天 + 当天）</span>
+              <i class="fas fa-bell text-indigo-500 mr-1"></i> 提醒規則
+              <span class="text-xs font-normal text-gray-500 ml-2">（支持多條規則；新訂閲默認 7/3/1 天 + 當天）</span>
             </label>
             <div class="flex items-center space-x-2">
               <button type="button" id="reminderRulesPresetBtn"
                 class="text-xs px-2 py-1 bg-white border border-gray-300 rounded hover:bg-gray-50 text-gray-700">
-                <i class="fas fa-magic"></i> 应用预设(7/3/1/当天)
+                <i class="fas fa-magic"></i> 應用預設(7/3/1/當天)
               </button>
               <button type="button" id="reminderRulesAddBtn"
                 class="text-xs px-2 py-1 bg-indigo-600 text-white rounded hover:bg-indigo-700">
-                <i class="fas fa-plus"></i> 添加规则
+                <i class="fas fa-plus"></i> 添加規則
               </button>
             </div>
           </div>
           <div id="reminderRulesContainer" class="space-y-2">
-            <!-- 规则行由 JS 注入 -->
+            <!-- 規則行由 JS 注入 -->
           </div>
           <p class="mt-2 text-xs text-gray-500 leading-relaxed">
-            <strong class="text-gray-600">触发语义（精确匹配）：</strong>
-            「到期前 N 天」仅在剩余天数<strong>正好等于 N</strong> 时发送一次，不会在第 N-1…1 天自动连发。
-            若希望 7/3/1 天都提醒，请添加多条规则（可用上方预设）。
-            类型：到期前 = 精确日/小时；到期当天；到期后 = 每 X 小时重复直到续费/手动确认。
+            <strong class="text-gray-600">觸發語義（精確匹配）：</strong>
+            「到期前 N 天」僅在剩餘天數<strong>正好等於 N</strong> 時發送一次，不會在第 N-1…1 天自動連發。
+            若希望 7/3/1 天都提醒，請添加多條規則（可用上方預設）。
+            類型：到期前 = 精確日/小時；到期當天；到期後 = 每 X 小時重複直到續費/手動確認。
           </p>
-          <!-- 兜底字段：旧调度器路径需要这两个值；当 reminderRules 为空时仍生效 -->
+          <!-- 兜底字段：舊調度器路徑需要這兩個值；當 reminderRules 為空時仍生效 -->
           <input type="hidden" id="reminderUnit" value="day">
           <input type="hidden" id="reminderValue" value="7">
           <div class="error-message text-red-500" data-for="reminderValue"></div>
@@ -736,26 +736,26 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-3">选项设置</label>
+              <label class="block text-sm font-medium text-gray-700 mb-3">選項設置</label>
                <div class="flex items-center space-x-6">
                   <label class="inline-flex items-center cursor-pointer select-none group">
                     <input type="checkbox" id="isActive" checked 
                       class="form-checkbox h-5 w-5 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500 transition duration-150 ease-in-out">
-                    <span class="ml-2 text-sm text-gray-700 font-medium group-hover:text-indigo-700">启用订阅</span>
+                    <span class="ml-2 text-sm text-gray-700 font-medium group-hover:text-indigo-700">啓用訂閲</span>
                   </label>
                   
                   <label class="inline-flex items-center cursor-pointer select-none group">
                     <input type="checkbox" id="autoRenew" checked 
                       class="form-checkbox h-5 w-5 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500 transition duration-150 ease-in-out">
-                    <span class="ml-2 text-sm text-gray-700 font-medium group-hover:text-indigo-700">自动续订</span>
+                    <span class="ml-2 text-sm text-gray-700 font-medium group-hover:text-indigo-700">自動續訂</span>
                   </label>
                </div>
             </div>
         </div>
 
         <div>
-          <label for="notes" class="block text-sm font-medium text-gray-700 mb-1">备注</label>
-          <textarea id="notes" rows="2" placeholder="可添加相关备注信息..."
+          <label for="notes" class="block text-sm font-medium text-gray-700 mb-1">備註</label>
+          <textarea id="notes" rows="2" placeholder="可添加相關備註信息..."
             class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"></textarea>
           <div class="error-message text-red-500"></div>
         </div>
@@ -777,26 +777,26 @@
   </div>
 
   <script>
-    // 统一 API 请求封装：401 自动跳转登录页
+    // 統一 API 請求封裝：401 自動跳轉登錄頁
     async function apiFetch(url, options) {
       const response = await fetch(url, options);
       if (response.status === 401) {
-        showToast('登录已过期，正在跳转登录页...', 'warning');
+        showToast('登錄已過期，正在跳轉登錄頁...', 'warning');
         setTimeout(() => { window.location.href = '/'; }, 1000);
         throw new Error('AUTH_EXPIRED');
       }
       return response;
     }
 
-    // HTML 转义，防止 XSS
+    // HTML 轉義，防止 XSS
     function escapeHtml(str) {
       if (!str) return '';
       return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     }
 
-    // 农历转换工具函数 - 前端版本
+    // 農曆轉換工具函數 - 前端版本
     const lunarCalendar = {
-      // 农历数据 (1900-2100年)
+      // 農曆數據 (1900-2100年)
       lunarInfo: [
         0x04bd8, 0x04ae0, 0x0a570, 0x054d5, 0x0d260, 0x0d950, 0x16554, 0x056a0, 0x09ad0, 0x055d2, // 1900-1909
         0x04ae0, 0x0a5b6, 0x0a4d0, 0x0d250, 0x1d255, 0x0b540, 0x0d6a0, 0x0ada2, 0x095b0, 0x14977, // 1910-1919
@@ -823,17 +823,17 @@
 
       // 天干地支
       gan: ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'],
-      zhi: ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'],
+      zhi: ['子', '醜', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'],
 
-      // 农历月份
-      months: ['正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '冬', '腊'],
+      // 農曆月份
+      months: ['正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '冬', '臘'],
 
-      // 农历日期
+      // 農曆日期
       days: ['初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十',
              '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
              '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'],
 
-      // 获取农历年天数
+      // 獲取農曆年天數
       lunarYearDays: function(year) {
         let sum = 348;
         for (let i = 0x8000; i > 0x8; i >>= 1) {
@@ -842,7 +842,7 @@
         return sum + this.leapDays(year);
       },
 
-      // 获取闰月天数
+      // 獲取閏月天數
       leapDays: function(year) {
         if (this.leapMonth(year)) {
           return (this.lunarInfo[year - 1900] & 0x10000) ? 30 : 29;
@@ -850,17 +850,17 @@
         return 0;
       },
 
-      // 获取闰月月份
+      // 獲取閏月月份
       leapMonth: function(year) {
         return this.lunarInfo[year - 1900] & 0xf;
       },
 
-      // 获取农历月天数
+      // 獲取農曆月天數
       monthDays: function(year, month) {
         return (this.lunarInfo[year - 1900] & (0x10000 >> month)) ? 30 : 29;
       },
 
-      // 公历转农历
+      // 公曆轉農曆
       solar2lunar: function(year, month, day) {
         if (year < 1900 || year > 2100) return null;
 
@@ -916,11 +916,11 @@
 
         const lunarDay = offset + 1;
 
-        // 生成农历字符串
+        // 生成農曆字符串
         const ganIndex = (lunarYear - 4) % 10;
         const zhiIndex = (lunarYear - 4) % 12;
         const yearStr = this.gan[ganIndex] + this.zhi[zhiIndex] + '年';
-        const monthStr = (isLeap ? '闰' : '') + this.months[lunarMonth - 1] + '月';
+        const monthStr = (isLeap ? '閏' : '') + this.months[lunarMonth - 1] + '月';
         const dayStr = this.days[lunarDay - 1];
 
         return {
@@ -937,7 +937,7 @@
     };
 	
 
-// 新增修改，农历转公历（简化，适用1900-2100年）
+// 新增修改，農曆轉公曆（簡化，適用1900-2100年）
 function lunar2solar(lunar) {
   if (!lunar || lunar.year < 1900 || lunar.year > 2100) return null;
   for (let y = lunar.year - 1; y <= lunar.year + 1; y++) {
@@ -961,7 +961,7 @@ function lunar2solar(lunar) {
   return null;
 }
 
-// 新增修改，农历加周期，前期版本
+// 新增修改，農曆加週期，前期版本
 function addLunarPeriod(lunar, periodValue, periodUnit) {
   if (!lunar) return null;
   let { year, month, day, isLeap } = lunar;
@@ -1006,17 +1006,17 @@ function addLunarPeriod(lunar, periodValue, periodUnit) {
   return { year, month, day, isLeap };
 }
 
-// 前端版本的 lunarBiz 对象
+// 前端版本的 lunarBiz 對象
 const lunarBiz = {
-  // 农历加周期，返回新的农历日期对象
+  // 農曆加週期，返回新的農曆日期對象
   addLunarPeriod(lunar, periodValue, periodUnit) {
     return addLunarPeriod(lunar, periodValue, periodUnit);
   },
-  // 农历转公历（遍历法，适用1900-2100年）
+  // 農曆轉公曆（遍歷法，適用1900-2100年）
   lunar2solar(lunar) {
     return lunar2solar(lunar);
   },
-  // 距离农历日期还有多少天
+  // 距離農曆日期還有多少天
   daysToLunar(lunar) {
     const solar = lunarBiz.lunar2solar(lunar);
     const date = createLocalCalendarDate({ year: solar.year, month: solar.month, day: solar.day });
@@ -1025,7 +1025,7 @@ const lunarBiz = {
   }
 };
 
-    // 农历显示相关函数
+    // 農曆顯示相關函數
     function updateLunarDisplay(dateInputId, lunarDisplayId) {
       const dateInput = document.getElementById(dateInputId);
       const lunarDisplay = document.getElementById(lunarDisplayId);
@@ -1040,7 +1040,7 @@ const lunarBiz = {
         return;
       }
 
-      // 【修复】直接解析字符串 "YYYY-MM-DD"，避免 new Date() 带来的时区偏移导致日期少一天
+      // 【修復】直接解析字符串 "YYYY-MM-DD"，避免 new Date() 帶來的時區偏移導致日期少一天
       const parts = dateInput.value.split('-');
       const year = parseInt(parts[0], 10);
       const month = parseInt(parts[1], 10);
@@ -1049,7 +1049,7 @@ const lunarBiz = {
       const lunar = lunarCalendar.solar2lunar(year, month, day);
 
       if (lunar) {
-        lunarDisplay.textContent = '农历：' + lunar.fullStr;
+        lunarDisplay.textContent = '農曆：' + lunar.fullStr;
         lunarDisplay.classList.add('show');
       } else {
         lunarDisplay.classList.remove('show');
@@ -1072,7 +1072,7 @@ const lunarBiz = {
       updateLunarDisplay('startDate', 'startDateLunar');
       updateLunarDisplay('expiryDate', 'expiryDateLunar');
 
-      // 同步列表页农历开关并保存用户偏好
+      // 同步列表頁農曆開關並保存用户偏好
       safeSetStorage('showLunar', String(showLunar.checked));
       const listShowLunarEl = document.getElementById('listShowLunar');
       if (listShowLunarEl && listShowLunarEl.checked !== showLunar.checked) {
@@ -1091,7 +1091,7 @@ const lunarBiz = {
       if (saved !== null) {
         showLunar.checked = saved === 'true';
       } else {
-        showLunar.checked = true; // 默认显示
+        showLunar.checked = true; // 默認顯示
       }
       updateLunarDisplay('startDate', 'startDateLunar');
       updateLunarDisplay('expiryDate', 'expiryDateLunar');
@@ -1099,7 +1099,7 @@ const lunarBiz = {
 
     function handleListLunarToggle() {
       const listShowLunar = document.getElementById('listShowLunar');
-      // 保存用户偏好并同步弹窗内的农历显示复选框
+      // 保存用户偏好並同步彈窗內的農曆顯示覆選框
       safeSetStorage('showLunar', String(listShowLunar.checked));
       const modalShowLunar = document.getElementById('showLunar');
       if (modalShowLunar) {
@@ -1107,14 +1107,14 @@ const lunarBiz = {
         updateLunarDisplay('startDate', 'startDateLunar');
         updateLunarDisplay('expiryDate', 'expiryDateLunar');
       }
-      // 重新渲染订阅列表以应用农历显示设置
+      // 重新渲染訂閲列表以應用農曆顯示設置
       renderSubscriptionTable();
     }
 
     function showToast(message, type = 'success', duration) {
       if (!duration) duration = type === 'error' ? 6000 : type === 'warning' ? 4500 : 3000;
       const container = document.getElementById('toast-container');
-      // 限制最多 5 个 toast
+      // 限制最多 5 個 toast
       while (container.children.length >= 5) container.removeChild(container.firstChild);
 
       const toast = document.createElement('div');
@@ -1173,7 +1173,7 @@ const lunarBiz = {
         if (!isNaN(parsed.getTime()) && parsed.getFullYear() === year && parsed.getMonth() === month - 1 && parsed.getDate() === day) {
           return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
         }
-        // 已匹配 YYYY-MM-DD 但日历非法（如 2026-02-31），直接判无效，禁止回退 new Date() 静默滚月
+        // 已匹配 YYYY-MM-DD 但日曆非法（如 2026-02-31），直接判無效，禁止回退 new Date() 靜默滾月
         return '';
       }
 
@@ -1328,13 +1328,13 @@ const lunarBiz = {
 
       const name = document.getElementById('name').value.trim();
       if (!name) {
-        showFieldError('name', '请输入订阅名称');
+        showFieldError('name', '請輸入訂閲名稱');
         isValid = false;
       }
 
       const periodValue = document.getElementById('periodValue').value;
       if (!periodValue || periodValue < 1) {
-        showFieldError('periodValue', '周期数值必须大于0');
+        showFieldError('periodValue', '週期數值必須大於0');
         isValid = false;
       }
 
@@ -1344,7 +1344,7 @@ const lunarBiz = {
       if (startDateField) {
         const normalizedStart = normalizeDateString(startDateField.value);
         if (startDateField.value && !normalizedStart) {
-          showFieldError('startDate', '开始日期格式需为 YYYY-MM-DD');
+          showFieldError('startDate', '開始日期格式需為 YYYY-MM-DD');
           isValid = false;
         } else if (normalizedStart) {
           startDateField.value = normalizedStart;
@@ -1353,23 +1353,23 @@ const lunarBiz = {
 
       const normalizedExpiry = normalizeDateString(expiryDateField ? expiryDateField.value : '');
       if (!normalizedExpiry) {
-        showFieldError('expiryDate', '到期日期格式需为 YYYY-MM-DD');
+        showFieldError('expiryDate', '到期日期格式需為 YYYY-MM-DD');
         isValid = false;
       } else if (expiryDateField) {
         expiryDateField.value = normalizedExpiry;
       }
 
       const reminderValueField = document.getElementById('reminderValue');
-      // 本次：reminderValue 已隐藏，规则编辑器替代；保留兜底校验防止脏数据
+      // 本次：reminderValue 已隱藏，規則編輯器替代；保留兜底校驗防止髒數據
       if (reminderValueField && reminderValueField.value !== '' && Number(reminderValueField.value) < 0) {
-        showFieldError('reminderValue', '提醒值不能为负数');
+        showFieldError('reminderValue', '提醒值不能為負數');
         isValid = false;
       }
 
       return isValid;
     }
 
-    // 创建带悬浮提示的文本元素
+    // 創建帶懸浮提示的文本元素
     function createHoverText(text, maxLength = 30, className = 'text-sm text-gray-900') {
       if (!text || text.length <= maxLength) {
         return '<div class="' + className + '">' + escapeHtml(text) + '</div>';
@@ -1413,7 +1413,7 @@ const lunarBiz = {
 
       const defaultOption = document.createElement('option');
       defaultOption.value = '';
-      defaultOption.textContent = '全部分类';
+      defaultOption.textContent = '全部分類';
       select.appendChild(defaultOption);
 
       sorted.forEach(cat => {
@@ -1447,30 +1447,30 @@ const lunarBiz = {
         .sort(function (a, b) { return b - a; });
 
       if (beforeDays.length > 0) parts.push('提前 ' + beforeDays.join('/') + ' 天');
-      if (beforeHours.length > 0) parts.push('提前 ' + beforeHours.join('/') + ' 小时');
+      if (beforeHours.length > 0) parts.push('提前 ' + beforeHours.join('/') + ' 小時');
       if (list.some(function (r) { return r.type === 'on_expiry' || (r.type === 'before_expiry' && Number(r.value) === 0); })) {
-        parts.push('到期当天');
+        parts.push('到期當天');
       }
       var after = list.find(function (r) { return r.type === 'after_expiry'; });
       if (after) {
         var interval = after.repeatInterval && after.repeatInterval > 0 ? after.repeatInterval : 24;
-        parts.push('到期后每 ' + interval + ' 小时');
+        parts.push('到期後每 ' + interval + ' 小時');
       }
       return parts.join(' · ');
     }
 
     function getReminderSettings(subscription) {
-      // 优先使用真实多规则（列表 API 已附带 reminderRules / reminderRulesSummary）
-      // 注意：整函数统一用 var，避免 var/let 同名重复声明导致整页脚本中断
+      // 優先使用真實多規則（列表 API 已附帶 reminderRules / reminderRulesSummary）
+      // 注意：整函數統一用 var，避免 var/let 同名重複聲明導致整頁腳本中斷
       var rules = Array.isArray(subscription.reminderRules) ? subscription.reminderRules : null;
       var enabled = rules ? rules.filter(function (r) { return r && r.isEnabled !== false; }) : null;
       var summary = subscription.reminderRulesSummary || (rules ? formatReminderRulesSummary(rules) : '');
       var unit;
       var value;
 
-      // 显式清空或全部禁用提醒规则
+      // 顯式清空或全部禁用提醒規則
       if (rules && enabled && enabled.length === 0) {
-        return { unit: 'day', value: -1, hasReminder: false, displayText: '未设置提醒', subtitle: '已静音' };
+        return { unit: 'day', value: -1, hasReminder: false, displayText: '未設置提醒', subtitle: '已靜音' };
       }
 
       if (summary) {
@@ -1491,10 +1491,10 @@ const lunarBiz = {
           ? (maxHour != null ? maxHour : 0)
           : (maxDay != null ? maxDay : (hasOnExpiry ? 0 : -1));
         var subtitle = activeRules.length > 1
-          ? '多规则触发'
+          ? '多規則觸發'
           : (activeRules[0] && activeRules[0].type === 'after_expiry'
-              ? '过期后重复提醒'
-              : (unit === 'hour' ? '小时级触发' : '精确日触发'));
+              ? '過期後重復提醒'
+              : (unit === 'hour' ? '小時級觸發' : '精確日觸發'));
         return { unit: unit, value: value, hasReminder: true, displayText: summary, subtitle: subtitle };
       }
 
@@ -1520,13 +1520,13 @@ const lunarBiz = {
         unit: unit,
         value: value,
         hasReminder: true,
-        displayText: value === 0 ? '到期当天' : (unit === 'hour' ? '提前' + value + '小时' : '提前' + value + '天'),
-        subtitle: unit === 'hour' ? '小时级触发' : '精确日触发'
+        displayText: value === 0 ? '到期當天' : (unit === 'hour' ? '提前' + value + '小時' : '提前' + value + '天'),
+        subtitle: unit === 'hour' ? '小時級觸發' : '精確日觸發'
       };
     }
 
     function attachHoverListeners() {
-      // 只注册一次全局滚动关闭监听器，彻底避免重绘内存泄漏
+      // 只註冊一次全局滾動關閉監聽器，徹底避免重繪內存泄漏
       if (!window.__tooltipScrollBound) {
         window.__tooltipScrollBound = true;
         window.addEventListener('scroll', () => {
@@ -1542,7 +1542,7 @@ const lunarBiz = {
         const tooltipWidth = Math.min(320, window.innerWidth - 16);
         const viewportHeight = window.innerHeight;
 
-        // position: fixed 基准为视口坐标，不可叠加 scrollTop
+        // position: fixed 基準為視口座標，不可疊加 scrollTop
         let top = rect.bottom + 8;
         let left = rect.left;
 
@@ -1666,7 +1666,7 @@ const lunarBiz = {
         const diffMs = expiryDate.getTime() - currentTimestamp;
         const diffHours = diffMs / (1000 * 60 * 60);
         const reminder = getReminderSettings(subscription);
-        // 到期日按本地自然日计算：daysDiff < 0 才算已过期（避免到期日当天 00:01 被误标为红色已过期）
+        // 到期日按本地自然日計算：daysDiff < 0 才算已過期（避免到期日當天 00:01 被誤標為紅色已過期）
         const isExpired = daysDiff < 0;
         const isSoon = !isExpired && (
           daysDiff === 0 || (
@@ -1680,7 +1680,7 @@ const lunarBiz = {
         return { daysDiff, diffMs, diffHours, reminder, isExpired, isSoon };
       }
 
-      // 状态筛选需要先算 daysDiff / soon，故在此处过滤
+      // 狀態篩選需要先算 daysDiff / soon，故在此處過濾
       if (selectedStatus) {
         filtered = filtered.filter(subscription => {
           const { isExpired, isSoon } = computeSubTiming(subscription);
@@ -1697,16 +1697,16 @@ const lunarBiz = {
         const hasAnySubs = Array.isArray(subscriptionsCache) && subscriptionsCache.length > 0;
         const hasActiveFilters = Boolean(keyword || selectedCategory || selectedMode || selectedStatus);
         if (!hasAnySubs && !hasActiveFilters) {
-          tbody.innerHTML = '<tr><td colspan="7" class="text-center py-10 text-gray-500"><div>还没有添加任何订阅</div><div class="text-xs text-gray-400 mt-1">点击右上角「添加新订阅」开始记录</div></td></tr>';
+          tbody.innerHTML = '<tr><td colspan="7" class="text-center py-10 text-gray-500"><div>還沒有添加任何訂閲</div><div class="text-xs text-gray-400 mt-1">點擊右上角「添加新訂閲」開始記錄</div></td></tr>';
         } else {
-          tbody.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-gray-500"><div>没有符合条件的订阅</div><button type="button" onclick="document.getElementById(\'searchKeyword\').value=\'\';document.getElementById(\'clearSearch\').style.display=\'none\';document.getElementById(\'categoryFilter\').value=\'\';document.getElementById(\'modeFilter\').value=\'\';document.getElementById(\'statusFilter\').value=\'\';renderSubscriptionTable();" class="mt-2 text-sm text-indigo-600 hover:text-indigo-800"><i class="fas fa-undo mr-1"></i>清除筛选条件</button></td></tr>';
+          tbody.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-gray-500"><div>沒有符合條件的訂閲</div><button type="button" onclick="document.getElementById(\'searchKeyword\').value=\'\';document.getElementById(\'clearSearch\').style.display=\'none\';document.getElementById(\'categoryFilter\').value=\'\';document.getElementById(\'modeFilter\').value=\'\';document.getElementById(\'statusFilter\').value=\'\';renderSubscriptionTable();" class="mt-2 text-sm text-indigo-600 hover:text-indigo-800"><i class="fas fa-undo mr-1"></i>清除篩選條件</button></td></tr>';
         }
         return;
       }
 
       filtered.sort((a, b) => new Date(a.expiryDate) - new Date(b.expiryDate));
 
-      // 使用 DocumentFragment 进行批量插入，减少页面重绘（移动端性能关键）
+      // 使用 DocumentFragment 進行批量插入，減少頁面重繪（移動端性能關鍵）
       const fragment = document.createDocumentFragment();
 
       filtered.forEach(subscription => {
@@ -1714,8 +1714,8 @@ const lunarBiz = {
         row.className = subscription.isActive === false ? 'hover:bg-gray-50 bg-gray-100' : 'hover:bg-gray-50';
 
         const calendarTypeHtml = subscription.useLunar
-          ? '<div class="text-xs text-purple-600 mt-1">日历类型：农历</div>'
-          : '<div class="text-xs text-gray-600 mt-1">日历类型：公历</div>';
+          ? '<div class="text-xs text-purple-600 mt-1">日曆類型：農曆</div>'
+          : '<div class="text-xs text-gray-600 mt-1">日曆類型：公曆</div>';
 
         const { daysDiff, reminder, isExpired, isSoon } = computeSubTiming(subscription);
 
@@ -1723,9 +1723,9 @@ const lunarBiz = {
         if (!subscription.isActive) {
           statusHtml = '<span class="px-2 py-1 text-xs font-medium rounded-full text-white bg-gray-500"><i class="fas fa-pause-circle mr-1"></i>已停用</span>';
         } else if (isExpired) {
-          statusHtml = '<span class="px-2 py-1 text-xs font-medium rounded-full text-white bg-red-500"><i class="fas fa-exclamation-circle mr-1"></i>已过期</span>';
+          statusHtml = '<span class="px-2 py-1 text-xs font-medium rounded-full text-white bg-red-500"><i class="fas fa-exclamation-circle mr-1"></i>已過期</span>';
         } else if (isSoon) {
-          statusHtml = '<span class="px-2 py-1 text-xs font-medium rounded-full text-white bg-yellow-500"><i class="fas fa-exclamation-triangle mr-1"></i>即将到期</span>';
+          statusHtml = '<span class="px-2 py-1 text-xs font-medium rounded-full text-white bg-yellow-500"><i class="fas fa-exclamation-triangle mr-1"></i>即將到期</span>';
         } else {
           statusHtml = '<span class="px-2 py-1 text-xs font-medium rounded-full text-white bg-green-500"><i class="fas fa-check-circle mr-1"></i>正常</span>';
         }
@@ -1741,13 +1741,13 @@ const lunarBiz = {
         }
 
         const autoRenewIcon = subscription.autoRenew !== false
-          ? '<i class="fas fa-sync-alt text-blue-500 mr-1" title="自动续订"></i>'
-          : '<i class="fas fa-ban text-gray-400 mr-1" title="不自动续订"></i>';
+          ? '<i class="fas fa-sync-alt text-blue-500 mr-1" title="自動續訂"></i>'
+          : '<i class="fas fa-ban text-gray-400 mr-1" title="不自動續訂"></i>';
 
         let lunarExpiryText = '';
         let startLunarText = '';
         
-        // 农历计算只在需要时执行，且简化逻辑
+        // 農曆計算只在需要時執行，且簡化邏輯
         if (showLunar) {
           const getLunarParts = (dateStr) => {
             if (!dateStr) return null;
@@ -1792,11 +1792,11 @@ const lunarBiz = {
           }
         }
 
-        // 构造HTML字符串 (减少了函数调用)
+        // 構造HTML字符串 (減少了函數調用)
         const nameHtml = createHoverText(subscription.name, 20, 'text-sm font-medium text-gray-900');
         const typeHtml = createHoverText(subscription.customType || '其他', 15, 'text-sm text-gray-900');
-        const periodHtml = periodText ? createHoverText('周期: ' + periodText, 20, 'text-xs text-gray-500 mt-1') : '';
-        const modeLabel = (subscription.subscriptionMode === 'reset') ? '到期重置' : '循环订阅';
+        const periodHtml = periodText ? createHoverText('週期: ' + periodText, 20, 'text-xs text-gray-500 mt-1') : '';
+        const modeLabel = (subscription.subscriptionMode === 'reset') ? '到期重置' : '循環訂閲';
         const modeIconClass = (subscription.subscriptionMode === 'reset') ? 'fa-hourglass-end' : 'fa-sync';
         const modeColorClass = (subscription.subscriptionMode === 'reset') ? 'text-yellow-600' : 'text-blue-500';
         const modeHtml = '<div class="text-xs ' + modeColorClass + ' mt-1"><i class="fas ' + modeIconClass + ' mr-1"></i>' + modeLabel + '</div>';
@@ -1808,27 +1808,27 @@ const lunarBiz = {
             ).join('') + '</div>'
           : '';
 
-        // 复用外部的 format 对象
+        // 複用外部的 format 對象
         const expiryDateText = formatDateInTimezone(subscription.expiryDate, globalTimezone);
-        const lunarHtml = lunarExpiryText ? createHoverText('农历: ' + lunarExpiryText, 25, 'text-xs text-blue-600 mt-1') : '';
+        const lunarHtml = lunarExpiryText ? createHoverText('農曆: ' + lunarExpiryText, 25, 'text-xs text-blue-600 mt-1') : '';
 
         let daysLeftText = '';
         if (daysDiff < 0) {
-          daysLeftText = '已过期 ' + Math.abs(daysDiff) + ' 天';
+          daysLeftText = '已過期 ' + Math.abs(daysDiff) + ' 天';
         } else if (daysDiff === 0) {
           daysLeftText = '今天到期';
         } else {
-          daysLeftText = '还剩 ' + daysDiff + ' 天';
+          daysLeftText = '還剩 ' + daysDiff + ' 天';
         }
 
         const startDateText = subscription.startDate
-          ? '开始: ' + formatDateInTimezone(subscription.startDate, globalTimezone) + (startLunarText ? ' (' + startLunarText + ')' : '')
+          ? '開始: ' + formatDateInTimezone(subscription.startDate, globalTimezone) + (startLunarText ? ' (' + startLunarText + ')' : '')
           : '';
         const startDateHtml = startDateText ? createHoverText(startDateText, 30, 'text-xs text-gray-500 mt-1') : '';
 
         const reminderHtml = '<div class="text-sm text-gray-900"><i class="fas fa-bell mr-1 text-indigo-500"></i>' +
           escapeHtml(reminder.displayText) + '</div>' +
-          '<div class="text-xs text-gray-400 mt-1">' + escapeHtml(reminder.subtitle || '精确日触发') + '</div>';
+          '<div class="text-xs text-gray-400 mt-1">' + escapeHtml(reminder.subtitle || '精確日觸發') + '</div>';
 
         const currencySymbol = getCurrencySymbol(subscription.currency);
 
@@ -1838,16 +1838,16 @@ const lunarBiz = {
               '<span class="text-xs text-gray-500 font-bold">' + escapeHtml(currencySymbol) + '</span>' +
               '<span class="text-sm font-medium text-gray-900">' + Number(subscription.amount).toFixed(2) + '</span>' +
             '</div>'
-          : '<span class="text-xs text-gray-400">未设置</span>';
+          : '<span class="text-xs text-gray-400">未設置</span>';
 
         const safeId = escapeHtml(subscription.id);
 
         row.innerHTML =
-          '<td data-label="名称" class="px-4 py-3"><div class="td-content-wrapper">' +
+          '<td data-label="名稱" class="px-4 py-3"><div class="td-content-wrapper">' +
             nameHtml +
             notesHtml +
           '</div></td>' +
-          '<td data-label="类型" class="px-4 py-3"><div class="td-content-wrapper space-y-1">' +
+          '<td data-label="類型" class="px-4 py-3"><div class="td-content-wrapper space-y-1">' +
             '<div class="flex items-center gap-1">' +
               '<i class="fas fa-layer-group text-gray-400"></i>' +
               typeHtml +
@@ -1863,24 +1863,24 @@ const lunarBiz = {
             '<div class="text-xs text-gray-500 mt-1">' + escapeHtml(daysLeftText) + '</div>' +
             startDateHtml +
           '</div></td>' +
-          '<td data-label="金额" class="px-4 py-3"><div class="td-content-wrapper">' +
+          '<td data-label="金額" class="px-4 py-3"><div class="td-content-wrapper">' +
             amountHtml +
           '</div></td>' +
           '<td data-label="提醒" class="px-4 py-3"><div class="td-content-wrapper">' +
             reminderHtml +
           '</div></td>' +
-          '<td data-label="状态" class="px-4 py-3"><div class="td-content-wrapper">' + statusHtml + '</div></td>' +
+          '<td data-label="狀態" class="px-4 py-3"><div class="td-content-wrapper">' + statusHtml + '</div></td>' +
           '<td data-label="操作" class="px-4 py-3">' +
             '<div class="action-buttons-wrapper">' +
-              '<button class="edit btn-primary text-white px-2 py-1 rounded text-xs whitespace-nowrap" data-id="' + safeId + '"><i class="fas fa-edit mr-1"></i>编辑</button>' +
-              '<button class="clone btn-clone text-white px-2 py-1 rounded text-xs whitespace-nowrap" data-id="' + safeId + '" title="克隆为新订阅"><i class="fas fa-copy mr-1"></i>克隆</button>' +
-              '<button class="view-history btn-history text-white px-2 py-1 rounded text-xs whitespace-nowrap" data-id="' + safeId + '" title="查看支付历史"><i class="fas fa-history mr-1"></i>历史</button>' +
-              '<button class="test-notify btn-info text-white px-2 py-1 rounded text-xs whitespace-nowrap" data-id="' + safeId + '"><i class="fas fa-paper-plane mr-1"></i>测试</button>' +
-              '<button class="renew-now btn-success text-white px-2 py-1 rounded text-xs whitespace-nowrap" data-id="' + safeId + '" title="立即续订一个周期"><i class="fas fa-sync-alt mr-1"></i>续订</button>' +
-              '<button class="delete btn-danger text-white px-2 py-1 rounded text-xs whitespace-nowrap" data-id="' + safeId + '"><i class="fas fa-trash-alt mr-1"></i>删除</button>' +
+              '<button class="edit btn-primary text-white px-2 py-1 rounded text-xs whitespace-nowrap" data-id="' + safeId + '"><i class="fas fa-edit mr-1"></i>編輯</button>' +
+              '<button class="clone btn-clone text-white px-2 py-1 rounded text-xs whitespace-nowrap" data-id="' + safeId + '" title="克隆為新訂閲"><i class="fas fa-copy mr-1"></i>克隆</button>' +
+              '<button class="view-history btn-history text-white px-2 py-1 rounded text-xs whitespace-nowrap" data-id="' + safeId + '" title="查看支付歷史"><i class="fas fa-history mr-1"></i>歷史</button>' +
+              '<button class="test-notify btn-info text-white px-2 py-1 rounded text-xs whitespace-nowrap" data-id="' + safeId + '"><i class="fas fa-paper-plane mr-1"></i>測試</button>' +
+              '<button class="renew-now btn-success text-white px-2 py-1 rounded text-xs whitespace-nowrap" data-id="' + safeId + '" title="立即續訂一個週期"><i class="fas fa-sync-alt mr-1"></i>續訂</button>' +
+              '<button class="delete btn-danger text-white px-2 py-1 rounded text-xs whitespace-nowrap" data-id="' + safeId + '"><i class="fas fa-trash-alt mr-1"></i>刪除</button>' +
               (subscription.isActive
                 ? '<button class="toggle-status btn-warning text-white px-2 py-1 rounded text-xs whitespace-nowrap" data-id="' + safeId + '" data-action="deactivate"><i class="fas fa-pause-circle mr-1"></i>停用</button>'
-                : '<button class="toggle-status btn-success text-white px-2 py-1 rounded text-xs whitespace-nowrap" data-id="' + safeId + '" data-action="activate"><i class="fas fa-play-circle mr-1"></i>启用</button>') +
+                : '<button class="toggle-status btn-success text-white px-2 py-1 rounded text-xs whitespace-nowrap" data-id="' + safeId + '" data-action="activate"><i class="fas fa-play-circle mr-1"></i>啓用</button>') +
             '</div>' +
           '</td>';
 
@@ -1951,7 +1951,7 @@ const lunarBiz = {
       listShowLunar.addEventListener('change', handleListLunarToggle);
     }
 
-    // 获取所有订阅并按到期时间排序
+    // 獲取所有訂閲並按到期時間排序
     async function loadSubscriptions(showLoading = true) {
       try {
         const listShowLunar = document.getElementById('listShowLunar');
@@ -1966,7 +1966,7 @@ const lunarBiz = {
 
         const tbody = document.getElementById('subscriptionsBody');
         if (tbody && showLoading) {
-          tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4"><i class="fas fa-spinner fa-spin mr-2"></i>加载中...</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4"><i class="fas fa-spinner fa-spin mr-2"></i>加載中...</td></tr>';
         }
 
         const response = await apiFetch('/api/subscriptions');
@@ -1978,30 +1978,30 @@ const lunarBiz = {
         renderSubscriptionTable();
       } catch (error) {
         if (error && error.message === 'AUTH_EXPIRED') return;
-        console.error('加载订阅失败:', error);
+        console.error('加載訂閲失敗:', error);
         const tbody = document.getElementById('subscriptionsBody');
         if (tbody) {
-          tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-red-500"><i class="fas fa-exclamation-circle mr-2"></i>加载失败，请刷新页面重试</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-red-500"><i class="fas fa-exclamation-circle mr-2"></i>加載失敗，請刷新頁面重試</td></tr>';
         }
-        showToast('加载订阅列表失败', 'error');
+        showToast('加載訂閲列表失敗', 'error');
       }
     }
     
     async function testSubscriptionNotification(e) {
         const button = e.target.closest('button');
         if (!button) {
-          showToast('未找到测试按钮，请刷新页面后重试', 'error');
+          showToast('未找到測試按鈕，請刷新頁面後重試', 'error');
           return;
         }
 
         const id = button.dataset.id;
         if (!id) {
-          showToast('订阅 ID 缺失，无法发送测试通知', 'error');
+          showToast('訂閲 ID 缺失，無法發送測試通知', 'error');
           return;
         }
 
         const originalContent = button.innerHTML;
-        button.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>发送中';
+        button.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>發送中';
         button.disabled = true;
 
         try {
@@ -2010,19 +2010,19 @@ const lunarBiz = {
             try {
               result = await response.json();
             } catch (_) {
-              result = { success: false, message: '服务返回了无法解析的响应' };
+              result = { success: false, message: '服務返回了無法解析的響應' };
             }
 
             if (response.ok && result.success) {
-                showToast(result.message || '测试通知发送成功', 'success');
+                showToast(result.message || '測試通知發送成功', 'success');
             } else {
                 const errorMessage = (result && result.message) ? result.message : ('HTTP ' + response.status);
-                showToast('测试通知发送失败: ' + errorMessage, 'error', 4500);
+                showToast('測試通知發送失敗: ' + errorMessage, 'error', 4500);
             }
         } catch (error) {
             if (error && error.message === 'AUTH_EXPIRED') return;
-            console.error('测试通知失败:', error);
-            showToast('发送测试通知时发生网络错误，请稍后重试', 'error');
+            console.error('測試通知失敗:', error);
+            showToast('發送測試通知時發生網絡錯誤，請稍後重試', 'error');
         } finally {
             button.innerHTML = originalContent;
             button.disabled = false;
@@ -2051,8 +2051,8 @@ const lunarBiz = {
             showRenewFormModal(subscription);
         } catch (error) {
             if (error && error.message === 'AUTH_EXPIRED') return;
-            console.error('获取订阅信息失败:', error);
-            showToast('获取订阅信息时发生错误', 'error');
+            console.error('獲取訂閲信息失敗:', error);
+            showToast('獲取訂閲信息時發生錯誤', 'error');
         }
     }
 
@@ -2062,8 +2062,8 @@ const lunarBiz = {
 
         const today = getTodayDateStringInTimezone(globalTimezone);
         
-        // 获取当前到期日的显示文本
-        let currentExpiryDisplay = '无';
+        // 獲取當前到期日的顯示文本
+        let currentExpiryDisplay = '無';
         if (subscription.expiryDate) {
             const datePart = formatDateInputInTimezone(subscription.expiryDate, globalTimezone);
             currentExpiryDisplay = datePart;
@@ -2075,10 +2075,10 @@ const lunarBiz = {
                     const d = parseInt(parts[2], 10);
                     const lunarObj = lunarCalendar.solar2lunar(y, m, d);
                     if (lunarObj) {
-                        currentExpiryDisplay += ' (农历: ' + lunarObj.fullStr + ')';
+                        currentExpiryDisplay += ' (農曆: ' + lunarObj.fullStr + ')';
                     }
                 } catch (e) {
-                    console.error('农历计算失败', e);
+                    console.error('農曆計算失敗', e);
                 }
             }
         }
@@ -2089,15 +2089,15 @@ const lunarBiz = {
         const currencyLabel = "(" + escapeHtml(currency) + " " + escapeHtml(symbol) + ")";
         
         const lunarBadge = subscription.useLunar ? 
-            '<span class="text-sm bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full border border-purple-200 flex-shrink-0">农历周期</span>' : '';
+            '<span class="text-sm bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full border border-purple-200 flex-shrink-0">農曆週期</span>' : '';
 
-        // 构建 Modal HTML
+        // 構建 Modal HTML
         const modalHtml = 
             '<div id="renewFormModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50" onclick="closeRenewFormModal(event)">' +
             '    <div class="relative top-20 mx-auto p-5 border w-full max-w-md shadow-lg rounded-md bg-white" onclick="event.stopPropagation()">' +
             '        <div class="flex justify-between items-center pb-3 border-b">' +
             '            <h3 class="text-xl font-semibold text-gray-900">' +
-            '                <i class="fas fa-sync-alt mr-2"></i>手动续订 - ' + escapeHtml(subscription.name) +
+            '                <i class="fas fa-sync-alt mr-2"></i>手動續訂 - ' + escapeHtml(subscription.name) +
             '            </h3>' +
             '            <button type="button" onclick="closeRenewFormModal()" class="text-gray-400 hover:text-gray-500">' +
             '                <i class="fas fa-times text-2xl"></i>' +
@@ -2112,38 +2112,38 @@ const lunarBiz = {
             '            </div>' +
             '' +
             '            <div>' +
-            '                <label class="block text-sm font-medium text-gray-700 mb-1">支付金额 ' + currencyLabel + '</label>' +
+            '                <label class="block text-sm font-medium text-gray-700 mb-1">支付金額 ' + currencyLabel + '</label>' +
             '                <input type="number" id="renewAmount" value="' + escapeHtml(defaultAmount) + '" step="0.01" min="0"' +
             '                       class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">' +
             '            </div>' +
             '' +
             '            <div>' +
             '                <div class="flex justify-between items-center mb-1">' +
-            '                    <label class="block text-sm font-medium text-gray-700">续订周期数</label>' +
+            '                    <label class="block text-sm font-medium text-gray-700">續訂週期數</label>' +
             '                    ' + lunarBadge + 
             '                </div>' +
             '                <div class="flex items-center space-x-2">' +
             '                    <input type="number" id="renewPeriodMultiplier" value="1" min="1" max="120"' +
             '                           class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">' +
-            '                    <span class="text-gray-600">个</span>' + 
+            '                    <span class="text-gray-600">個</span>' + 
             '                </div>' +
-            '                <p class="mt-1 text-xs text-gray-500">一次性续订多个周期（如12个月）</p>' +
+            '                <p class="mt-1 text-xs text-gray-500">一次性續訂多個週期（如12個月）</p>' +
             '            </div>' +
             '' +
             '            <div class="bg-blue-50 rounded-lg p-4 mb-4">' +
             '                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 mb-3 sm:mb-2">' +
-            '                    <span class="text-gray-500 text-sm flex-shrink-0">当前到期:</span>' +
+            '                    <span class="text-gray-500 text-sm flex-shrink-0">當前到期:</span>' +
             '                    <span class="font-medium text-gray-900 text-sm break-words">' + escapeHtml(currentExpiryDisplay) + '</span>' +
             '                </div>' +
             '                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">' +
             '                    <span class="text-gray-500 text-sm flex-shrink-0">新到期日:</span>' +
-            '                    <span class="font-medium text-blue-600 text-sm break-words" id="newExpiryPreview">计算中...</span>' +
+            '                    <span class="font-medium text-blue-600 text-sm break-words" id="newExpiryPreview">計算中...</span>' +
             '                </div>' +
             '            </div>' +
             '' +
             '            <div>' +
-            '                <label class="block text-sm font-medium text-gray-700 mb-1">备注 (可选)</label>' +
-            '                <input type="text" id="renewNote" placeholder="例如：年度优惠、价格调整"' +
+            '                <label class="block text-sm font-medium text-gray-700 mb-1">備註 (可選)</label>' +
+            '                <input type="text" id="renewNote" placeholder="例如：年度優惠、價格調整"' +
             '                       class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">' +
             '            </div>' +
             '' +
@@ -2154,7 +2154,7 @@ const lunarBiz = {
             '                </button>' +
             '                <button type="submit" id="confirmRenewBtn"' +
             '                        class="px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-md">' +
-            '                    <i class="fas fa-check mr-1"></i>确认续订' +
+            '                    <i class="fas fa-check mr-1"></i>確認續訂' +
             '                </button>' +
             '            </div>' +
             '        </form>' +
@@ -2184,15 +2184,15 @@ const lunarBiz = {
         const currentExpiryStr = formatDateInputInTimezone(subscription.expiryDate, globalTimezone);
         const mode = subscription.subscriptionMode || 'cycle';
 
-        // 与后端 manualRenewSubscription 保持完全一致：
-        // reset 模式从支付日起算；cycle 模式取 max(当前到期日, 支付日)
+        // 與後端 manualRenewSubscription 保持完全一致：
+        // reset 模式從支付日起算；cycle 模式取 max(當前到期日, 支付日)
         let baseDateStr = paymentDateStr;
         if (mode !== 'reset' && currentExpiryStr && currentExpiryStr > paymentDateStr) {
             baseDateStr = currentExpiryStr;
         }
         const parts = parseCalendarDateParts(baseDateStr);
         if (!parts) {
-            previewEl.textContent = '日期格式无效';
+            previewEl.textContent = '日期格式無效';
             return;
         }
 
@@ -2203,7 +2203,7 @@ const lunarBiz = {
             try {
                 const lunar = lunarCalendar.solar2lunar(parts.year, parts.month, parts.day);
                 if (!lunar) {
-                    previewEl.textContent = '超出农历支持范围（1900-2100年）';
+                    previewEl.textContent = '超出農曆支持範圍（1900-2100年）';
                     return;
                 }
                 let nextLunar = lunar;
@@ -2213,17 +2213,17 @@ const lunarBiz = {
                 }
                 const solar = nextLunar ? lunarBiz.lunar2solar(nextLunar) : null;
                 if (!solar) {
-                    previewEl.textContent = '超出农历支持范围（1900-2100年）';
+                    previewEl.textContent = '超出農曆支持範圍（1900-2100年）';
                     return;
                 }
                 const fullNextLunar = lunarCalendar.solar2lunar(solar.year, solar.month, solar.day);
                 const resultStr = solar.year + '-' + pad2(solar.month) + '-' + pad2(solar.day);
                 previewEl.textContent = fullNextLunar
-                    ? resultStr + ' (农历: ' + fullNextLunar.fullStr + ')'
+                    ? resultStr + ' (農曆: ' + fullNextLunar.fullStr + ')'
                     : resultStr;
             } catch (e) {
                 console.error(e);
-                previewEl.textContent = '计算出错';
+                previewEl.textContent = '計算出錯';
             }
         } else {
             const totalPeriodValue = periodValue * multiplier;
@@ -2232,7 +2232,7 @@ const lunarBiz = {
               totalPeriodValue,
               periodUnit,
               { endOfMonth: !!subscription.endOfMonth }
-            ) || '计算出错';
+            ) || '計算出錯';
         }
     }
 
@@ -2248,11 +2248,11 @@ const lunarBiz = {
             paymentDate: document.getElementById('renewPaymentDate').value,
             amount: parseFloat(document.getElementById('renewAmount').value) || 0,
             periodMultiplier: Math.min(120, Math.max(1, Number.isFinite(rawMult) ? rawMult : 1)),
-            note: document.getElementById('renewNote').value || '手动续订'
+            note: document.getElementById('renewNote').value || '手動續訂'
         };
 
         const originalBtnContent = confirmBtn.innerHTML;
-        confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>续订中...';
+        confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>續訂中...';
         confirmBtn.disabled = true;
 
         try {
@@ -2264,18 +2264,18 @@ const lunarBiz = {
             const result = await response.json().catch(() => ({}));
 
             if (response.ok && result.success) {
-                showToast(result.message || '续订成功', 'success');
+                showToast(result.message || '續訂成功', 'success');
                 closeRenewFormModal();
                 await loadSubscriptions(false);
             } else {
-                showToast(result.message || ('续订失败 (HTTP ' + response.status + ')'), 'error');
+                showToast(result.message || ('續訂失敗 (HTTP ' + response.status + ')'), 'error');
                 confirmBtn.innerHTML = originalBtnContent;
                 confirmBtn.disabled = false;
             }
         } catch (error) {
             if (error && error.message === 'AUTH_EXPIRED') return;
-            console.error('续订失败:', error);
-            showToast('续订时发生错误', 'error');
+            console.error('續訂失敗:', error);
+            showToast('續訂時發生錯誤', 'error');
             confirmBtn.innerHTML = originalBtnContent;
             confirmBtn.disabled = false;
         }
@@ -2307,7 +2307,7 @@ const lunarBiz = {
             }
             const result = await response.json();
             if (!result.success) {
-                showToast(result.message || '获取支付历史失败', 'error');
+                showToast(result.message || '獲取支付歷史失敗', 'error');
                 return;
             }
 
@@ -2316,8 +2316,8 @@ const lunarBiz = {
             showPaymentHistoryModal(subscription, payments);
         } catch (error) {
             if (error && error.message === 'AUTH_EXPIRED') return;
-            console.error('获取支付历史失败:', error);
-            showToast('获取支付历史时发生错误', 'error');
+            console.error('獲取支付歷史失敗:', error);
+            showToast('獲取支付歷史時發生錯誤', 'error');
         }
     }
 
@@ -2331,25 +2331,25 @@ const lunarBiz = {
 
         let paymentsHtml = '';
         if (safePayments.length === 0) {
-            paymentsHtml = '<div class="text-center text-gray-500 py-8">暂无支付记录</div>';
+            paymentsHtml = '<div class="text-center text-gray-500 py-8">暫無支付記錄</div>';
         } else {
             paymentsHtml = [...safePayments].reverse().map(payment => {
-                const typeLabel = payment.type === 'initial' ? '初始订阅' :
-                                payment.type === 'manual' ? '手动续订' :
-                                payment.type === 'auto' ? '自动续订' : '未知';
+                const typeLabel = payment.type === 'initial' ? '初始訂閲' :
+                                payment.type === 'manual' ? '手動續訂' :
+                                payment.type === 'auto' ? '自動續訂' : '未知';
                 const typeClass = payment.type === 'initial' ? 'bg-blue-100 text-blue-800' :
                                 payment.type === 'manual' ? 'bg-green-100 text-green-800' :
                                 payment.type === 'auto' ? 'bg-purple-100 text-purple-800' : 'bg-gray-100 text-gray-800';
                 const formattedDate = formatDateInTimezone(payment.date, globalTimezone);
                 const formattedTime = formatClockTimeInTimezone(payment.date, globalTimezone);
 
-                // 计费周期格式化
+                // 計費週期格式化
                 let periodHtml = '';
                 if (payment.periodStart && payment.periodEnd) {
                     const options = { month: 'short' };
                     const startStr = formatDateInTimezone(payment.periodStart, globalTimezone, options);
                     const endStr = formatDateInTimezone(payment.periodEnd, globalTimezone, options);
-                    periodHtml = '<div class="mt-1 ml-6 text-xs text-gray-500"><i class="fas fa-clock mr-1"></i>计费周期: ' + escapeHtml(startStr) + ' - ' + escapeHtml(endStr) + '</div>';
+                    periodHtml = '<div class="mt-1 ml-6 text-xs text-gray-500"><i class="fas fa-clock mr-1"></i>計費週期: ' + escapeHtml(startStr) + ' - ' + escapeHtml(endStr) + '</div>';
                 }
 
                 const noteHtml = payment.note ? '<div class="mt-1 ml-6 text-sm text-gray-600">' + escapeHtml(payment.note) + '</div>' : '';
@@ -2374,12 +2374,12 @@ const lunarBiz = {
                                 <div class="flex gap-1">
                                     <button type="button" data-action="edit-payment" data-sub-id="${safeSubId}" data-payment-id="${safePayId}"
                                             class="text-blue-600 hover:text-blue-800 px-2 py-1"
-                                            title="编辑">
+                                            title="編輯">
                                         <i class="fas fa-edit"></i>
                                     </button>
                                     <button type="button" data-action="delete-payment" data-sub-id="${safeSubId}" data-payment-id="${safePayId}"
                                             class="text-red-600 hover:text-red-800 px-2 py-1"
-                                            title="删除">
+                                            title="刪除">
                                         <i class="fas fa-trash-alt"></i>
                                     </button>
                                 </div>
@@ -2395,7 +2395,7 @@ const lunarBiz = {
                 <div class="relative top-20 mx-auto p-5 border w-full max-w-2xl shadow-lg rounded-md bg-white" onclick="event.stopPropagation()">
                     <div class="flex justify-between items-center pb-3 border-b">
                         <h3 class="text-xl font-semibold text-gray-900">
-                            <i class="fas fa-history mr-2"></i>${escapeHtml(subscription.name)} - 支付历史
+                            <i class="fas fa-history mr-2"></i>${escapeHtml(subscription.name)} - 支付歷史
                         </h3>
                         <button type="button" onclick="closePaymentHistoryModal()" class="text-gray-400 hover:text-gray-500">
                             <i class="fas fa-times text-2xl"></i>
@@ -2405,11 +2405,11 @@ const lunarBiz = {
                     <div class="mt-4 bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg p-4 mb-4">
                         <div class="grid grid-cols-2 gap-4">
                             <div class="text-center">
-                                <div class="text-sm text-gray-600">累计支出</div>
+                                <div class="text-sm text-gray-600">累計支出</div>
                                 <div class="text-2xl font-bold text-purple-600">${escapeHtml(getCurrencySymbol(subscription.currency))}${totalAmount.toFixed(2)}</div>
                             </div>
                             <div class="text-center">
-                                <div class="text-sm text-gray-600">支付次数</div>
+                                <div class="text-sm text-gray-600">支付次數</div>
                                 <div class="text-2xl font-bold text-blue-600">${paymentCount}</div>
                             </div>
                         </div>
@@ -2421,7 +2421,7 @@ const lunarBiz = {
 
                     <div class="mt-4 flex justify-end">
                         <button type="button" onclick="closePaymentHistoryModal()" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded">
-                            关闭
+                            關閉
                         </button>
                     </div>
                 </div>
@@ -2431,7 +2431,7 @@ const lunarBiz = {
         document.body.insertAdjacentHTML('beforeend', modalHtml);
         syncBodyScrollLock();
 
-        // 事件代理绑定编辑与删除按钮，避免内联 onclick 字符串拼接带来的 XSS 风险
+        // 事件代理綁定編輯與刪除按鈕，避免內聯 onclick 字符串拼接帶來的 XSS 風險
         const listEl = document.getElementById('paymentHistoryList');
         if (listEl) {
             listEl.addEventListener('click', (event) => {
@@ -2461,7 +2461,7 @@ const lunarBiz = {
     };
 
     window.deletePaymentRecord = async function(subscriptionId, paymentId) {
-        if (!confirm('确认删除此支付记录？删除后将重新计算统计数据。')) {
+        if (!confirm('確認刪除此支付記錄？刪除後將重新計算統計數據。')) {
             return;
         }
 
@@ -2472,16 +2472,16 @@ const lunarBiz = {
             const result = await response.json().catch(() => ({}));
 
             if (response.ok && result.success) {
-                showToast(result.message || '支付记录已删除', 'success');
+                showToast(result.message || '支付記錄已刪除', 'success');
                 closePaymentHistoryModal();
                 await loadSubscriptions(false);
             } else {
-                showToast(result.message || ('删除失败 (HTTP ' + response.status + ')'), 'error');
+                showToast(result.message || ('刪除失敗 (HTTP ' + response.status + ')'), 'error');
             }
         } catch (error) {
             if (error && error.message === 'AUTH_EXPIRED') return;
-            console.error('删除支付记录失败:', error);
-            showToast('删除时发生错误', 'error');
+            console.error('刪除支付記錄失敗:', error);
+            showToast('刪除時發生錯誤', 'error');
         }
     };
 
@@ -2501,15 +2501,15 @@ const lunarBiz = {
                 ? payResult.payments.find(p => p.id === paymentId)
                 : null;
             if (!payment) {
-                showToast('支付记录不存在', 'error');
+                showToast('支付記錄不存在', 'error');
                 return;
             }
 
             showEditPaymentModal(subscription, payment);
         } catch (error) {
             if (error && error.message === 'AUTH_EXPIRED') return;
-            console.error('获取支付记录失败:', error);
-            showToast('获取支付记录时发生错误', 'error');
+            console.error('獲取支付記錄失敗:', error);
+            showToast('獲取支付記錄時發生錯誤', 'error');
         }
     };
 
@@ -2525,7 +2525,7 @@ const lunarBiz = {
                 <div class="relative top-20 mx-auto p-5 border w-full max-w-md shadow-lg rounded-md bg-white" onclick="event.stopPropagation()">
                     <div class="flex justify-between items-center pb-3 border-b">
                         <h3 class="text-xl font-semibold text-gray-900">
-                            <i class="fas fa-edit mr-2"></i>编辑支付记录
+                            <i class="fas fa-edit mr-2"></i>編輯支付記錄
                         </h3>
                         <button type="button" onclick="closeEditPaymentModal()" class="text-gray-400 hover:text-gray-500">
                             <i class="fas fa-times text-2xl"></i>
@@ -2534,7 +2534,7 @@ const lunarBiz = {
 
                     <form id="editPaymentForm" class="mt-4 space-y-4">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">订阅名称</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">訂閲名稱</label>
                             <input type="text" value="${escapeHtml(subscription.name)}" disabled
                                    class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100">
                         </div>
@@ -2546,13 +2546,13 @@ const lunarBiz = {
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">支付金额 (${escapeHtml(paymentCurrency)} ${escapeHtml(getCurrencySymbol(paymentCurrency))})</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">支付金額 (${escapeHtml(paymentCurrency)} ${escapeHtml(getCurrencySymbol(paymentCurrency))})</label>
                             <input type="number" id="editPaymentAmount" value="${escapeHtml(payment.amount ?? 0)}" step="0.01" min="0"
                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">备注</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">備註</label>
                             <input type="text" id="editPaymentNote" value="${escapeHtml(payment.note || '')}"
                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
                         </div>
@@ -2575,13 +2575,13 @@ const lunarBiz = {
         document.body.insertAdjacentHTML('beforeend', modalHtml);
         syncBodyScrollLock();
 
-        // 保存信息到表单（保留该条支付记录原始币种）
+        // 保存信息到表單（保留該條支付記錄原始幣種）
         const editForm = document.getElementById('editPaymentForm');
         editForm.dataset.subscriptionId = subscription.id;
         editForm.dataset.paymentId = payment.id;
         editForm.dataset.paymentCurrency = paymentCurrency;
 
-        // 绑定表单提交事件
+        // 綁定表單提交事件
         editForm.addEventListener('submit', handleEditPaymentSubmit);
     }
 
@@ -2614,19 +2614,19 @@ const lunarBiz = {
             const result = await response.json().catch(() => ({}));
 
             if (response.ok && result.success) {
-                showToast(result.message || '支付记录已更新', 'success');
+                showToast(result.message || '支付記錄已更新', 'success');
                 closeEditPaymentModal();
                 closePaymentHistoryModal();
                 await loadSubscriptions(false);
             } else {
-                showToast(result.message || ('更新失败 (HTTP ' + response.status + ')'), 'error');
+                showToast(result.message || ('更新失敗 (HTTP ' + response.status + ')'), 'error');
                 confirmBtn.innerHTML = originalBtnContent;
                 confirmBtn.disabled = false;
             }
         } catch (error) {
             if (error && error.message === 'AUTH_EXPIRED') return;
-            console.error('更新支付记录失败:', error);
-            showToast('更新时发生错误', 'error');
+            console.error('更新支付記錄失敗:', error);
+            showToast('更新時發生錯誤', 'error');
             confirmBtn.innerHTML = originalBtnContent;
             confirmBtn.disabled = false;
         }
@@ -2650,10 +2650,10 @@ const lunarBiz = {
       if (!id) return;
       const isActivate = action === 'activate';
 
-      if (!isActivate && !confirm('确定要停用此订阅吗？停用后将不再收到到期提醒。')) return;
+      if (!isActivate && !confirm('確定要停用此訂閲嗎？停用後將不再收到到期提醒。')) return;
 
       const originalContent = button.innerHTML;
-      button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>' + (isActivate ? '启用中...' : '停用中...');
+      button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>' + (isActivate ? '啓用中...' : '停用中...');
       button.disabled = true;
 
       try {
@@ -2664,7 +2664,7 @@ const lunarBiz = {
         });
 
         if (response.ok) {
-          // 本地更新缓存并重绘，避免整表重新请求导致跳动
+          // 本地更新緩存並重繪，避免整表重新請求導致跳動
           if (Array.isArray(subscriptionsCache)) {
             const idx = subscriptionsCache.findIndex(function (s) { return s.id === id; });
             if (idx >= 0) {
@@ -2674,18 +2674,18 @@ const lunarBiz = {
               });
             }
           }
-          showToast((isActivate ? '启用' : '停用') + '成功', 'success');
+          showToast((isActivate ? '啓用' : '停用') + '成功', 'success');
           renderSubscriptionTable();
         } else {
           const error = await response.json().catch(() => ({}));
-          showToast((isActivate ? '启用' : '停用') + '失败: ' + (error.message || ('HTTP ' + response.status)), 'error');
+          showToast((isActivate ? '啓用' : '停用') + '失敗: ' + (error.message || ('HTTP ' + response.status)), 'error');
           button.innerHTML = originalContent;
           button.disabled = false;
         }
       } catch (error) {
         if (error && error.message === 'AUTH_EXPIRED') return;
-        console.error((isActivate ? '启用' : '停用') + '订阅失败:', error);
-        showToast((isActivate ? '启用' : '停用') + '失败，请稍后再试', 'error');
+        console.error((isActivate ? '啓用' : '停用') + '訂閲失敗:', error);
+        showToast((isActivate ? '啓用' : '停用') + '失敗，請稍後再試', 'error');
         button.innerHTML = originalContent;
         button.disabled = false;
       }
@@ -2712,12 +2712,12 @@ const lunarBiz = {
     
     document.getElementById('addSubscriptionBtn').addEventListener('click', () => {
       isEditingLoading = false;
-      document.getElementById('modalTitle').textContent = '添加新订阅';
+      document.getElementById('modalTitle').textContent = '添加新訂閲';
       document.getElementById('subscriptionModal').classList.remove('hidden');
       syncBodyScrollLock();
 
       document.getElementById('subscriptionForm').reset();
-      document.getElementById('currency').value = 'CNY'; // 默认设置为CNY
+      document.getElementById('currency').value = 'CNY'; // 默認設置為CNY
       document.getElementById('subscriptionId').value = '';
       clearFieldErrors();
 
@@ -2742,7 +2742,7 @@ const lunarBiz = {
     });
 
     /**
-     * 克隆订阅：打开新建表单并预填字段（新 id 保存时生成），同步复制提醒规则。
+     * 克隆訂閲：打開新建表單並預填字段（新 id 保存時生成），同步複製提醒規則。
      */
     async function cloneSubscription(e) {
       const button = e.target.closest('button') || e.target;
@@ -2757,11 +2757,11 @@ const lunarBiz = {
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const subscription = await response.json();
         if (!subscription || !subscription.id) {
-          showToast('读取订阅失败', 'error');
+          showToast('讀取訂閲失敗', 'error');
           return;
         }
 
-        document.getElementById('modalTitle').textContent = '克隆订阅';
+        document.getElementById('modalTitle').textContent = '克隆訂閲';
         document.getElementById('subscriptionModal').classList.remove('hidden');
         syncBodyScrollLock();
         document.getElementById('subscriptionForm').reset();
@@ -2822,11 +2822,11 @@ const lunarBiz = {
         setupModalEventListeners();
         updateLunarDisplay('startDate', 'startDateLunar');
         updateLunarDisplay('expiryDate', 'expiryDateLunar');
-        showToast('已填入克隆内容，确认后保存为新订阅', 'info', 3500);
+        showToast('已填入克隆內容，確認後保存為新訂閲', 'info', 3500);
       } catch (err) {
         if (err && err.message === 'AUTH_EXPIRED') return;
-        console.error('克隆失败:', err);
-        showToast('克隆失败，请稍后再试', 'error');
+        console.error('克隆失敗:', err);
+        showToast('克隆失敗，請稍後再試', 'error');
       } finally {
         isEditingLoading = false;
         button.disabled = false;
@@ -2834,7 +2834,7 @@ const lunarBiz = {
       }
     }
 
-    // 自定义日期选择器功能
+    // 自定義日期選擇器功能
     class CustomDatePicker {
       constructor(inputId, pickerId, calendarId, monthId, yearId, prevBtnId, nextBtnId) {
         this.input = document.getElementById(inputId);
@@ -2866,7 +2866,7 @@ const lunarBiz = {
       }
       
       init() {
-        // 绑定基本事件
+        // 綁定基本事件
         if (this.input) {
           this.input.removeEventListener('click', this._forceShowHandler);
           this._forceShowHandler = () => this.forceShow();
@@ -2901,7 +2901,7 @@ const lunarBiz = {
           this.nextBtn.addEventListener('click', this._nextHandler);
         }
         
-        // 绑定月份和年份点击事件
+        // 綁定月份和年份點擊事件
         if (this.monthElement) {
           this.monthElement.removeEventListener('click', this._showMonthHandler);
           this._showMonthHandler = () => this.showMonthPicker();
@@ -2914,7 +2914,7 @@ const lunarBiz = {
           this.yearElement.addEventListener('click', this._showYearHandler);
         }
         
-        // 绑定月份选择器事件
+        // 綁定月份選擇器事件
         if (this.monthPicker) {
           this.monthPicker.removeEventListener('click', this._monthSelectHandler);
           this._monthSelectHandler = (e) => {
@@ -2938,11 +2938,11 @@ const lunarBiz = {
           this.backToCalendarFromYearBtn.addEventListener('click', this._backToCalendarFromYearHandler);
         }
         
-        // 绑定年份选择器事件
+        // 綁定年份選擇器事件
         if (this.prevYearDecadeBtn) {
         this.prevYearDecadeBtn.removeEventListener('click', this._prevYearDecadeHandler);
         this._prevYearDecadeHandler = (e) => {
-            e.stopPropagation(); // 防止事件冒泡到表单
+            e.stopPropagation(); // 防止事件冒泡到表單
             this.previousYearDecade();
         };
         this.prevYearDecadeBtn.addEventListener('click', this._prevYearDecadeHandler);
@@ -2951,20 +2951,20 @@ const lunarBiz = {
         if (this.nextYearDecadeBtn) {
         this.nextYearDecadeBtn.removeEventListener('click', this._nextYearDecadeHandler);
         this._nextYearDecadeHandler = (e) => {
-            e.stopPropagation(); // 防止事件冒泡到表单
+            e.stopPropagation(); // 防止事件冒泡到表單
             this.nextYearDecade();
         };
         this.nextYearDecadeBtn.addEventListener('click', this._nextYearDecadeHandler);
 }
         
-        // 绑定回到今天事件
+        // 綁定回到今天事件
         if (this.goToTodayBtn) {
           this.goToTodayBtn.removeEventListener('click', this._goToTodayHandler);
           this._goToTodayHandler = () => this.goToToday();
           this.goToTodayBtn.addEventListener('click', this._goToTodayHandler);
         }
         
-        // 点击外部关闭
+        // 點擊外部關閉
         if (this._outsideClickHandler) {
           document.removeEventListener('click', this._outsideClickHandler);
         }
@@ -2975,7 +2975,7 @@ const lunarBiz = {
         };
         document.addEventListener('click', this._outsideClickHandler);
         
-        // 初始化显示（静默，避免编辑弹窗初始化时误报）
+        // 初始化顯示（靜默，避免編輯彈窗初始化時誤報）
         this.syncFromInputValue({ silent: true });
         this.render();
         this.renderYearGrid();
@@ -2989,7 +2989,7 @@ const lunarBiz = {
         }
       }
       
-      // 强制显示日期选择器
+      // 強制顯示日期選擇器
       forceShow() {
         if (this.picker) {
           this.syncFromInputValue({ silent: true });
@@ -3014,7 +3014,7 @@ const lunarBiz = {
       }
       
       previousMonth() {
-        // 固定用 1 号切月，避免 29/30/31 号切到 2 月时发生溢出跳月
+        // 固定用 1 號切月，避免 29/30/31 號切到 2 月時發生溢出跳月
         this.currentDate = new Date(this.currentDate.getFullYear(), this.currentDate.getMonth() - 1, 1);
         this.yearDecade = Math.floor(this.currentDate.getFullYear() / 10) * 10;
         this.render();
@@ -3036,7 +3036,7 @@ const lunarBiz = {
         }
         this.hide();
         
-        // 触发change事件，但不冒泡到表单
+        // 觸發change事件，但不冒泡到表單
         if (this.input) {
           const event = new Event('change', { bubbles: false });
           this.input.dispatchEvent(event);
@@ -3057,7 +3057,7 @@ const lunarBiz = {
         const normalized = normalizeDateString(value);
         if (!normalized) {
           if (!silent && typeof showToast === 'function') {
-            showToast('日期格式需为 YYYY-MM-DD', 'warning');
+            showToast('日期格式需為 YYYY-MM-DD', 'warning');
           }
           return;
         }
@@ -3069,7 +3069,7 @@ const lunarBiz = {
         const parsed = new Date(year, month - 1, day);
         if (isNaN(parsed.getTime()) || parsed.getFullYear() !== year || parsed.getMonth() !== month - 1 || parsed.getDate() !== day) {
           if (!silent && typeof showToast === 'function') {
-            showToast('请输入有效的日期', 'warning');
+            showToast('請輸入有效的日期', 'warning');
           }
           return;
         }
@@ -3092,20 +3092,20 @@ const lunarBiz = {
         const year = this.currentDate.getFullYear();
         const month = this.currentDate.getMonth();
         
-        // 更新月份年份显示
+        // 更新月份年份顯示
         this.monthElement.textContent = (month + 1) + '月';
         this.yearElement.textContent = year;
         
-        // 清空日历
+        // 清空日曆
         this.calendar.innerHTML = '';
         
-        // 获取当月第一天和最后一天
+        // 獲取當月第一天和最後一天
         const firstDay = new Date(year, month, 1);
         const startDate = new Date(firstDay);
         startDate.setDate(startDate.getDate() - firstDay.getDay());
         const todayParts = parseCalendarDateParts(getTodayDateStringInTimezone(globalTimezone));
         
-        // 生成日历网格
+        // 生成日曆網格
         for (let i = 0; i < 42; i++) {
           const date = new Date(startDate);
           date.setDate(startDate.getDate() + i);
@@ -3113,12 +3113,12 @@ const lunarBiz = {
           const dayElement = document.createElement('div');
           dayElement.className = 'calendar-day';
           
-          // 判断是否是当前月份
+          // 判斷是否是當前月份
           if (date.getMonth() !== month) {
             dayElement.classList.add('other-month');
           }
           
-          // 按系统配置时区判断是否是今天
+          // 按系統配置時區判斷是否是今天
           if (
             todayParts &&
             date.getFullYear() === todayParts.year &&
@@ -3128,24 +3128,24 @@ const lunarBiz = {
             dayElement.classList.add('today');
           }
           
-          // 判断是否是选中日期
+          // 判斷是否是選中日期
           if (this.selectedDate && date.toDateString() === this.selectedDate.toDateString()) {
             dayElement.classList.add('selected');
           }
           
-          // 获取农历信息
+          // 獲取農曆信息
           let lunarText = '';
           try {
             const lunar = lunarCalendar.solar2lunar(date.getFullYear(), date.getMonth() + 1, date.getDate());
             if (lunar) {
               if (lunar.day === 1) {
-                lunarText = lunar.isLeap ? '闰' + lunar.monthStr.replace('闰', '') : lunar.monthStr;
+                lunarText = lunar.isLeap ? '閏' + lunar.monthStr.replace('閏', '') : lunar.monthStr;
               } else {
                 lunarText = lunar.dayStr;
               }
             }
           } catch (error) {
-            console.error('农历转换错误:', error);
+            console.error('農曆轉換錯誤:', error);
           }
           
           dayElement.innerHTML =
@@ -3158,7 +3158,7 @@ const lunarBiz = {
         }
       }
       
-      // 显示月份选择器
+      // 顯示月份選擇器
       showMonthPicker() {
         this.currentView = 'month';
         this.hideAllViews();
@@ -3174,7 +3174,7 @@ const lunarBiz = {
         }
       }
       
-      // 显示年份选择器
+      // 顯示年份選擇器
       showYearPicker() {
         this.currentView = 'year';
         this.yearDecade = Math.floor(this.currentDate.getFullYear() / 10) * 10;
@@ -3185,26 +3185,26 @@ const lunarBiz = {
         this.renderYearGrid();
       }
       
-      // 显示日历视图
+      // 顯示日曆視圖
       showCalendar() {
         this.currentView = 'calendar';
         this.hideAllViews();
         this.render();
       }
       
-      // 隐藏所有视图
+      // 隱藏所有視圖
       hideAllViews() {
         if (this.monthPicker) this.monthPicker.classList.add('hidden');
         if (this.yearPicker) this.yearPicker.classList.add('hidden');
       }
       
-      // 选择月份
+      // 選擇月份
       selectMonth(month) {
         this.currentDate = new Date(this.currentDate.getFullYear(), month, 1);
         this.showCalendar();
       }
       
-      // 选择年份
+      // 選擇年份
       selectYear(year) {
         this.currentDate = new Date(year, this.currentDate.getMonth(), 1);
         this.yearDecade = Math.floor(year / 10) * 10;
@@ -3223,7 +3223,7 @@ const lunarBiz = {
         this.renderYearGrid();
       }
       
-      // 渲染年份网格
+      // 渲染年份網格
       renderYearGrid() {
         if (!this.yearGrid || !this.yearRangeElement) return;
         
@@ -3264,7 +3264,7 @@ const lunarBiz = {
       destroy() {
         this.hide();       
         
-        if (this.input && this._forceShowHandler) {  // 清理事件监听器
+        if (this.input && this._forceShowHandler) {  // 清理事件監聽器
           this.input.removeEventListener('click', this._forceShowHandler);
         }
         if (this.input && this._manualInputHandler) {
@@ -3309,16 +3309,16 @@ const lunarBiz = {
       }
     }
     
-    // === 自定义下拉菜单逻辑 ===
+    // === 自定義下拉菜單邏輯 ===
     const TYPE_OPTIONS = [
-      "流媒体", "视频平台", "音乐平台", "云服务", "软件订阅", 
-      "域名", "服务器", "会员服务", "学习平台", "健身/运动", 
-      "游戏", "新闻/杂志", "生日", "纪念日", "其他"
+      "流媒體", "視頻平台", "音樂平台", "雲服務", "軟件訂閲", 
+      "域名", "服務器", "會員服務", "學習平台", "健身/運動", 
+      "遊戲", "新聞/雜誌", "生日", "紀念日", "其他"
     ];
     
     const CATEGORY_OPTIONS = [
-      "个人", "家庭", "工作", "公司", "娱乐", "学习", 
-      "开发", "生产力", "社交", "健康", "财务"
+      "個人", "家庭", "工作", "公司", "娛樂", "學習", 
+      "開發", "生產力", "社交", "健康", "財務"
     ];
 
     function initCustomDropdown(inputId, listId, options) {
@@ -3327,7 +3327,7 @@ const lunarBiz = {
       
       if (!input || !list) return;
 
-      // 将最新选项挂到元素上，避免异步刷新后事件监听器仍读取旧闭包
+      // 將最新選項掛到元素上，避免異步刷新後事件監聽器仍讀取舊閉包
       list._dropdownOptions = Array.isArray(options) ? options : [];
 
       function renderItems(filter) {
@@ -3381,14 +3381,14 @@ const lunarBiz = {
     });
 
     function setupModalEventListeners() {     
-      const calculateExpiryBtn = document.getElementById('calculateExpiryBtn'); // 获取DOM元素
+      const calculateExpiryBtn = document.getElementById('calculateExpiryBtn'); // 獲取DOM元素
       const useLunar = document.getElementById('useLunar');
       const showLunar = document.getElementById('showLunar');
       const startDate = document.getElementById('startDate');
       const expiryDate = document.getElementById('expiryDate');
       const cancelBtn = document.getElementById('cancelBtn');
       
-      initCustomDropdown('customType', 'customTypeDropdown', TYPE_OPTIONS); // 初始化自定义下拉菜单
+      initCustomDropdown('customType', 'customTypeDropdown', TYPE_OPTIONS); // 初始化自定義下拉菜單
       fetch('/api/categories', { credentials: 'same-origin' })
         .then(r => r.ok ? r.json() : null)
         .then(data => {
@@ -3402,7 +3402,7 @@ const lunarBiz = {
       
       if (calculateExpiryBtn && !calculateExpiryBtn.dataset.bound) {
         calculateExpiryBtn.dataset.bound = 'true';
-        calculateExpiryBtn.addEventListener('click', calculateExpiryDate); // 绑定事件
+        calculateExpiryBtn.addEventListener('click', calculateExpiryDate); // 綁定事件
       }
       if (useLunar && !useLunar.dataset.bound) {
         useLunar.dataset.bound = 'true';
@@ -3451,7 +3451,7 @@ const lunarBiz = {
           element.addEventListener('change', calculateExpiryDate);
         }
       });
-      // 初始化或同步日期选择器（同步复用，避免 setTimeout 竞态泄漏）
+      // 初始化或同步日期選擇器（同步複用，避免 setTimeout 競態泄漏）
       try {
         if (!window.startDatePicker) {
           window.startDatePicker = new CustomDatePicker(
@@ -3472,7 +3472,7 @@ const lunarBiz = {
           window.expiryDatePicker.syncFromInputValue({ silent: true });
         }
       } catch (error) {
-        console.error('初始化日期选择器失败:', error);
+        console.error('初始化日期選擇器失敗:', error);
       }
     }
 
@@ -3500,13 +3500,13 @@ const lunarBiz = {
       if (useLunar) {
         const lunar = lunarCalendar.solar2lunar(startParts.year, startParts.month, startParts.day);
         if (!lunar) {
-          showToast('农历日期超出支持范围（1900-2100年）', 'warning');
+          showToast('農曆日期超出支持範圍（1900-2100年）', 'warning');
           return;
         }
         const nextLunar = addLunarPeriod(lunar, periodValue, periodUnit);
         const solar = nextLunar ? lunar2solar(nextLunar) : null;
         if (!solar) {
-          showToast('农历推算超出支持范围（1900-2100年）', 'warning');
+          showToast('農曆推算超出支持範圍（1900-2100年）', 'warning');
           return;
         }
         document.getElementById('expiryDate').value =
@@ -3532,7 +3532,7 @@ const lunarBiz = {
     
     document.getElementById('closeModal').addEventListener('click', closeSubscriptionModal);
 
-    // ESC 键仅关闭最顶层模态框，并正确维持背景滚动锁
+    // ESC 鍵僅關閉最頂層模態框，並正確維持背景滾動鎖
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (document.getElementById('editPaymentModal')) {
@@ -3566,17 +3566,17 @@ const lunarBiz = {
       const reminderHint = document.getElementById('reminderHint');
       if (reminderHint) {
         reminderHint.textContent = reminderUnit === 'hour'
-          ? '小时级提醒：需保证 Worker 每小时执行；0 表示仅到期时提醒'
-          : '0 = 仅在到期时提醒';
+          ? '小時級提醒：需保證 Worker 每小時執行；0 表示僅到期時提醒'
+          : '0 = 僅在到期時提醒';
       }
 
       const subscription = {
         name: document.getElementById('name').value.trim(),
         customType: document.getElementById('customType').value.trim(),
         category: document.getElementById('category').value.trim(),
-        subscriptionMode: document.getElementById('subscriptionMode').value, // 新增修改，表单提交时带上 subscriptionMode 字段
+        subscriptionMode: document.getElementById('subscriptionMode').value, // 新增修改，表單提交時帶上 subscriptionMode 字段
         notes: document.getElementById('notes').value.trim() || '',
-        currency: document.getElementById('currency').value, // 新增修改，表单提交时带上 currency 字段
+        currency: document.getElementById('currency').value, // 新增修改，表單提交時帶上 currency 字段
         amount: document.getElementById('amount').value === '' ? null : parseFloat(document.getElementById('amount').value),
         isActive: document.getElementById('isActive').checked,
         autoRenew: document.getElementById('autoRenew').checked,
@@ -3592,7 +3592,7 @@ const lunarBiz = {
         endOfMonth: !!(document.getElementById('endOfMonth') && document.getElementById('endOfMonth').checked && !document.getElementById('useLunar').checked)
       };
 
-      // 显式附带多规则，避免 window.fetch 劫持
+      // 顯式附帶多規則，避免 window.fetch 劫持
       if (window.ReminderRulesEditor && typeof window.ReminderRulesEditor.collect === 'function') {
         subscription.reminderRules = window.ReminderRulesEditor.collect();
       } else if (Array.isArray(window.__pendingReminderRules)) {
@@ -3617,23 +3617,23 @@ const lunarBiz = {
         const result = await response.json().catch(() => ({}));
         
         if (response.ok && result.success) {
-          showToast((id ? '更新' : '添加') + '订阅成功', 'success');
+          showToast((id ? '更新' : '添加') + '訂閲成功', 'success');
           closeSubscriptionModal();
           loadSubscriptions(false);
         } else {
-          showToast((id ? '更新' : '添加') + '订阅失败: ' + (result.message || ('HTTP ' + response.status)), 'error');
+          showToast((id ? '更新' : '添加') + '訂閲失敗: ' + (result.message || ('HTTP ' + response.status)), 'error');
         }
       } catch (error) {
         if (error && error.message === 'AUTH_EXPIRED') return;
-        console.error((id ? '更新' : '添加') + '订阅失败:', error);
-        showToast((id ? '更新' : '添加') + '订阅失败，请稍后再试', 'error');
+        console.error((id ? '更新' : '添加') + '訂閲失敗:', error);
+        showToast((id ? '更新' : '添加') + '訂閲失敗，請稍後再試', 'error');
       } finally {
         submitButton.innerHTML = originalContent;
         submitButton.disabled = false;
       }
     });
     
-    // 编辑订阅：带单调请求序号防并发竞态，直接拉取提醒规则（移除轮询与 MutationObserver）
+    // 編輯訂閲：帶單調請求序號防併發競態，直接拉取提醒規則（移除輪詢與 MutationObserver）
     async function editSubscription(e) {
       const button = e.target.closest('button');
       const id = button ? button.dataset.id : (e.target.dataset.id || e.target.parentElement.dataset.id);
@@ -3654,7 +3654,7 @@ const lunarBiz = {
         const remData = remRes && remRes.ok ? await remRes.json().catch(() => null) : null;
         
         if (subscription && subscription.id) {
-          document.getElementById('modalTitle').textContent = '编辑订阅';
+          document.getElementById('modalTitle').textContent = '編輯訂閲';
           document.getElementById('subscriptionId').value = subscription.id;
           document.getElementById('name').value = subscription.name || '';
           document.getElementById('subscriptionMode').value = subscription.subscriptionMode || 'cycle';
@@ -3698,8 +3698,8 @@ const lunarBiz = {
           document.getElementById('reminderValue').value = reminderValue;
           if (reminderHint) {
             reminderHint.textContent = reminderUnit === 'hour'
-              ? '小时级提醒：需保证 Worker 每小时执行；0 表示仅到期时提醒'
-              : '0 = 仅在到期时提醒';
+              ? '小時級提醒：需保證 Worker 每小時執行；0 表示僅到期時提醒'
+              : '0 = 僅在到期時提醒';
           }
 
           if (window.ReminderRulesEditor) {
@@ -3723,8 +3723,8 @@ const lunarBiz = {
         }
       } catch (error) {
         if (error && error.message === 'AUTH_EXPIRED') return;
-        console.error('获取订阅信息失败:', error);
-        showToast('获取订阅信息失败', 'error');
+        console.error('獲取訂閲信息失敗:', error);
+        showToast('獲取訂閲信息失敗', 'error');
       } finally {
         isEditingLoading = false;
         if (button) { button.disabled = false; button.innerHTML = originalButtonContent; }
@@ -3736,12 +3736,12 @@ const lunarBiz = {
       const id = button && button.dataset.id;
       if (!id) return;
       
-      if (!confirm('确定要删除这个订阅吗？此操作不可恢复。')) {
+      if (!confirm('確定要刪除這個訂閲嗎？此操作不可恢復。')) {
         return;
       }
       
       const originalContent = button.innerHTML;
-      button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>删除中...';
+      button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>刪除中...';
       button.disabled = true;
       
       try {
@@ -3750,34 +3750,34 @@ const lunarBiz = {
         });
         
         if (response.ok) {
-          showToast('删除成功', 'success');
+          showToast('刪除成功', 'success');
           loadSubscriptions(false);
         } else {
           const error = await response.json().catch(() => ({}));
-          showToast('删除失败: ' + (error.message || ('HTTP ' + response.status)), 'error');
+          showToast('刪除失敗: ' + (error.message || ('HTTP ' + response.status)), 'error');
           button.innerHTML = originalContent;
           button.disabled = false;
         }
       } catch (error) {
         if (error && error.message === 'AUTH_EXPIRED') return;
-        console.error('删除订阅失败:', error);
-        showToast('删除失败，请稍后再试', 'error');
+        console.error('刪除訂閲失敗:', error);
+        showToast('刪除失敗，請稍後再試', 'error');
         button.innerHTML = originalContent;
         button.disabled = false;
       }
     }
     
-    // 全局时区配置
+    // 全局時區配置
     let globalTimezone = 'Asia/Shanghai';
     
-    // 跨标签页监听系统配置的时区变更事件（替代每 2 秒轮询）
+    // 跨標籤頁監聽系統配置的時區變更事件（替代每 2 秒輪詢）
     window.addEventListener('storage', (e) => {
       if (e.key === 'timezoneUpdated' && e.newValue) {
         window.location.reload();
       }
     });
 
-    // 先加载系统配置拿到真实时区，再启动时钟并加载一次订阅列表（避免初始 UTC 闪烁与重复请求）
+    // 先加載系統配置拿到真實時區，再啓動時鐘並加載一次訂閲列表（避免初始 UTC 閃爍與重複請求）
     async function showSystemTime() {
       try {
         const response = await apiFetch('/api/config');
@@ -3790,7 +3790,7 @@ const lunarBiz = {
         }
       } catch (e) {
         if (e && e.message === 'AUTH_EXPIRED') return;
-        console.error('加载系统配置失败:', e);
+        console.error('加載系統配置失敗:', e);
       }
 
       function formatTimezoneDisplay(tz) {
@@ -3809,29 +3809,29 @@ const lunarBiz = {
           const offset = Math.round((target - utc) / (1000 * 60 * 60));
           const offsetStr = offset >= 0 ? '+' + offset : offset;
           const timezoneNames = {
-            'UTC': '世界标准时间',
-            'Asia/Shanghai': '中国标准时间',
-            'Asia/Hong_Kong': '香港时间',
-            'Asia/Taipei': '台北时间',
-            'Asia/Singapore': '新加坡时间',
-            'Asia/Tokyo': '日本时间',
-            'Asia/Seoul': '韩国时间',
-            'America/New_York': '美国东部时间',
-            'America/Los_Angeles': '美国太平洋时间',
-            'America/Chicago': '美国中部时间',
-            'America/Denver': '美国山地时间',
-            'Europe/London': '英国时间',
-            'Europe/Paris': '巴黎时间',
-            'Europe/Berlin': '柏林时间',
-            'Europe/Moscow': '莫斯科时间',
-            'Australia/Sydney': '悉尼时间',
-            'Australia/Melbourne': '墨尔本时间',
-            'Pacific/Auckland': '奥克兰时间'
+            'UTC': '世界標準時間',
+            'Asia/Shanghai': '中國標準時間',
+            'Asia/Hong_Kong': '香港時間',
+            'Asia/Taipei': '台北時間',
+            'Asia/Singapore': '新加坡時間',
+            'Asia/Tokyo': '日本時間',
+            'Asia/Seoul': '韓國時間',
+            'America/New_York': '美國東部時間',
+            'America/Los_Angeles': '美國太平洋時間',
+            'America/Chicago': '美國中部時間',
+            'America/Denver': '美國山地時間',
+            'Europe/London': '英國時間',
+            'Europe/Paris': '巴黎時間',
+            'Europe/Berlin': '柏林時間',
+            'Europe/Moscow': '莫斯科時間',
+            'Australia/Sydney': '悉尼時間',
+            'Australia/Melbourne': '墨爾本時間',
+            'Pacific/Auckland': '奧克蘭時間'
           };
           const timezoneName = timezoneNames[tz] || tz;
           return `${timezoneName} (UTC${offsetStr})`;
         } catch (error) {
-          console.error('格式化时区显示失败:', error);
+          console.error('格式化時區顯示失敗:', error);
           return tz;
         }
       }
@@ -3860,7 +3860,7 @@ const lunarBiz = {
       loadSubscriptions();
     }
     showSystemTime();
-    // --- 新增：移动端菜单控制脚本 ---
+    // --- 新增：移動端菜單控制腳本 ---
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     
@@ -3880,7 +3880,7 @@ const lunarBiz = {
         syncMobileMenuState();
       });
 
-      mobileMenu.querySelectorAll('a').forEach(link => {  // 点击菜单项自动关闭
+      mobileMenu.querySelectorAll('a').forEach(link => {  // 點擊菜單項自動關閉
         link.addEventListener('click', () => {
           mobileMenu.classList.add('hidden');
           syncMobileMenuState();
@@ -3906,25 +3906,25 @@ const lunarBiz = {
     }
 
     // ───────────────────────────────────────────────────────
-    // 多提醒规则编辑器（内嵌在订阅表单中）
-    //   - 数据形态：[{ id, type, value, unit, repeatInterval?, repeatUntil?, isEnabled }]
-    //   - 新建订阅时默认渲染 4 条预设（7/3/1/0 天）
-    //   - 编辑订阅时通过 /api/subscriptions/:id/reminders 拉取
-    //   - 表单提交时自动收集并附加在 reminderRules 字段
+    // 多提醒規則編輯器（內嵌在訂閲表單中）
+    //   - 數據形態：[{ id, type, value, unit, repeatInterval?, repeatUntil?, isEnabled }]
+    //   - 新建訂閲時默認渲染 4 條預設（7/3/1/0 天）
+    //   - 編輯訂閲時通過 /api/subscriptions/:id/reminders 拉取
+    //   - 表單提交時自動收集並附加在 reminderRules 字段
     // ───────────────────────────────────────────────────────
     (function () {
       const RULE_TYPES = [
         { value: 'before_expiry', label: '到期前' },
-        { value: 'on_expiry', label: '到期当天' },
-        { value: 'after_expiry', label: '到期后' }
+        { value: 'on_expiry', label: '到期當天' },
+        { value: 'after_expiry', label: '到期後' }
       ];
       const UNITS = [
         { value: 'days', label: '天' },
-        { value: 'hours', label: '小时' }
+        { value: 'hours', label: '小時' }
       ];
       const REPEAT_UNTIL = [
-        { value: 'renewed', label: '续费' },
-        { value: 'acknowledged', label: '手动确认' },
+        { value: 'renewed', label: '續費' },
+        { value: 'acknowledged', label: '手動確認' },
         { value: 'never', label: '不停止' }
       ];
 
@@ -3958,7 +3958,7 @@ const lunarBiz = {
         wrap.innerHTML = `
           <label class="inline-flex items-center text-xs">
             <input type="checkbox" class="rule-enabled mr-1 form-checkbox h-4 w-4 text-indigo-600" ${rule.isEnabled ? 'checked' : ''}>
-            <span class="text-gray-600">启用</span>
+            <span class="text-gray-600">啓用</span>
           </label>
           <select class="rule-type px-2 py-1 text-xs border border-gray-300 rounded bg-white">
             ${RULE_TYPES.map(t => `<option value="${t.value}" ${rule.type === t.value ? 'selected' : ''}>${t.label}</option>`).join('')}
@@ -3971,7 +3971,7 @@ const lunarBiz = {
           ` : `
             <span class="text-xs text-gray-500">每</span>
             <input type="number" class="rule-repeat-interval w-16 px-2 py-1 text-xs border border-gray-300 rounded" value="${Number(rule.repeatInterval) || 24}" min="1">
-            <span class="text-xs text-gray-500">小时直到</span>
+            <span class="text-xs text-gray-500">小時直到</span>
             <select class="rule-repeat-until px-2 py-1 text-xs border border-gray-300 rounded bg-white">
               ${REPEAT_UNTIL.map(u => `<option value="${u.value}" ${rule.repeatUntil === u.value ? 'selected' : ''}>${u.label}</option>`).join('')}
             </select>
@@ -3980,7 +3980,7 @@ const lunarBiz = {
             <i class="fas fa-trash"></i>
           </button>
         `;
-        // 绑定事件
+        // 綁定事件
         wrap.querySelector('.rule-type').addEventListener('change', () => {
           collect();
           rule.type = wrap.querySelector('.rule-type').value;
@@ -4037,14 +4037,14 @@ const lunarBiz = {
         if (rules.length === 0) {
           const empty = document.createElement('div');
           empty.className = 'text-xs text-gray-500 italic px-2 py-3';
-          empty.textContent = '当前没有提醒规则；订阅到期时不会发出通知。点击"添加规则"或"应用预设"。';
+          empty.textContent = '當前沒有提醒規則；訂閲到期時不會發出通知。點擊"添加規則"或"應用預設"。';
           container.appendChild(empty);
           return;
         }
         rules.forEach(r => container.appendChild(renderRow(r)));
       }
 
-      // 把规则数据装载进编辑器
+      // 把規則數據裝載進編輯器
       function setRules(input) {
         rules = (Array.isArray(input) ? input : []).map(r => ({
           id: r.id || uuid(),
@@ -4062,7 +4062,7 @@ const lunarBiz = {
         return collect();
       }
 
-      // 暴露给表单 submit / 编辑 / 克隆逻辑
+      // 暴露給表單 submit / 編輯 / 克隆邏輯
       window.ReminderRulesEditor = {
         setRules,
         collect,
@@ -4073,7 +4073,7 @@ const lunarBiz = {
       };
       window.__setReminderRules = setRules;
 
-      // 按钮事件
+      // 按鈕事件
       document.addEventListener('DOMContentLoaded', () => {
         const addBtn = document.getElementById('reminderRulesAddBtn');
         const presetBtn = document.getElementById('reminderRulesPresetBtn');
@@ -4095,7 +4095,7 @@ const lunarBiz = {
     })();
   </script>
   <script>
-    // 显示版本号
+    // 顯示版本號
     fetch('/api/version').then(r=>r.json()).then(d=>{
       if(d.version){
         const footer=document.createElement('div');

@@ -3,60 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>通知历史 - 订阅管理系统</title>
+  <title>通知歷史 - 訂閲管理系統</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
   ${themeResources}
   <style>
-    /* 与其他 admin 页保持一致的小屏隐藏时钟规则 */
+    /* 與其他 admin 頁保持一致的小屏隱藏時鐘規則 */
     @media (max-width: 767px) {
       #systemTimeDisplay { display: none !important; }
     }
-    /* 通知历史专用样式 */
+    /* 通知歷史專用樣式 */
     .row-success { background-color: #f0fdf4; }
     .row-failed  { background-color: #fef2f2; }
     html.dark .row-success { background-color: rgba(34,197,94,0.08) !important; }
     html.dark .row-failed  { background-color: rgba(239,68,68,0.08) !important; }
     .raw-pre { white-space: pre-wrap; word-break: break-all; max-height: 200px; overflow: auto; }
-    /* 概览卡片 hover 与 admin 一致 */
+    /* 概覽卡片 hover 與 admin 一致 */
     .stat-card { background: #fff; border-radius: 12px; padding: 1rem 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: transform 0.2s, box-shadow 0.2s; }
     .stat-card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
     html.dark .stat-card { background: var(--dark-bg-secondary); }
   </style>
 </head>
 <body class="bg-gray-100 min-h-screen">
-  <!-- 与 admin / config / dashboard 完全一致的顶部导航 -->
+  <!-- 與 admin / config / dashboard 完全一致的頂部導航 -->
   <nav class="bg-white shadow-md relative z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between h-16">
         <div class="flex items-center flex-shrink-0">
           <div class="flex items-center">
             <i class="fas fa-calendar-check text-indigo-600 text-2xl mr-2"></i>
-            <span class="font-bold text-xl text-gray-800">订阅管理系统</span>
+            <span class="font-bold text-xl text-gray-800">訂閲管理系統</span>
           </div>
           <span id="systemTimeDisplay" class="ml-4 text-base text-indigo-600 font-normal hidden md:block pt-1"></span>
         </div>
 
         <div class="hidden md:flex items-center space-x-4 ml-auto">
           <a href="/admin/dashboard" class="text-gray-700 hover:text-gray-900 border-b-2 border-transparent hover:border-gray-300 px-3 py-2 rounded-md text-sm font-medium transition">
-            <i class="fas fa-chart-line mr-1"></i>仪表盘
+            <i class="fas fa-chart-line mr-1"></i>儀表盤
           </a>
           <a href="/admin" class="text-gray-700 hover:text-gray-900 border-b-2 border-transparent hover:border-gray-300 px-3 py-2 rounded-md text-sm font-medium transition">
-            <i class="fas fa-list mr-1"></i>订阅列表
+            <i class="fas fa-list mr-1"></i>訂閲列表
           </a>
           <a href="/admin/notify-logs" class="text-indigo-600 border-b-2 border-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition">
-            <i class="fas fa-history mr-1"></i>通知历史
+            <i class="fas fa-history mr-1"></i>通知歷史
           </a>
           <a href="/admin/config" class="text-gray-700 hover:text-gray-900 border-b-2 border-transparent hover:border-gray-300 px-3 py-2 rounded-md text-sm font-medium transition">
-            <i class="fas fa-cog mr-1"></i>系统配置
+            <i class="fas fa-cog mr-1"></i>系統配置
           </a>
           <a href="/api/logout" class="text-gray-700 hover:text-red-600 border-b-2 border-transparent hover:border-red-300 px-3 py-2 rounded-md text-sm font-medium transition">
-            <i class="fas fa-sign-out-alt mr-1"></i>退出登录
+            <i class="fas fa-sign-out-alt mr-1"></i>退出登錄
           </a>
         </div>
 
         <div class="flex items-center md:hidden ml-auto">
-          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-label="切换导航菜单"
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-label="切換導航菜單"
             class="text-gray-600 hover:text-indigo-600 focus:outline-none p-2 rounded-md hover:bg-gray-100 active:bg-gray-200 transition-colors">
             <i class="fas fa-bars text-xl"></i>
           </button>
@@ -68,44 +68,44 @@
       <div class="px-4 pt-2 pb-4 space-y-2">
         <div id="mobileTimeDisplay" class="px-3 py-2 text-xs text-indigo-600 text-right border-b border-gray-100 mb-2"></div>
         <a href="/admin/dashboard" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 active:bg-indigo-100 transition-colors">
-          <i class="fas fa-chart-line w-6 text-center mr-2"></i>仪表盘
+          <i class="fas fa-chart-line w-6 text-center mr-2"></i>儀表盤
         </a>
         <a href="/admin" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 active:bg-indigo-100 transition-colors">
-          <i class="fas fa-list w-6 text-center mr-2"></i>订阅列表
+          <i class="fas fa-list w-6 text-center mr-2"></i>訂閲列表
         </a>
         <a href="/admin/notify-logs" class="block px-3 py-3 rounded-md text-base font-medium text-indigo-600 bg-indigo-50">
-          <i class="fas fa-history w-6 text-center mr-2"></i>通知历史
+          <i class="fas fa-history w-6 text-center mr-2"></i>通知歷史
         </a>
         <a href="/admin/config" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 active:bg-indigo-100 transition-colors">
-          <i class="fas fa-cog w-6 text-center mr-2"></i>系统配置
+          <i class="fas fa-cog w-6 text-center mr-2"></i>系統配置
         </a>
         <a href="/api/logout" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-red-50 hover:text-red-600 active:bg-red-100 transition-colors">
-          <i class="fas fa-sign-out-alt w-6 text-center mr-2"></i>退出登录
+          <i class="fas fa-sign-out-alt w-6 text-center mr-2"></i>退出登錄
         </a>
       </div>
     </div>
   </nav>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <!-- 页面头部（与订阅列表的 h2 + subtitle 模式一致） -->
+    <!-- 頁面頭部（與訂閲列表的 h2 + subtitle 模式一致） -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
       <div>
         <h2 class="text-2xl font-bold text-gray-800">
-          <i class="fas fa-history text-indigo-600 mr-2"></i>通知历史
+          <i class="fas fa-history text-indigo-600 mr-2"></i>通知歷史
         </h2>
         <p class="text-sm text-gray-500 mt-1">
-          每条通知（成功/失败）都有记录，30 天 TTL；用于自助排查"为什么没收到通知"
+          每條通知（成功/失敗）都有記錄，30 天 TTL；用於自助排查"為什麼沒收到通知"
         </p>
       </div>
       <button id="reloadBtn" class="btn-primary text-white px-4 py-2 rounded-md text-sm font-medium self-start md:self-auto">
-        <i class="fas fa-sync mr-1"></i>刷新数据
+        <i class="fas fa-sync mr-1"></i>刷新數據
       </button>
     </div>
 
-    <!-- 概览卡片 -->
+    <!-- 概覽卡片 -->
     <div id="summary" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
       <div class="stat-card text-center">
-        <div class="text-xs text-gray-500 uppercase font-medium tracking-wide">总记录</div>
+        <div class="text-xs text-gray-500 uppercase font-medium tracking-wide">總記錄</div>
         <div id="metricTotal" class="text-3xl font-bold text-gray-800 mt-1">-</div>
       </div>
       <div class="stat-card text-center">
@@ -113,22 +113,22 @@
         <div id="metricSuccess" class="text-3xl font-bold text-green-600 mt-1">-</div>
       </div>
       <div class="stat-card text-center">
-        <div class="text-xs text-gray-500 uppercase font-medium tracking-wide">失败</div>
+        <div class="text-xs text-gray-500 uppercase font-medium tracking-wide">失敗</div>
         <div id="metricFailed" class="text-3xl font-bold text-red-600 mt-1">-</div>
       </div>
       <div class="stat-card text-center">
-        <div class="text-xs text-gray-500 uppercase font-medium tracking-wide">最近一次发送</div>
+        <div class="text-xs text-gray-500 uppercase font-medium tracking-wide">最近一次發送</div>
         <div id="metricLatest" class="text-sm font-semibold text-gray-700 mt-2">-</div>
       </div>
     </div>
 
-    <!-- 筛选条 -->
+    <!-- 篩選條 -->
     <div class="bg-white rounded-lg shadow-md p-4 mb-6">
       <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-3">
         <div>
-          <label class="block text-xs font-medium text-gray-600 mb-1">订阅</label>
+          <label class="block text-xs font-medium text-gray-600 mb-1">訂閲</label>
           <select id="filterSubId" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white">
-            <option value="">全部订阅</option>
+            <option value="">全部訂閲</option>
           </select>
         </div>
         <div>
@@ -138,28 +138,28 @@
             <option value="telegram">Telegram</option>
             <option value="notifyx">NotifyX</option>
             <option value="webhook">Webhook</option>
-            <option value="wechatbot">企业微信</option>
-            <option value="email">邮件</option>
+            <option value="wechatbot">企業微信</option>
+            <option value="email">郵件</option>
             <option value="bark">Bark</option>
             <option value="gotify">Gotify</option>
-            <option value="serverchan">Server酱</option>
+            <option value="serverchan">Server醬</option>
             <option value="pushplus">PushPlus</option>
             <option value="ntfy">ntfy</option>
             <option value="wpush">WPUSH</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-medium text-gray-600 mb-1">状态</label>
+          <label class="block text-xs font-medium text-gray-600 mb-1">狀態</label>
           <select id="filterStatus" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white">
             <option value="">全部</option>
             <option value="success">成功</option>
-            <option value="failed">失败</option>
+            <option value="failed">失敗</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-medium text-gray-600 mb-1">时间范围</label>
+          <label class="block text-xs font-medium text-gray-600 mb-1">時間範圍</label>
           <select id="filterSince" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white">
-            <option value="24">最近 24 小时</option>
+            <option value="24">最近 24 小時</option>
             <option value="72" selected>最近 3 天</option>
             <option value="168">最近 7 天</option>
             <option value="720">最近 30 天</option>
@@ -167,7 +167,7 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-medium text-gray-600 mb-1">条数上限</label>
+          <label class="block text-xs font-medium text-gray-600 mb-1">條數上限</label>
           <select id="filterLimit" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white">
             <option value="50">50</option>
             <option value="100" selected>100</option>
@@ -178,16 +178,16 @@
       </div>
     </div>
 
-    <!-- 调度日志快速预览（与订阅列表"批量操作"区一致的折叠风格） -->
+    <!-- 調度日誌快速預覽（與訂閲列表"批量操作"區一致的摺疊風格） -->
     <details class="bg-white rounded-lg shadow-md mb-6">
       <summary class="cursor-pointer px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-lg">
-        <i class="fas fa-clock text-indigo-600 mr-2"></i>最近 10 次定时任务执行
-        <span class="text-xs text-gray-500 ml-2">点击展开查看链路明细</span>
+        <i class="fas fa-clock text-indigo-600 mr-2"></i>最近 10 次定時任務執行
+        <span class="text-xs text-gray-500 ml-2">點擊展開查看鏈路明細</span>
       </summary>
       <div id="schedLogs" class="px-4 pb-4 mt-2 space-y-2 text-xs"></div>
     </details>
 
-    <!-- 截断提示 -->
+    <!-- 截斷提示 -->
     <div id="truncationHint" class="hidden mb-4 px-4 py-2.5 rounded-md border border-yellow-300 bg-yellow-50 text-yellow-800 text-xs">
       <i class="fas fa-info-circle mr-1"></i><span id="truncationHintText"></span>
     </div>
@@ -198,16 +198,16 @@
         <table class="min-w-full divide-y divide-gray-200 text-sm">
           <thead class="bg-gray-50">
             <tr>
-              <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">时间</th>
-              <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">订阅</th>
-              <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">规则</th>
+              <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">時間</th>
+              <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">訂閲</th>
+              <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">規則</th>
               <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">渠道</th>
-              <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">状态</th>
-              <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">详情</th>
+              <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">狀態</th>
+              <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">詳情</th>
             </tr>
           </thead>
           <tbody id="logsBody" class="divide-y divide-gray-200 bg-white">
-            <tr><td colspan="6" class="px-4 py-12 text-center text-gray-400">加载中…</td></tr>
+            <tr><td colspan="6" class="px-4 py-12 text-center text-gray-400">加載中…</td></tr>
           </tbody>
         </table>
       </div>
@@ -217,13 +217,13 @@
   <script src="/js/lib/api-client.js"></script>
   <script>
     /**
-     * 通知历史页脚本
+     * 通知歷史頁腳本
      *
-     * 数据源：
+     * 數據源：
      *   GET /api/notification-logs?subId=&channel=&status=&since=&limit=
      *   GET /api/scheduler-logs?limit=10
-     *   GET /api/config （取 TIMEZONE 用于本地时间显示）
-     *   GET /api/subscriptions （映射 subId → 订阅名）
+     *   GET /api/config （取 TIMEZONE 用於本地時間顯示）
+     *   GET /api/subscriptions （映射 subId → 訂閲名）
      */
     let userTz = 'UTC';
     let subNameMap = {};
@@ -233,11 +233,11 @@
       telegram: 'Telegram',
       notifyx: 'NotifyX',
       webhook: 'Webhook',
-      wechatbot: '企业微信',
-      email: '邮件',
+      wechatbot: '企業微信',
+      email: '郵件',
       bark: 'Bark',
       gotify: 'Gotify',
-      serverchan: 'Server酱',
+      serverchan: 'Server醬',
       pushplus: 'PushPlus',
       ntfy: 'ntfy',
       wpush: 'WPUSH'
@@ -263,7 +263,7 @@
     function subDisplayName(subId) {
       if (!subId) return '-';
       if (subId === 'thirdparty') return '第三方 API';
-      if (subId === 'manual-test' || subId === 'test') return '手动测试';
+      if (subId === 'manual-test' || subId === 'test') return '手動測試';
       return subNameMap[subId] || String(subId);
     }
 
@@ -274,40 +274,40 @@
 
     function ruleLabel(ruleId) {
       if (!ruleId || ruleId === 'none' || ruleId === 'null') {
-        return '<span class="text-gray-400">手动/默认</span>';
+        return '<span class="text-gray-400">手動/默認</span>';
       }
       const str = String(ruleId);
       if (str === 'thirdparty') {
         return '<span class="text-xs bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded">第三方 API</span>';
       }
       if (str === 'manual' || str === 'manual-test') {
-        return '<span class="text-xs bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded">手动触发</span>';
+        return '<span class="text-xs bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded">手動觸發</span>';
       }
       if (str.startsWith('legacy:')) {
-        return '<span class="text-xs bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">默认规则</span>';
+        return '<span class="text-xs bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">默認規則</span>';
       }
       return '<span class="text-xs font-mono bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">' + escapeHtml(str.slice(0, 8)) + '</span>';
     }
 
     function statusBadge(s) {
       if (s === 'success') return '<span class="px-2.5 py-0.5 rounded-full bg-green-100 text-green-700 text-xs font-medium">✓ 成功</span>';
-      if (s === 'failed')  return '<span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 text-xs font-medium">✗ 失败</span>';
+      if (s === 'failed')  return '<span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 text-xs font-medium">✗ 失敗</span>';
       return '<span class="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 text-xs font-medium">' + escapeHtml(s || '未知') + '</span>';
     }
 
     function buildDetail(log) {
       const parts = [];
-      if (log.title) parts.push('<div><b>标题：</b>' + escapeHtml(log.title) + '</div>');
-      if (log.error) parts.push('<div class="text-red-600 mt-1"><b>错误：</b>' + escapeHtml(log.error) + '</div>');
+      if (log.title) parts.push('<div><b>標題：</b>' + escapeHtml(log.title) + '</div>');
+      if (log.error) parts.push('<div class="text-red-600 mt-1"><b>錯誤：</b>' + escapeHtml(log.error) + '</div>');
       if (log.raw) {
         const raw = typeof log.raw === 'string' ? log.raw : JSON.stringify(log.raw, null, 2);
-        parts.push('<details class="mt-1"><summary class="cursor-pointer text-xs text-gray-500 hover:text-gray-700">展开原始返回</summary><pre class="raw-pre text-xs bg-gray-50 p-2 mt-1 rounded">' + escapeHtml(raw) + '</pre></details>');
+        parts.push('<details class="mt-1"><summary class="cursor-pointer text-xs text-gray-500 hover:text-gray-700">展開原始返回</summary><pre class="raw-pre text-xs bg-gray-50 p-2 mt-1 rounded">' + escapeHtml(raw) + '</pre></details>');
       }
       if (log.content) {
         const trimmed = String(log.content).slice(0, 300) + (log.content.length > 300 ? '…' : '');
-        parts.push('<details class="mt-1"><summary class="cursor-pointer text-xs text-gray-500 hover:text-gray-700">展开通知正文</summary><pre class="raw-pre text-xs bg-gray-50 p-2 mt-1 rounded">' + escapeHtml(trimmed) + '</pre></details>');
+        parts.push('<details class="mt-1"><summary class="cursor-pointer text-xs text-gray-500 hover:text-gray-700">展開通知正文</summary><pre class="raw-pre text-xs bg-gray-50 p-2 mt-1 rounded">' + escapeHtml(trimmed) + '</pre></details>');
       }
-      return parts.length ? parts.join('') : '<span class="text-gray-400">无</span>';
+      return parts.length ? parts.join('') : '<span class="text-gray-400">無</span>';
     }
 
     async function loadConfig() {
@@ -327,7 +327,7 @@
           select.innerHTML = '';
           const allOpt = document.createElement('option');
           allOpt.value = '';
-          allOpt.textContent = '全部订阅';
+          allOpt.textContent = '全部訂閲';
           select.appendChild(allOpt);
           const tpOpt = document.createElement('option');
           tpOpt.value = 'thirdparty';
@@ -353,28 +353,28 @@
 
     async function loadSchedLogs() {
       const target = document.getElementById('schedLogs');
-      target.innerHTML = '<div class="text-gray-400 px-2 py-4">加载中…</div>';
+      target.innerHTML = '<div class="text-gray-400 px-2 py-4">加載中…</div>';
       try {
         const data = await ApiClient.get('/api/scheduler-logs', { limit: 10 });
         const logs = (data && data.logs) || [];
         if (logs.length === 0) {
-          target.innerHTML = '<div class="text-gray-400 px-2 py-4">暂无调度记录</div>';
+          target.innerHTML = '<div class="text-gray-400 px-2 py-4">暫無調度記錄</div>';
           return;
         }
         target.innerHTML = logs.map(l => {
           const color = l.status === 'ok' ? 'text-green-600' : (l.status === 'skipped' ? 'text-yellow-600' : 'text-red-600');
-          const statusLabel = l.status === 'ok' ? '✓ 成功' : (l.status === 'skipped' ? '⊘ 跳过' : '✗ 错误');
+          const statusLabel = l.status === 'ok' ? '✓ 成功' : (l.status === 'skipped' ? '⊘ 跳過' : '✗ 錯誤');
           return '<div class="flex flex-wrap items-center gap-3 border-b border-gray-100 py-1.5 last:border-0">'
             + '<span class="text-gray-500 font-mono">' + escapeHtml(fmtTime(l.startedAt)) + '</span>'
             + '<span class="' + color + ' font-medium">' + statusLabel + '</span>'
-            + '<span class="text-gray-700">' + escapeHtml(l.timezone || 'UTC') + ' · 本地小时 <b>' + escapeHtml(l.currentHour || '--') + '</b> · 在窗口=' + (l.inWindow ? '是' : '否') + '</span>'
-            + '<span class="text-gray-700">命中 <b>' + (Number(l.matchedCount) || 0) + '</b> / 去重 <b>' + (Number(l.dedupedCount) || 0) + '</b> / 发送 <b>' + (Number(l.sentCount) || 0) + '</b> / 续订 <b>' + (Number(l.autoRenewedCount) || 0) + '</b></span>'
+            + '<span class="text-gray-700">' + escapeHtml(l.timezone || 'UTC') + ' · 本地小時 <b>' + escapeHtml(l.currentHour || '--') + '</b> · 在窗口=' + (l.inWindow ? '是' : '否') + '</span>'
+            + '<span class="text-gray-700">命中 <b>' + (Number(l.matchedCount) || 0) + '</b> / 去重 <b>' + (Number(l.dedupedCount) || 0) + '</b> / 發送 <b>' + (Number(l.sentCount) || 0) + '</b> / 續訂 <b>' + (Number(l.autoRenewedCount) || 0) + '</b></span>'
             + (l.reason ? '<span class="text-gray-500 italic">' + escapeHtml(l.reason) + '</span>' : '')
             + '</div>';
         }).join('');
       } catch (err) {
         if (err && err.status === 401) return;
-        target.innerHTML = '<div class="text-red-500 px-2 py-4">加载失败：' + escapeHtml(err.message) + '</div>';
+        target.innerHTML = '<div class="text-red-500 px-2 py-4">加載失敗：' + escapeHtml(err.message) + '</div>';
       }
     }
 
@@ -397,7 +397,7 @@
       const hintBox = document.getElementById('truncationHint');
       const hintText = document.getElementById('truncationHintText');
       if (hintBox) hintBox.classList.add('hidden');
-      tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-12 text-center text-gray-400">加载中…</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-12 text-center text-gray-400">加載中…</td></tr>';
       try {
         const data = await ApiClient.get('/api/notification-logs', params);
         if (reqId !== latestLogReqId) return;
@@ -409,12 +409,12 @@
         document.getElementById('metricLatest').textContent = logs.length ? fmtTime(logs[0].timestamp) : '-';
 
         if (hintBox && hintText && logs.length >= limit) {
-          hintText.textContent = '已达到当前条数上限（' + limit + ' 条），可能还有更早的记录；可调大「条数上限」或缩小筛选范围。';
+          hintText.textContent = '已達到當前條數上限（' + limit + ' 條），可能還有更早的記錄；可調大「條數上限」或縮小篩選範圍。';
           hintBox.classList.remove('hidden');
         }
 
         if (logs.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-12 text-center text-gray-400">没有匹配的记录</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-12 text-center text-gray-400">沒有匹配的記錄</td></tr>';
           return;
         }
         tbody.innerHTML = logs.map(l => {
@@ -436,11 +436,11 @@
         document.getElementById('metricSuccess').textContent = '-';
         document.getElementById('metricFailed').textContent = '-';
         document.getElementById('metricLatest').textContent = '-';
-        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-12 text-center text-red-500">加载失败：' + escapeHtml(err.message) + '</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-12 text-center text-red-500">加載失敗：' + escapeHtml(err.message) + '</td></tr>';
       }
     }
 
-    // ─── 事件绑定 ───
+    // ─── 事件綁定 ───
     document.getElementById('reloadBtn').addEventListener('click', async () => {
       const btn = document.getElementById('reloadBtn');
       const original = btn.innerHTML;
@@ -459,7 +459,7 @@
       if (el) el.addEventListener('change', loadLogs);
     });
 
-    // ─── 实时时钟（与其他 admin 页一致的实现）───
+    // ─── 實時時鐘（與其他 admin 頁一致的實現）───
     function formatTimezoneDisplay(tz) {
       try {
         const now = new Date();
@@ -474,24 +474,24 @@
         const offset = Math.round((target - now.getTime()) / (1000 * 60 * 60));
         const offsetStr = offset >= 0 ? '+' + offset : offset;
         const names = {
-          'UTC': '世界标准时间',
-          'Asia/Shanghai': '中国标准时间',
-          'Asia/Hong_Kong': '香港时间',
-          'Asia/Taipei': '台北时间',
-          'Asia/Singapore': '新加坡时间',
-          'Asia/Tokyo': '日本时间',
-          'Asia/Seoul': '韩国时间',
-          'America/New_York': '美国东部时间',
-          'America/Los_Angeles': '美国太平洋时间',
-          'America/Chicago': '美国中部时间',
-          'America/Denver': '美国山地时间',
-          'Europe/London': '英国时间',
-          'Europe/Paris': '巴黎时间',
-          'Europe/Berlin': '柏林时间',
-          'Europe/Moscow': '莫斯科时间',
-          'Australia/Sydney': '悉尼时间',
-          'Australia/Melbourne': '墨尔本时间',
-          'Pacific/Auckland': '奥克兰时间'
+          'UTC': '世界標準時間',
+          'Asia/Shanghai': '中國標準時間',
+          'Asia/Hong_Kong': '香港時間',
+          'Asia/Taipei': '台北時間',
+          'Asia/Singapore': '新加坡時間',
+          'Asia/Tokyo': '日本時間',
+          'Asia/Seoul': '韓國時間',
+          'America/New_York': '美國東部時間',
+          'America/Los_Angeles': '美國太平洋時間',
+          'America/Chicago': '美國中部時間',
+          'America/Denver': '美國山地時間',
+          'Europe/London': '英國時間',
+          'Europe/Paris': '巴黎時間',
+          'Europe/Berlin': '柏林時間',
+          'Europe/Moscow': '莫斯科時間',
+          'Australia/Sydney': '悉尼時間',
+          'Australia/Melbourne': '墨爾本時間',
+          'Pacific/Auckland': '奧克蘭時間'
         };
         const cn = names[tz] || tz;
         return cn + ' (UTC' + offsetStr + ')';
@@ -518,7 +518,7 @@
       setInterval(updateClock, 1000);
     }
 
-    // ─── 移动端菜单（与其他 admin 页一致的实现）───
+    // ─── 移動端菜單（與其他 admin 頁一致的實現）───
     function setupMobileMenu() {
       const btn = document.getElementById('mobile-menu-btn');
       const menu = document.getElementById('mobile-menu');
@@ -549,7 +549,7 @@
       sync();
     }
 
-    // ─── 启动 ───
+    // ─── 啓動 ───
     (async function init() {
       setupMobileMenu();
       await loadConfig();

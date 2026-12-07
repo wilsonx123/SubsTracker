@@ -1,11 +1,11 @@
 // @ts-check
 /**
- * 页面模板、交互脚本与 ApiClient 回归测试
+ * 頁面模板、交互腳本與 ApiClient 迴歸測試
  *
- * - 校验全部视图内联 <script> 语法合法（防止模板编辑引入语法错误）
- * - 回归校验配置页 ntfy 测试/状态/防 XSS/暗黑模式/默认密码警告
- * - 回归校验通知历史页渠道选项/转义/竞态保护
- * - 回归校验 ApiClient 查询串拼接与非 JSON 响应错误处理
+ * - 校驗全部視圖內聯 <script> 語法合法（防止模板編輯引入語法錯誤）
+ * - 迴歸校驗配置頁 ntfy 測試/狀態/防 XSS/暗黑模式/默認密碼警告
+ * - 迴歸校驗通知歷史頁渠道選項/轉義/競態保護
+ * - 迴歸校驗 ApiClient 查詢串拼接與非 JSON 響應錯誤處理
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import {
@@ -18,7 +18,7 @@ import {
 import apiClientSource from '../../public/js/lib/api-client.js?raw';
 
 /**
- * 提取 HTML 中所有无 src 的内联 <script> 代码块
+ * 提取 HTML 中所有無 src 的內聯 <script> 代碼塊
  * @param {string} html
  * @returns {string[]}
  */
@@ -37,7 +37,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('全部视图内联脚本语法校验', () => {
+describe('全部視圖內聯腳本語法校驗', () => {
   const pages = [
     ['loginPage', loginPage],
     ['adminPage', adminPage],
@@ -47,7 +47,7 @@ describe('全部视图内联脚本语法校验', () => {
   ];
 
   pages.forEach(([name, html]) => {
-    it(`${name} 的所有内联 <script> 可通过 JS 语法解析`, () => {
+    it(`${name} 的所有內聯 <script> 可通過 JS 語法解析`, () => {
       const scripts = extractInlineScripts(html);
       expect(scripts.length).toBeGreaterThan(0);
       for (const code of scripts) {
@@ -55,38 +55,38 @@ describe('全部视图内联脚本语法校验', () => {
       }
     });
 
-    it(`${name} 已注入主题资源且未残留 \${themeResources} 占位符`, () => {
+    it(`${name} 已注入主題資源且未殘留 \${themeResources} 佔位符`, () => {
       expect(html).not.toContain('${themeResources}');
       expect(html).toContain('html.dark body.bg-gray-100');
     });
   });
 });
 
-describe('configPage 回归检查', () => {
-  it('支持 ntfy 测试与 NTFY_TOKEN 状态展示', () => {
+describe('configPage 迴歸檢查', () => {
+  it('支持 ntfy 測試與 NTFY_TOKEN 狀態展示', () => {
     expect(configPage).toContain("else if (type === 'ntfy')");
     expect(configPage).toContain("setSecretStatus('NTFY_TOKEN'");
     expect(configPage).toContain("document.getElementById('ntfyToken').value = ''");
   });
 
-  it('使用 IS_DEFAULT_PASSWORD 判断默认密码提示且不使用 Tailwind v3 amber-* 类', () => {
+  it('使用 IS_DEFAULT_PASSWORD 判斷默認密碼提示且不使用 Tailwind v3 amber-* 類', () => {
     expect(configPage).toContain('config.IS_DEFAULT_PASSWORD !== true');
     expect(configPage).not.toMatch(/\b(?:bg|text|border)-amber-\d+/);
     expect(configPage).toContain('escapeHtml(hours.join');
   });
 
-  it('已移除 30 秒轮询 /api/config 的死代码', () => {
+  it('已移除 30 秒輪詢 /api/config 的死代碼', () => {
     expect(configPage).not.toContain('timezoneCheckTimer');
   });
 });
 
-describe('notifyLogsPage 回归检查', () => {
-  it('渠道筛选器包含全部 11 个渠道（含 ntfy 与 wpush）', () => {
+describe('notifyLogsPage 迴歸檢查', () => {
+  it('渠道篩選器包含全部 11 個渠道（含 ntfy 與 wpush）', () => {
     expect(notifyLogsPage).toContain('<option value="ntfy">ntfy</option>');
     expect(notifyLogsPage).toContain('<option value="wpush">WPUSH</option>');
   });
 
-  it('包含 XSS 转义、请求竞态保护与截断提示', () => {
+  it('包含 XSS 轉義、請求競態保護與截斷提示', () => {
     expect(notifyLogsPage).toContain('escapeHtml(str.slice(0, 8))');
     expect(notifyLogsPage).toContain('escapeHtml(s ||');
     expect(notifyLogsPage).toContain('latestLogReqId');
@@ -94,15 +94,15 @@ describe('notifyLogsPage 回归检查', () => {
   });
 });
 
-describe('loginPage 回归检查', () => {
-  it('包含 autocomplete 属性且不使用 Tailwind v3 amber-* 类', () => {
+describe('loginPage 迴歸檢查', () => {
+  it('包含 autocomplete 屬性且不使用 Tailwind v3 amber-* 類', () => {
     expect(loginPage).toContain('autocomplete="username"');
     expect(loginPage).toContain('autocomplete="current-password"');
     expect(loginPage).not.toMatch(/\b(?:bg|text|border)-amber-\d+/);
   });
 });
 
-describe('ApiClient 回归测试', () => {
+describe('ApiClient 迴歸測試', () => {
   /** @returns {any} */
   function loadApiClient() {
     const sandbox = {};
@@ -111,7 +111,7 @@ describe('ApiClient 回归测试', () => {
     return sandbox.ApiClient;
   }
 
-  it('带已有查询参数的 URL 使用 & 拼接后续参数', async () => {
+  it('帶已有查詢參數的 URL 使用 & 拼接後續參數', async () => {
     const captured = vi.fn();
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
       captured(url);
@@ -122,7 +122,7 @@ describe('ApiClient 回归测试', () => {
     expect(captured.mock.calls[0][0]).toBe('/api/notification-logs?foo=1&channel=ntfy&limit=50');
   });
 
-  it('200 返回非 JSON HTML 时抛出明确错误而非静默返回 null', async () => {
+  it('200 返回非 JSON HTML 時拋出明確錯誤而非靜默返回 null', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response('<html>bad gateway</html>', { status: 200 })
     );
@@ -138,8 +138,8 @@ describe('ApiClient 回归测试', () => {
   });
 });
 
-describe('adminPage 回归检查', () => {
-  it('已修复存储型 XSS（移除内联支付记录 onclick，自定义下拉改用 textContent）', () => {
+describe('adminPage 迴歸檢查', () => {
+  it('已修復存儲型 XSS（移除內聯支付記錄 onclick，自定義下拉改用 textContent）', () => {
     expect(adminPage).not.toContain('onclick="editPaymentRecord(');
     expect(adminPage).not.toContain('onclick="deletePaymentRecord(');
     expect(adminPage).toContain('data-action="edit-payment"');
@@ -147,14 +147,14 @@ describe('adminPage 回归检查', () => {
     expect(adminPage).toContain('item.textContent = String(opt)');
   });
 
-  it('已移除脆弱的 MutationObserver/500ms 提醒规则轮询与 2s 时区轮询，改用直拉与 storage 事件', () => {
+  it('已移除脆弱的 MutationObserver/500ms 提醒規則輪詢與 2s 時區輪詢，改用直拉與 storage 事件', () => {
     expect(adminPage).not.toContain('new MutationObserver');
     expect(adminPage).not.toContain('setInterval(checkTimezoneUpdate');
     expect(adminPage).toContain('editModalReqSeq');
     expect(adminPage).toContain("window.addEventListener('storage'");
   });
 
-  it('已修复 startDate 监听互斥、endOfMonth 禁用复位、全局 scroll 泄漏、colspan=7 与 Tailwind v2 兼容', () => {
+  it('已修復 startDate 監聽互斥、endOfMonth 禁用復位、全局 scroll 泄漏、colspan=7 與 Tailwind v2 兼容', () => {
     expect(adminPage).toContain('dataset.lunarBound');
     expect(adminPage).toContain('dataset.calcBound');
     expect(adminPage).toContain('syncEndOfMonthState');
