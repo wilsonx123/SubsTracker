@@ -5,8 +5,8 @@ dist/
 coverage/
 .DS_Store
 
-# 本地调研 / 审计草稿 / 内部文档，不入库
-优化文档/
+# 本地調研 / 審計草稿 / 內部文檔，不入庫
+優化文檔/
 CHANGELOG-TEST.md
 docs/
 FULL_AUDIT_REPORT.md
@@ -18,14 +18,14 @@ FULL_AUDIT_REPORT.md
 .agents/
 .claude/
 
-# 环境变量与密钥（严禁提交）
+# 環境變量與密鑰（嚴禁提交）
 .env
 .env.*
 .dev.vars
 *.pem
 *.key
 
-# 编辑器 / 系统
+# 編輯器 / 系統
 .idea/
 .vscode/
 *.swp

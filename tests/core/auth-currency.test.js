@@ -91,6 +91,41 @@ describe('getDynamicRates', () => {
     expect(called).toBe(0);
     expect(rates2.USD).toBe(0.141);
   });
+
+  it('快取過期且接口失敗時優先沿用最近一次快取匯率（stale-if-error）', async () => {
+    await env.SUBSCRIPTIONS_KV.put(
+      'SYSTEM_EXCHANGE_RATES_V3',
+      JSON.stringify({
+        ts: Date.now() - 48 * 3600 * 1000,
+        rates: { HKD: 1, USD: 0.127, EUR: 0.118 }
+      })
+    );
+    vi.stubGlobal('fetch', async () => {
+      throw new Error('network down');
+    });
+
+    const rates = await getDynamicRates(env);
+    expect(rates.USD).toBe(0.127);
+    expect(rates.EUR).toBe(0.118);
+    expect(rates.TWD).toBe(FALLBACK_RATES.TWD);
+  });
+
+  it('API 返回缺少 rates 字段時不覆蓋有效過期快取', async () => {
+    await env.SUBSCRIPTIONS_KV.put(
+      'SYSTEM_EXCHANGE_RATES_V3',
+      JSON.stringify({
+        ts: Date.now() - 48 * 3600 * 1000,
+        rates: { HKD: 1, USD: 0.126 }
+      })
+    );
+    vi.stubGlobal('fetch', async () => ({
+      ok: true,
+      json: async () => ({ error: 'temporarily unavailable' })
+    }));
+
+    const rates = await getDynamicRates(env);
+    expect(rates.USD).toBe(0.126);
+  });
 });
 
 describe('支出與即將續費邊界', () => {

@@ -19,12 +19,22 @@ const FALLBACK_RATES = {
 async function getDynamicRates(env) {
   const CACHE_KEY = 'SYSTEM_EXCHANGE_RATES_V3';
   const CACHE_TTL = 86400000; // 24小時
+  let staleRates = null;
 
   try {
     const cached = await env.SUBSCRIPTIONS_KV.get(CACHE_KEY, { type: 'json' });
-    if (cached && cached.ts && cached.rates && (Date.now() - cached.ts < CACHE_TTL)) {
-      return cached.rates;
+    if (cached && cached.rates && typeof cached.rates === 'object') {
+      if (cached.ts && (Date.now() - cached.ts < CACHE_TTL)) {
+        return cached.rates;
+      }
+      // 保留過期快取作為二級兜底（stale-if-error），主接口臨時故障時避免回退到靜態默認值
+      staleRates = {
+        ...FALLBACK_RATES,
+        ...cached.rates,
+        'HKD': 1
+      };
     }
+
     const fetchInit = {};
     try {
       if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
@@ -36,25 +46,30 @@ async function getDynamicRates(env) {
     const response = await fetch('https://api.frankfurter.dev/v1/latest?base=HKD', fetchInit);
     if (response.ok) {
       const data = await response.json();
-      const newRates = {
-        ...FALLBACK_RATES,
-        ...(data && data.rates && typeof data.rates === 'object' ? data.rates : {}),
-        'HKD': 1
-      };
+      if (data && data.rates && typeof data.rates === 'object') {
+        const newRates = {
+          ...FALLBACK_RATES,
+          ...data.rates,
+          'HKD': 1
+        };
 
-      await env.SUBSCRIPTIONS_KV.put(CACHE_KEY, JSON.stringify({
-        ts: Date.now(),
-        rates: newRates
-      }));
+        await env.SUBSCRIPTIONS_KV.put(CACHE_KEY, JSON.stringify({
+          ts: Date.now(),
+          rates: newRates
+        }));
 
-      return newRates;
+        return newRates;
+      }
+      console.warn('[匯率] API 返回數據缺少有效 rates');
     } else {
-      console.warn('[匯率] API 請求失敗，使用兜底匯率');
+      console.warn(
+        `[匯率] API 請求失敗 (HTTP ${response.status})，${staleRates ? '沿用最近快取匯率' : '使用兜底匯率'}`
+      );
     }
   } catch (error) {
     console.error('[匯率] 獲取過程出錯:', error);
   }
-  return FALLBACK_RATES;
+  return staleRates || FALLBACK_RATES;
 }
 
 function convertToHKD(amount, currency, rates) {
